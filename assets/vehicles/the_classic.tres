@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="VehicleSpecs" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Classic"
+top_speed_kmh = 135.0
+reverse_speed_kmh = 35.0
+acceleration = 6.4
+braking = 11.0
+front_drive_share = 0.0
+front_grip = 1.05
+rear_grip = 0.98
+slide_grip = 0.78
+peak_slip_degrees = 9.0
+power_slide = 0.85
+handbrake_grip = 0.25
+max_steer_degrees = 34.0
+counter_steer_assist = 0.7
+max_slide_degrees = 32.0
+slide_recovery = 8.0
+wheel_radius = 0.42
+suspension_length = 0.32
+suspension_frequency = 1.7
+suspension_damping = 0.4
+body_roll = 1.0
