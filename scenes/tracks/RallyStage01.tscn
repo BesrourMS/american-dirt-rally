@@ -1,15 +1,30 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/rally_stage.gd" id="1"]
-[ext_resource type="Material" path="res://assets/materials/terrain.tres" id="2"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/pine_a.obj" id="4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/pine_b.obj" id="5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rock.obj" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/tracks/CornerSign.tscn" id="7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/mountains.obj" id="8"]
-[ext_resource type="Texture2D" path="res://assets/textures/sky.png" id="9"]
-[ext_resource type="Material" path="res://assets/materials/backdrop.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/gameplay/stage_scenery.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/gameplay/plant_kind.gd" id="3"]
+[ext_resource type="Material" path="res://assets/materials/terrain.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/foliage.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/grass.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/tall_grass.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/backdrop.tres" id="9"]
+[ext_resource type="Texture2D" path="res://assets/textures/sky.png" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/CornerSign.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/Farm.tscn" id="12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mountains.obj" id="13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rock.obj" id="14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pine_a.obj" id="15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pine_b.obj" id="16"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pine_far.obj" id="17"]
+[ext_resource type="ArrayMesh" path="res://assets/models/broadleaf.obj" id="18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/broadleaf_far.obj" id="19"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush.obj" id="20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grass_tuft.obj" id="21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tall_grass.obj" id="22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wildflowers.obj" id="23"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fence.obj" id="24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hay_bale.obj" id="25"]
 
 [sub_resource type="Curve" id="road_width"]
 max_value = 14.0
@@ -25,8 +40,123 @@ _data = {
 }
 point_count = 60
 
+[sub_resource type="Resource" id="pine_tall"]
+script = ExtResource("3")
+mesh = ExtResource("15")
+far_mesh = ExtResource("17")
+material = ExtResource("6")
+spacing = 8.5
+road_gap = 5.2
+density_in_groves = 0.8
+density_outside = 0.05
+grove_seed = 0
+smallest = 0.8
+largest = 1.45
+tint_a = Color(0.92, 1, 0.9, 1)
+tint_b = Color(1.1, 1.05, 0.95, 1)
+trunk_radius = 0.28
+
+[sub_resource type="Resource" id="pine_short"]
+script = ExtResource("3")
+mesh = ExtResource("16")
+far_mesh = ExtResource("17")
+material = ExtResource("6")
+spacing = 9.5
+road_gap = 5.0
+density_in_groves = 0.75
+density_outside = 0.04
+grove_seed = 0
+smallest = 0.65
+largest = 1.3
+tint_a = Color(0.85, 0.95, 0.85, 1)
+tint_b = Color(1.15, 1.12, 0.95, 1)
+trunk_radius = 0.26
+
+[sub_resource type="Resource" id="broadleaf"]
+script = ExtResource("3")
+mesh = ExtResource("18")
+far_mesh = ExtResource("19")
+material = ExtResource("6")
+spacing = 11.0
+road_gap = 6.5
+density_in_groves = 0.6
+density_outside = 0.05
+grove_seed = 9
+smallest = 0.85
+largest = 1.35
+tint_a = Color(0.72, 0.86, 0.6, 1)
+tint_b = Color(1.25, 0.92, 0.5, 1)
+trunk_radius = 0.3
+
+[sub_resource type="Resource" id="bush"]
+script = ExtResource("3")
+mesh = ExtResource("20")
+material = ExtResource("6")
+view_distance = 150.0
+spacing = 7.0
+road_gap = 3.4
+density_in_groves = 0.4
+density_outside = 0.12
+grove_seed = 9
+smallest = 0.55
+largest = 1.35
+tint_a = Color(0.75, 0.9, 0.7, 1)
+tint_b = Color(1.15, 1, 0.65, 1)
+
+[sub_resource type="Resource" id="grass_tuft"]
+script = ExtResource("3")
+mesh = ExtResource("21")
+material = ExtResource("7")
+view_distance = 76.0
+casts_shadow = false
+spacing = 1.25
+road_gap = 0.35
+road_reach = 7.5
+density_in_groves = 0.85
+density_outside = 0.5
+grove_seed = 20
+smallest = 0.7
+largest = 1.5
+tint_a = Color(0.85, 1, 0.8, 1)
+tint_b = Color(1.15, 1.02, 0.8, 1)
+
+[sub_resource type="Resource" id="tall_grass"]
+script = ExtResource("3")
+mesh = ExtResource("22")
+material = ExtResource("8")
+view_distance = 92.0
+casts_shadow = false
+spacing = 1.9
+road_gap = 1.2
+road_reach = 17.0
+density_in_groves = 0.8
+density_outside = 0.05
+grove_seed = 9
+smallest = 0.6
+largest = 1.2
+tint_a = Color(0.8, 0.85, 0.7, 1)
+tint_b = Color(1.1, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="wildflowers"]
+script = ExtResource("3")
+mesh = ExtResource("23")
+material = ExtResource("7")
+view_distance = 76.0
+casts_shadow = false
+spacing = 2.2
+road_gap = 0.8
+road_reach = 9.0
+density_in_groves = 0.6
+density_outside = 0.0
+grove_seed = 33
+smallest = 0.8
+largest = 1.4
+tint_a = Color(1, 1, 1, 1)
+tint_b = Color(1, 0.85, 0.35, 1)
+
 [sub_resource type="PanoramaSkyMaterial" id="sky_material"]
-panorama = ExtResource("9")
+panorama = ExtResource("10")
+energy_multiplier = 1.36
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("sky_material")
@@ -35,11 +165,29 @@ sky_material = SubResource("sky_material")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
-ambient_light_energy = 0.7
+ambient_light_color = Color(0.66, 0.74, 0.84, 1)
+ambient_light_sky_contribution = 0.4
+ambient_light_energy = 1.0
+tonemap_mode = 2
+tonemap_exposure = 0.94
+tonemap_white = 5.0
+ssao_radius = 1.0
+ssao_intensity = 1.6
+ssao_light_affect = 0.1
+glow_enabled = true
+glow_intensity = 0.35
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
 fog_enabled = true
-fog_light_color = Color(0.72, 0.74, 0.73, 1)
-fog_density = 0.0010
+fog_light_color = Color(0.79, 0.81, 0.83, 1)
+fog_sun_scatter = 0.12
+fog_density = 0.0014
 fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.07
+adjustment_saturation = 1.14
 
 [sub_resource type="PlaneMesh" id="lowland"]
 size = Vector2(2400, 2400)
@@ -52,23 +200,30 @@ metallic_specular = 0.0
 [node name="RallyStage01" type="Node3D"]
 script = ExtResource("1")
 road_width = SubResource("road_width")
-terrain_material = ExtResource("2")
-foliage_material = ExtResource("3")
-pine_meshes = Array[Mesh]([ExtResource("4"), ExtResource("5")])
-rock_mesh = ExtResource("6")
-corner_sign = ExtResource("7")
+terrain_material = ExtResource("4")
 
 [node name="Road" type="Path3D" parent="."]
 curve = SubResource("road")
 
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("2")
+plants = Array[ExtResource("3")]([SubResource("pine_tall"), SubResource("pine_short"), SubResource("broadleaf"), SubResource("bush"), SubResource("grass_tuft"), SubResource("tall_grass"), SubResource("wildflowers")])
+prop_material = ExtResource("5")
+rock_mesh = ExtResource("14")
+farm = ExtResource("12")
+hay_bale_mesh = ExtResource("25")
+fence_mesh = ExtResource("24")
+corner_sign = ExtResource("11")
+
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.76551242, 0.36926206, -0.52691201, -0, 0.81892247, 0.57390417, 0.64342112, -0.43933076, 0.62689532, 0, 60, 0)
-light_color = Color(1, 0.91, 0.76, 1)
-light_energy = 1.45
+transform = Transform3D(0.76551242, 0.30206792, -0.56810713, -0, 0.88294759, 0.46947156, 0.64342112, -0.35938631, 0.67590735, 0, 60, 0)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 1.6
+light_specular = 0.55
 shadow_enabled = true
 shadow_opacity = 0.85
 directional_shadow_mode = 1
-directional_shadow_max_distance = 130.0
+directional_shadow_max_distance = 150.0
 directional_shadow_split_1 = 0.22
 shadow_normal_bias = 2.0
 
@@ -76,9 +231,9 @@ shadow_normal_bias = 2.0
 environment = SubResource("environment")
 
 [node name="Mountains" type="MeshInstance3D" parent="."]
-material_override = ExtResource("10")
+material_override = ExtResource("9")
 cast_shadow = 0
-mesh = ExtResource("8")
+mesh = ExtResource("13")
 
 [node name="Lowland" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)

@@ -1,0 +1,78 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="1"]
+[ext_resource type="Resource" path="res://assets/vehicles/the_rancher.tres" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/truck_rancher.obj" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wheel_rancher.obj" id="4"]
+[ext_resource type="Material" path="res://assets/materials/rancher_paint.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/rancher_steel.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/rancher_trim.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/rancher_glass.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/rancher_rubber.tres" id="9"]
+[ext_resource type="Material" path="res://assets/materials/rancher_bright.tres" id="10"]
+[ext_resource type="Material" path="res://assets/materials/rancher_seat.tres" id="11"]
+
+[sub_resource type="BoxShape3D" id="chassis"]
+size = Vector3(1.94, 0.88, 4.86)
+
+[sub_resource type="BoxShape3D" id="cab"]
+size = Vector3(1.66, 0.68, 1.2)
+
+[node name="PickupTruck" instance=ExtResource("1")]
+mass = 1650.0
+center_of_mass = Vector3(0, 0.6, -0.05)
+inertia = Vector3(3250, 3450, 820)
+specs = ExtResource("2")
+
+[node name="Body" parent="." index="0"]
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("5")
+surface_material_override/1 = ExtResource("6")
+surface_material_override/2 = ExtResource("7")
+surface_material_override/3 = ExtResource("10")
+surface_material_override/7 = ExtResource("8")
+surface_material_override/8 = ExtResource("9")
+surface_material_override/9 = ExtResource("11")
+
+[node name="RearAxle" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 1.425)
+
+[node name="ChassisShape" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0.02)
+shape = SubResource("chassis")
+
+[node name="CabShape" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, -0.16)
+shape = SubResource("cab")
+
+[node name="FrontLeft" parent="Wheels" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.761, -1.425)
+target_position = Vector3(0, -0.89, 0)
+
+[node name="Mesh" parent="Wheels/FrontLeft" index="1"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.291, 0)
+mesh = ExtResource("4")
+
+[node name="FrontRight" parent="Wheels" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.761, -1.425)
+target_position = Vector3(0, -0.89, 0)
+
+[node name="Mesh" parent="Wheels/FrontRight" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.291, 0)
+mesh = ExtResource("4")
+
+[node name="RearLeft" parent="Wheels" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.761, 1.425)
+target_position = Vector3(0, -0.89, 0)
+
+[node name="Mesh" parent="Wheels/RearLeft" index="1"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.291, 0)
+mesh = ExtResource("4")
+
+[node name="RearRight" parent="Wheels" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.761, 1.425)
+target_position = Vector3(0, -0.89, 0)
+
+[node name="Mesh" parent="Wheels/RearRight" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.291, 0)
+mesh = ExtResource("4")

@@ -1,0 +1,38 @@
+shader_type spatial;
+// Painted or chromed bodywork with road dirt: thick along the sills and behind the
+// wheels, a thin film higher up.
+
+uniform vec3 paint : source_color = vec3(0.5);
+uniform float metallic : hint_range(0.0, 1.0) = 0.1;
+uniform float roughness : hint_range(0.0, 1.0) = 0.3;
+uniform float lacquer : hint_range(0.0, 1.0) = 0.0; // Glossy clear coat over the paint.
+uniform vec3 mud : source_color = vec3(0.42, 0.29, 0.19);
+uniform float mud_amount : hint_range(0.0, 1.0) = 1.0;
+uniform float front_wheel = -1.66; // Where the wheels sit along the body, metres.
+uniform float rear_wheel = 1.62;
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+
+varying vec3 local;
+
+void vertex() {
+	local = VERTEX;
+}
+
+void fragment() {
+	float noise = texture(grain, vec2(local.z + local.x, local.y - local.x * 0.2) * 0.42).g;
+	float specks = texture(grain, vec2(local.z + local.x, local.y - local.x * 0.2) * 1.3).g;
+	float height = local.y + (noise - 0.5) * 0.55;
+	float sill = 1.0 - smoothstep(0.50, 0.92, height);
+	// Spray fans out behind each wheel arch.
+	float behind_front = smoothstep(0.36, 0.66, local.z - front_wheel) * (1.0 - smoothstep(0.76, 1.76, local.z - front_wheel));
+	float behind_rear = smoothstep(0.33, 0.63, local.z - rear_wheel);
+	float spray = max(behind_front, behind_rear) * (1.0 - smoothstep(0.7, 1.15, height));
+	float dirt = clamp(max(sill, spray * 0.9) + smoothstep(0.52, 0.70, specks) * 0.18 + 0.05, 0.0, 1.0) * mud_amount;
+
+	ALBEDO = mix(paint, mud * (0.7 + 0.6 * specks), dirt);
+	METALLIC = metallic * (1.0 - dirt);
+	ROUGHNESS = mix(roughness, 1.0, dirt);
+	SPECULAR = mix(0.4, 0.05, dirt);
+	CLEARCOAT = lacquer * (1.0 - dirt);
+	CLEARCOAT_ROUGHNESS = 0.08;
+}

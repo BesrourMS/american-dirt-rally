@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/truck_body.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/dirt.png" id="2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/grain = ExtResource("2")
+shader_parameter/paint = Color(0.15, 0.155, 0.165, 1)
+shader_parameter/metallic = 0.1
+shader_parameter/roughness = 0.62
+shader_parameter/mud_amount = 0.28
+shader_parameter/lacquer = 0.0
+shader_parameter/front_wheel = -1.425
+shader_parameter/rear_wheel = 1.425

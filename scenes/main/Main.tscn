@@ -1,19 +1,21 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/RallyStage01.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/vehicles/chase_camera.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/RacingHUD.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/Rancher.tscn" id="6"]
 
 [node name="Main" type="Node3D"]
 process_mode = 3
 script = ExtResource("1")
+trucks = Array[PackedScene]([ExtResource("6"), ExtResource("3")])
 
 [node name="RallyStage01" parent="." instance=ExtResource("2")]
 process_mode = 1
 
-[node name="PickupTruck" parent="." instance=ExtResource("3")]
+[node name="PickupTruck" parent="." instance=ExtResource("6")]
 process_mode = 1
 
 [node name="ChaseCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]

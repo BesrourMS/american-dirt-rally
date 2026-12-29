@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/racing_hud.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/segment_bar.gd" id="2"]
 
 [sub_resource type="StyleBoxFlat" id="plate"]
-bg_color = Color(0.09, 0.075, 0.06, 0.78)
+bg_color = Color(0.09, 0.075, 0.06, 0.82)
 skew = Vector2(0.22, 0)
 border_width_left = 8
 border_color = Color(0.93, 0.62, 0.13, 1)
@@ -12,13 +13,21 @@ content_margin_top = 8.0
 content_margin_right = 34.0
 content_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="bar_back"]
-bg_color = Color(1, 1, 1, 0.14)
-skew = Vector2(0.22, 0)
+[sub_resource type="StyleBoxFlat" id="gear_box"]
+bg_color = Color(0.95, 0.65, 0.16, 1)
+skew = Vector2(0.18, 0)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 0.0
 
-[sub_resource type="StyleBoxFlat" id="bar_fill"]
-bg_color = Color(0.93, 0.62, 0.13, 1)
+[sub_resource type="StyleBoxFlat" id="lamp_plate"]
+bg_color = Color(0.09, 0.075, 0.06, 0.82)
 skew = Vector2(0.22, 0)
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 2.0
 
 [sub_resource type="FontVariation" id="number"]
 variation_embolden = 1.1
@@ -50,10 +59,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -308.0
-offset_top = -158.0
-offset_right = -36.0
-offset_bottom = -30.0
+offset_left = -404.0
+offset_top = -186.0
+offset_right = -34.0
+offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
@@ -62,22 +71,51 @@ theme_override_styles/panel = SubResource("plate")
 [node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 6
 
 [node name="Line" type="HBoxContainer" parent="Root/SpeedPlate/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-theme_override_constants/separation = 12
-alignment = 2
+theme_override_constants/separation = 14
+
+[node name="GearBox" type="PanelContainer" parent="Root/SpeedPlate/Rows/Line"]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("gear_box")
+
+[node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate/Rows/Line/GearBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -10
+
+[node name="Title" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.07, 1)
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 13
+text = "GEAR"
+horizontal_alignment = 1
+
+[node name="Gear" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.07, 1)
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 46
+text = "1"
+horizontal_alignment = 1
 
 [node name="Speed" type="Label" parent="Root/SpeedPlate/Rows/Line"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.03, 1)
+theme_override_constants/outline_size = 8
 theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 68
-theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 84
 text = "0"
 horizontal_alignment = 2
 
@@ -90,29 +128,51 @@ alignment = 1
 
 [node name="Mph" type="Label" parent="Root/SpeedPlate/Rows/Line/Units"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
+theme_override_colors/font_color = Color(0.98, 0.72, 0.24, 1)
 theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 30
 text = "MPH"
 
 [node name="SpeedMetric" type="Label" parent="Root/SpeedPlate/Rows/Line/Units"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
 theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 17
 text = "0 km/h"
 
-[node name="SpeedBar" type="ProgressBar" parent="Root/SpeedPlate/Rows"]
+[node name="SpeedBar" type="Control" parent="Root/SpeedPlate/Rows"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 10)
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("bar_back")
-theme_override_styles/fill = SubResource("bar_fill")
-max_value = 1.0
-step = 0.001
-show_percentage = false
+script = ExtResource("2")
+value = 0.0
+
+[node name="HandbrakePlate" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -226.0
+offset_right = -30.0
+offset_bottom = -194.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("lamp_plate")
+
+[node name="Handbrake" type="Label" parent="Root/HandbrakePlate"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.28)
+layout_mode = 2
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 17
+text = "HANDBRAKE"
+horizontal_alignment = 1
 
 [node name="Controls" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
@@ -122,7 +182,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 36.0
-offset_top = -210.0
+offset_top = -234.0
 offset_right = 400.0
 offset_bottom = -30.0
 grow_vertical = 0
@@ -202,12 +262,43 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
-text = "Esc"
+text = "T"
 
 [node name="Text5" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
+text = "Change truck"
+
+[node name="Key6" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
+theme_override_fonts/font = SubResource("key")
+theme_override_font_sizes/font_size = 17
+text = "Esc"
+
+[node name="Text6" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
 text = "Pause"
+
+[node name="TruckName" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 60.0
+offset_right = 300.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.09, 0.075, 0.06, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 44
+text = "The Rancher"
+horizontal_alignment = 1
 
 [node name="StuckHint" type="Label" parent="Root"]
 unique_name_in_owner = true
