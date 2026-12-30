@@ -3,24 +3,36 @@ extends RigidBody3D
 ## Arcade pickup truck: a rigid body standing on four raycast wheels.
 ##
 ## Each physics tick every wheel pushes the body up (suspension) and along the
-## ground (engine, brakes, cornering). Cornering force peaks at a small slip angle
-## and then fades, which is what lets the truck slide on dirt. Two assists keep the
+## ground (engine, brakes, cornering). TruckWheel finds the ground, and the Drivetrain shares
+## the engine's pull between them. Cornering force peaks at a small slip angle and then fades, which is what lets the truck slide on dirt. Two assists keep the
 ## slides friendly: the front wheels steer into them, and the truck straightens
 ## up when the player lets go of the steering. All tuning lives in a VehicleSpecs resource.
 
 ## Emitted when the truck has been lying on its side or roof for a while.
 signal overturned
+## Emitted when the truck has been put somewhere else, so nothing takes it for a crash.
+signal placed
 
+## Who works the pedals: the player; nobody before the start, when the pedal only revs the
+## engine; or the marshals after the finish, who bring the truck to a stop.
+enum Pedals { DRIVER, HELD, STOPPING }
+
+const DEFAULT_GROUND: Ground = preload("res://assets/ground/gravel.tres")
 const OVERTURNED_SECONDS := 2.0
 const STUCK_SECONDS := 2.5
+const STOPPING_BRAKE := 0.9
+const FREE_REVS := 0.68  ## Share of the redline the engine reaches without a load.
+const STUCK_SPEED := 0.8  ## m/s. Crawling over rocks is a little faster.
+const AXLE_MASS := 90.0  ## One wheel with its half of the axle, kg.
 
 @export var specs: VehicleSpecs
 @export var brake_lamp: StandardMaterial3D
 @export var reverse_lamp: StandardMaterial3D
 
-## Set by the main scene: takes a world position, returns a Surface.Type.
-var surface_lookup: Callable
+## Set by the main scene. Without one, the truck finds dry gravel everywhere.
+var terrain: StageTerrain
 
+var pedals := Pedals.DRIVER
 var throttle := 0.0
 var brake := 0.0
 var handbrake := false
@@ -30,49 +42,29 @@ var grounded_wheels := 0
 var is_stuck := false
 var gear := 1  ## 1 and up are forward gears, -1 is reverse.
 var engine_speed := 0.0  ## 0 = idle, 1 = redline in the current gear.
+var engine := TruckEngine.new()
+var drivetrain := Drivetrain.new()
 
-var _wheels: Array[Wheel] = []
+var _wheels: Array[TruckWheel] = []
 var _wheelbase := 0.0
 var _spring := 0.0
 var _compression_damper := 0.0
 var _rebound_damper := 0.0
 var _engine_load := 0.0  ## The throttle as the engine delivers it, after its lag.
 var _shift_left := 0.0
+var _free_revs := 0.0  ## The pedal while the clutch is held down.
 var _rear_loose := 0.0  ## 1 while the handbrake holds the rear loose, fading to 0.
 
 @onready var _rear_axle: Node3D = $RearAxle
 @onready var _skid_marks: SkidMarks = $SkidMarks
+@onready var _chassis_shape: CollisionShape3D = $ChassisShape
 var _overturned_time := 0.0
 var _stuck_time := 0.0
 
 
-class Wheel:
-	var ray: RayCast3D
-	var mesh: Node3D
-	var dust: WheelDust
-	var is_front := false
-	var is_left := false
-	var spin := 0.0
-	var hub_drop := 0.0  ## Distance from the mount down to the hub.
-	var on_ground := false
-	var contact := Vector3.ZERO
-	var normal := Vector3.UP
-	var surface := Surface.Type.DIRT
-	var scrub := 0.0  ## How fast the tyre is slipping over the ground, m/s.
-
-
 func _ready() -> void:
 	for ray: RayCast3D in $Wheels.get_children():
-		var wheel := Wheel.new()
-		wheel.ray = ray
-		wheel.mesh = ray.get_node("Mesh")
-		wheel.dust = ray.get_node("Dust")
-		wheel.is_front = ray.position.z < 0.0
-		wheel.is_left = ray.position.x < 0.0
-		wheel.hub_drop = specs.suspension_length
-		ray.target_position = Vector3.DOWN * (specs.suspension_length + specs.wheel_radius)
-		ray.add_exception(self)
-		_wheels.append(wheel)
+		_wheels.append(TruckWheel.new(ray, self))
 		_wheelbase += absf(ray.position.z) * 0.5  # Two axles, two wheels each.
 	var wheel_mass := mass / _wheels.size()
 	var angular_frequency := TAU * specs.suspension_frequency
@@ -88,7 +80,10 @@ func _physics_process(delta: float) -> void:
 	grounded_wheels = 0
 	var front_grounded := 0
 	for wheel in _wheels:
-		_simulate_wheel(wheel, delta)
+		_press_spring(wheel, delta)
+	_drive_wheels(delta)
+	for wheel in _wheels:
+		_grip_ground(wheel, delta)
 		if wheel.on_ground:
 			grounded_wheels += 1
 			front_grounded += 1 if wheel.is_front else 0
@@ -98,28 +93,39 @@ func _physics_process(delta: float) -> void:
 			_steady_take_off()
 	elif grounded_wheels == 0:
 		_level_in_air()
+	_update_engine(delta)
 	_pose_rear_axle()
 	_show_effort()
 	_watch_for_trouble(delta)
 
 
-## Dust, flying dirt, skid marks and lamps.
+## Dust, flying dirt, spray, tyre marks and lamps.
 func _show_effort() -> void:
 	var speed := linear_velocity.length()
 	for wheel in _wheels:
 		var dust := 0.0
 		var clods := 0.0
-		var skid := 0.0
+		var splash := 0.0
+		var mark := 0.0
 		if wheel.on_ground:
+			var is_wet := wheel.water > 0.03
 			# The rear tyres trail dust at speed; any tyre that slips throws up more.
 			var rolling := 0.0 if wheel.is_front else clampf((speed - 4.0) / 22.0, 0.0, 1.0) * 0.8
-			dust = clampf(rolling + (wheel.scrub - 1.5) / 8.0, rolling, 1.0) * Surface.dust(wheel.surface)
+			dust = clampf(rolling + (wheel.scrub - 1.5) / 8.0, rolling, 1.0) * wheel.ground.dust
 			# When slow, the cloud would pile up and hide the truck from the player.
 			dust *= lerpf(0.25, 1.0, clampf((speed - 3.0) / 15.0, 0.0, 1.0)) * (0.5 if wheel.is_front else 1.0)
 			clods = clampf((wheel.scrub - 2.5) / 7.0, 0.0, 1.0)
-			skid = clampf((wheel.scrub - 2.0) / 6.0, 0.0, 1.0)
-		wheel.dust.show_effort(wheel.contact, dust, clods)
-		_skid_marks.mark(wheel, wheel.contact, wheel.normal, skid)
+			clods = maxf(clods, wheel.ground.splatter * clampf((speed - 2.0) / 9.0, 0.0, 0.8))
+			mark = clampf((wheel.scrub - 2.0) / 6.0, 0.0, 1.0)
+			mark = maxf(mark, clampf(wheel.sink * 5.0, 0.0, 0.6))
+			if is_wet:
+				var churning := maxf(absf(wheel.ground_speed), absf(wheel.tread_speed))
+				splash = clampf(churning / 9.0, 0.0, 1.0) * clampf(wheel.water / 0.2, 0.2, 1.0)
+				dust = 0.0
+				clods = 0.0
+				mark = 0.0
+		wheel.dust.show_effort(wheel.contact, wheel.ground, dust, clods, splash)
+		_skid_marks.mark(wheel, wheel.contact - wheel.normal * wheel.sink, wheel.normal, mark)
 	brake_lamp.emission_energy_multiplier = 3.0 if brake > 0.0 or handbrake else 0.2
 	reverse_lamp.emission_energy_multiplier = 1.8 if gear < 0 else 0.0
 
@@ -146,7 +152,21 @@ func place_at(target: Transform3D) -> void:
 	_overturned_time = 0.0
 	_stuck_time = 0.0
 	is_stuck = false
+	for wheel in _wheels:
+		wheel.lift_out()
 	reset_physics_interpolation()
+	placed.emit()
+
+
+## The middle of the front bumper, on which crossing a line is judged.
+func nose() -> Vector3:
+	var box := _chassis_shape.shape as BoxShape3D
+	return to_global(_chassis_shape.position + Vector3.FORWARD * box.size.z * 0.5)
+
+
+## The four wheels, for sounds and effects.
+func wheels() -> Array[TruckWheel]:
+	return _wheels
 
 
 func _read_controls(delta: float) -> void:
@@ -154,6 +174,14 @@ func _read_controls(delta: float) -> void:
 	var backward := Input.get_action_strength("brake")
 	# The brake key brakes while rolling forward, then reverses; and vice versa.
 	var speed := forward_speed()
+	_free_revs = 0.0
+	if pedals == Pedals.HELD:
+		_free_revs = forward
+		forward = 0.0
+		backward = 0.0
+	elif pedals == Pedals.STOPPING:
+		forward = STOPPING_BRAKE if speed < -1.0 else 0.0
+		backward = STOPPING_BRAKE if speed > 1.0 else 0.0
 	if speed > 1.0:
 		throttle = forward
 		brake = move_toward(brake, backward, delta / maxf(specs.brake_lag, delta))
@@ -163,7 +191,11 @@ func _read_controls(delta: float) -> void:
 	else:
 		throttle = forward - backward
 		brake = 0.0
-	handbrake = Input.is_action_pressed("handbrake")
+	if not engine.is_running():
+		if forward > 0.0 or _free_revs > 0.0:
+			engine.start()  # Pressing the pedal is enough to get going again.
+		throttle = 0.0
+	handbrake = Input.is_action_pressed("handbrake") and pedals == Pedals.DRIVER
 	_rear_loose = 1.0 if handbrake else move_toward(_rear_loose, 0.0, delta / specs.handbrake_release)
 
 	var target := Input.get_axis("steer_right", "steer_left")
@@ -176,23 +208,39 @@ func _read_controls(delta: float) -> void:
 ## moment to follow the pedal: together they give the truck its weight.
 func _update_gearbox(delta: float) -> void:
 	var speed_kmh_ahead := forward_speed() * 3.6
+	var wheels_kmh := absf(drivetrain.speed) * 3.6
 	_shift_left = maxf(_shift_left - delta, 0.0)
 	if throttle < 0.0:
 		gear = -1
 	elif gear < 1:
 		gear = 1
 	elif _shift_left == 0.0:
-		if gear < specs.gear_speeds_kmh.size() and speed_kmh_ahead > specs.gear_speeds_kmh[gear - 1] * 0.96:
+		# The engine asks for the next gear, but not while the wheels just spin on the spot.
+		var gear_end := specs.gear_speeds_kmh[gear - 1]
+		if gear < specs.gear_speeds_kmh.size() and wheels_kmh > gear_end * 0.96 and speed_kmh_ahead > gear_end * 0.84:
 			gear += 1
 			_shift_left = specs.shift_time
 		elif gear > 1 and speed_kmh_ahead < specs.gear_speeds_kmh[gear - 2] * 0.78:
 			gear -= 1
-	var gear_top := specs.gear_speeds_kmh[gear - 1] if gear > 0 else specs.reverse_speed_kmh
-	engine_speed = clampf(absf(speed_kmh_ahead) / gear_top, 0.0, 1.0)
+	engine_speed = clampf(wheels_kmh / _gear_top_kmh(), 0.0, 1.0)
 	var wanted := throttle if _shift_left == 0.0 else throttle * 0.2
 	_engine_load = move_toward(_engine_load, wanted, delta / maxf(specs.throttle_lag, delta))
 	if wanted * _engine_load < 0.0:
 		_engine_load = 0.0
+
+
+## Tells the engine how fast the wheels turn it and how much of its pull they can use.
+func _update_engine(delta: float) -> void:
+	var used := 0.0
+	for wheel in _wheels:
+		used += absf(wheel.drive_force)
+	var wanted := maxf(absf(_engine_pull()), 1.0)
+	var wheel_share := maxf(absf(drivetrain.speed) * 3.6 / _gear_top_kmh(), _free_revs * FREE_REVS)
+	engine.update(delta, specs, maxf(absf(_engine_load), _free_revs), wheel_share, minf(used / wanted, 1.0))
+
+
+func _gear_top_kmh() -> float:
+	return specs.gear_speeds_kmh[gear - 1] if gear > 0 else specs.reverse_speed_kmh
 
 
 func _update_steering() -> void:
@@ -216,68 +264,101 @@ func slide_angle() -> float:
 	return atan2(local.x, maxf(-local.z, 0.1))
 
 
-func _simulate_wheel(wheel: Wheel, delta: float) -> void:
-	var ray := wheel.ray
-	ray.force_raycast_update()
-	wheel.on_ground = ray.is_colliding()
-	if not wheel.on_ground:
-		wheel.scrub = 0.0
-		wheel.hub_drop = move_toward(wheel.hub_drop, specs.suspension_length, 1.5 * delta)
-		_update_wheel_mesh(wheel, forward_speed(), delta)
-		return
-
+## Suspension, and what the tyre finds underneath it.
+func _press_spring(wheel: TruckWheel, delta: float) -> void:
 	var up := global_basis.y
-	var normal := ray.get_collision_normal()
-	var contact := ray.get_collision_point()
-	var centre := to_global(center_of_mass)
-	var velocity := linear_velocity + angular_velocity.cross(contact - centre)
+	var heading := -global_basis.z
+	if wheel.is_front:
+		heading = heading.rotated(up, steer_angle)
+	var last_drop := wheel.hub_drop
+	wheel.touch_ground(up, heading, specs.suspension_length)
+	if not wheel.on_ground:
+		wheel.lift_out()
+		wheel.load_force = 0.0
+		wheel.grip_force = 0.0
+		wheel.squash_speed = 0.0
+		wheel.is_bottomed = false
+		wheel.hub_drop = move_toward(last_drop, specs.suspension_length, 1.5 * delta)
+		return
+	var normal := wheel.normal
+	var velocity := _velocity_at(wheel.contact)
+	wheel.ahead = heading.slide(normal).normalized()
+	wheel.ground_speed = velocity.dot(wheel.ahead)
+	wheel.ground = terrain.ground_at(wheel.contact) if terrain else DEFAULT_GROUND
+	wheel.sink_in(terrain, mass * _gravity() / _wheels.size(), delta)
 
 	# Suspension. Its speed is measured against the ground, not along the body: otherwise a
 	# nose dipping under braking would look like the truck rising, and pull it down.
-	wheel.hub_drop = ray.global_position.distance_to(contact) - specs.wheel_radius
 	var compression := specs.suspension_length - wheel.hub_drop
 	var rising := velocity.dot(normal) / maxf(up.dot(normal), 0.5)
 	var load_force := _spring * compression - (_rebound_damper if rising > 0.0 else _compression_damper) * rising
 	var bump := compression - specs.suspension_length * 0.7
+	_strike_edge(wheel, up, heading, -rising - wheel.squash_speed)
+	wheel.squash_speed = -rising
+	wheel.is_bottomed = bump > 0.0
 	if bump > 0.0:
 		# The rubber stop soaks up a hard landing and gives little of it back.
 		load_force += _spring * bump * (6.0 if rising < 0.0 else 1.5)
-	load_force = clampf(load_force, 0.0, mass * 30.0)
-	apply_force(normal * load_force, contact - global_position)
-
-	# Directions along the ground.
-	var heading := -global_basis.z
-	if wheel.is_front:
-		heading = heading.rotated(up, steer_angle)
-	var ahead := heading.slide(normal).normalized()
-	var side := ahead.cross(normal)
-	var speed_ahead := velocity.dot(ahead)
-	var speed_side := velocity.dot(side)
-
-	var surface := Surface.Type.DIRT
-	if surface_lookup.is_valid():
-		surface = surface_lookup.call(contact)
-	wheel.contact = contact
-	wheel.normal = normal
-	wheel.surface = surface
+	# The spring only works along the truck's up. Against a steep edge the ground has to push
+	# harder to lift the wheel, and that is what stops a truck in front of a log.
+	wheel.load_force = clampf(load_force / maxf(up.dot(normal), 0.3), 0.0, mass * 30.0)
+	apply_force(normal * wheel.load_force, wheel.contact - global_position)
 	var axle_grip := specs.front_grip if wheel.is_front else specs.rear_grip
-	var max_force := load_force * axle_grip * Surface.grip(surface)
+	wheel.grip_force = wheel.load_force * axle_grip * wheel.grip()
+
+
+## An edge throws the wheel upwards. The wheel and axle are heavy too, and the speed they gain
+## comes out of the truck's: harmless at walking pace, a hard knock when fast.
+func _strike_edge(wheel: TruckWheel, up: Vector3, heading: Vector3, kick: float) -> void:
+	var way := heading * signf(wheel.ground_speed)
+	var steepness := -wheel.normal.dot(way) / maxf(wheel.normal.dot(up), 0.3)
+	if steepness < 0.3 or kick < 0.5:
+		return
+	var knock := minf(AXLE_MASS * kick * steepness, mass * minf(absf(wheel.ground_speed) * 0.5, 1.5))
+	apply_impulse(-way * knock, wheel.contact + up * specs.wheel_radius - global_position)
+
+
+func _drive_wheels(delta: float) -> void:
+	if handbrake or brake > 0.0 and throttle == 0.0:
+		drivetrain.roll(_wheels)
+	else:
+		var holding := mass if throttle == 0.0 else 0.0  # Engine braking: 1 m/s².
+		drivetrain.drive(_wheels, _engine_pull(), holding, mass, specs, delta)
+
+
+## Brakes, cornering and drag. Pushes the truck with whatever the tyre can hold.
+func _grip_ground(wheel: TruckWheel, delta: float) -> void:
+	var is_locked := handbrake and not wheel.is_front
+	if is_locked:
+		wheel.tread_speed = 0.0
+	if not wheel.on_ground:
+		wheel.scrub = 0.0
+		wheel.wheelspin = 0.0
+		_update_wheel_mesh(wheel, delta)
+		return
+	var up := global_basis.y
+	var contact := wheel.contact
+	var centre := to_global(center_of_mass)
+	var ahead := wheel.ahead
+	var side := ahead.cross(wheel.normal)
+	var speed_ahead := wheel.ground_speed
+	var speed_side := _velocity_at(contact).dot(side)
+	var max_force := wheel.grip_force
 	# The force that would stop the slide within this tick; never push past it.
 	var full_stop := mass / _wheels.size() / delta * 0.5
 
-	# Engine, brakes and rolling drag.
-	var is_locked := handbrake and not wheel.is_front
 	var force_ahead := 0.0
 	if is_locked:
 		force_ahead = -signf(speed_ahead) * minf(max_force * 0.55, absf(speed_ahead) * full_stop)
 	else:
-		force_ahead = _engine_force(speed_ahead, wheel.is_front)
 		var braking := brake * specs.braking * mass * (0.3 if wheel.is_front else 0.2)
-		if throttle == 0.0 and brake == 0.0:
-			braking = mass * 0.25  # Engine braking.
-		force_ahead -= signf(speed_ahead) * minf(braking, absf(speed_ahead) * full_stop)
+		force_ahead = wheel.drive_force - signf(speed_ahead) * minf(braking, absf(speed_ahead) * full_stop)
 		force_ahead = clampf(force_ahead, -max_force, max_force)
-	var drag := speed_ahead * Surface.drag(surface) * mass / _wheels.size()
+	var truck_share := mass / _wheels.size()
+	var drag := speed_ahead * wheel.ground.drag * truck_share
+	drag += signf(speed_ahead) * minf(wheel.resistance(truck_share), absf(speed_ahead) * full_stop)
+	if drivetrain.four_wheel:
+		drag += clampf(speed_ahead, -1.0, 1.0) * specs.four_wheel_drag * truck_share
 
 	# Cornering: rises to full grip at the peak slip angle, then fades to a slide.
 	var slip := absf(atan2(speed_side, maxf(absf(speed_ahead), 2.0)))
@@ -289,6 +370,7 @@ func _simulate_wheel(wheel: Wheel, delta: float) -> void:
 	var max_side := max_force * grip_curve * sqrt(1.0 - used * used)
 	if not wheel.is_front:
 		max_side *= lerpf(1.0, specs.handbrake_grip, _rear_loose)
+	max_side += wheel.load_force * wheel.sink * 1.5  # A sunken wheel cannot slip sideways easily.
 	var force_side := -signf(speed_side) * minf(max_side, absf(speed_side) * full_stop)
 
 	# Push closer to the centre of mass than the real contact patch, so hard
@@ -297,14 +379,17 @@ func _simulate_wheel(wheel: Wheel, delta: float) -> void:
 	apply_force(ahead * (force_ahead - drag) + side * force_side, contact + up * lift - global_position)
 	if _is_parked():
 		# Static friction: the tyres carry the slope's pull, so the truck stays put.
-		var uphill := Vector3.UP.slide(normal) / maxf(normal.y, 0.1)
-		apply_force(uphill.limit_length(axle_grip * Surface.grip(surface)) * load_force, contact - global_position)
+		var uphill := Vector3.UP.slide(wheel.normal) / maxf(wheel.normal.y, 0.1)
+		apply_force(uphill.limit_length(max_force / maxf(wheel.load_force, 1.0)) * wheel.load_force, contact - global_position)
 	# Sideways slip, a locked or hard-braked wheel, and wheelspin all scrub the ground.
-	var is_driven := specs.front_drive_share > 0.0 if wheel.is_front else specs.front_drive_share < 1.0
-	var spinning := maxf(absf(_engine_load) * 8.0 - absf(speed_ahead) * 0.6, 0.0) if is_driven else 0.0
+	wheel.wheelspin = maxf(absf(wheel.tread_speed - speed_ahead) - 0.6, 0.0) if wheel.drive_force != 0.0 else 0.0
 	var dragging := absf(speed_ahead) * (0.6 if is_locked else brake * 0.3)
-	wheel.scrub = absf(speed_side) + maxf(spinning, dragging)
-	_update_wheel_mesh(wheel, 0.0 if is_locked else speed_ahead + signf(_engine_load) * spinning, delta)
+	wheel.scrub = absf(speed_side) + maxf(wheel.wheelspin, dragging)
+	_update_wheel_mesh(wheel, delta)
+
+
+func _velocity_at(point: Vector3) -> Vector3:
+	return linear_velocity + angular_velocity.cross(point - to_global(center_of_mass))
 
 
 ## Nearly stopped with no pedal pressed.
@@ -312,15 +397,16 @@ func _is_parked() -> bool:
 	return throttle == 0.0 and linear_velocity.length() < 1.0
 
 
-func _engine_force(speed_ahead: float, is_front: bool) -> float:
-	var share := specs.front_drive_share if is_front else 1.0 - specs.front_drive_share
+## What the engine sends to the wheels through the current gear, in newtons.
+func _engine_pull() -> float:
 	var top_speed := (specs.top_speed_kmh if _engine_load > 0.0 else specs.reverse_speed_kmh) / 3.6
-	var progress := clampf(speed_ahead * signf(_engine_load) / top_speed, 0.0, 1.0)
-	var pull := 1.0 - pow(progress, 4.0)  # Strong mid-range, then a clear top speed.
+	var turning := maxf(drivetrain.speed * signf(_engine_load), 0.0)
+	var pull := 1.0 - pow(minf(turning / top_speed, 1.0), 4.0)  # Strong mid-range, then a clear top speed.
 	if gear > 0:
 		# Each gear pulls best in the middle of its range.
 		pull *= specs.gear_pull[gear - 1] * lerpf(0.86, 1.06, sin(engine_speed * PI))
-	return _engine_load * specs.acceleration * mass * pull * share * 0.5
+	pull *= 1.0 - smoothstep(1.0, 1.06, turning * 3.6 / _gear_top_kmh())  # The rev limiter.
+	return _engine_load * specs.acceleration * mass * pull
 
 
 ## Steering into a slide holds it, up to the specs' limit. Letting go of the
@@ -369,12 +455,12 @@ func _watch_for_trouble(delta: float) -> void:
 		_overturned_time = 0.0
 		overturned.emit()
 	var is_trying := absf(throttle) > 0.5 and not handbrake
-	_stuck_time = _stuck_time + delta if is_trying and is_slow else 0.0
+	_stuck_time = _stuck_time + delta if is_trying and linear_velocity.length() < STUCK_SPEED else 0.0
 	is_stuck = _stuck_time > STUCK_SECONDS or is_tipped and is_slow
 
 
-func _update_wheel_mesh(wheel: Wheel, speed: float, delta: float) -> void:
-	wheel.spin = fmod(wheel.spin + speed / specs.wheel_radius * delta, TAU)
+func _update_wheel_mesh(wheel: TruckWheel, delta: float) -> void:
+	wheel.spin = fmod(wheel.spin + wheel.tread_speed / specs.wheel_radius * delta, TAU)
 	wheel.mesh.position = Vector3.DOWN * maxf(wheel.hub_drop, 0.02)
 	var turn := steer_angle if wheel.is_front else 0.0
 	# The wheel model faces +X, so the left-hand ones are turned around.

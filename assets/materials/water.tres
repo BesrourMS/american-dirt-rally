@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dcee7xhyacmoi"]
+
+[ext_resource type="Shader" uid="uid://dnsaf6sujl4fw" path="res://assets/materials/water.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://br33k3sq6uewi" path="res://assets/textures/water_normal.png" id="2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/ripples = ExtResource("2")
+shader_parameter/shallow = Color(0.3, 0.25, 0.165, 1)
+shader_parameter/deep = Color(0.075, 0.095, 0.075, 1)

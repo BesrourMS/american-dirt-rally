@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://cbq6nsispxo8u"]
+
+[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cyjpjutopnxti" path="res://assets/audio/tyres/roll_dirt.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://crbvssgri0dq3" path="res://assets/audio/tyres/crunch_dirt.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://ypdkhbfxil0g" path="res://assets/audio/tyres/slide_dirt.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://7k0jyf5o3dk7" path="res://assets/audio/tyres/spin.wav" id="5"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Loose soil"
+grip = 0.8
+drag = 0.03
+give = 0.02
+depth = 0.12
+digging = 0.008
+stickiness = 0.6
+dust = 0.9
+dust_tint = Color(0.86, 0.78, 0.7, 1)
+clod_colour = Color(0.27, 0.17, 0.1, 1)
+stones = 0.5
+splatter = 0.1
+roll_sound = ExtResource("2")
+crunch_sound = ExtResource("3")
+slide_sound = ExtResource("4")
+spin_sound = ExtResource("5")
+paint = Color(0.22, 0, 0, 0)

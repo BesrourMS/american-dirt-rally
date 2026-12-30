@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://daopm0c6eudhw"]
 
-[ext_resource type="Script" path="res://scripts/vehicles/wheel_dust.gd" id="1"]
+[ext_resource type="Script" uid="uid://dckv4alho6lrp" path="res://scripts/vehicles/wheel_dust.gd" id="1"]
 [ext_resource type="Material" path="res://assets/materials/dust.tres" id="2"]
 [ext_resource type="Material" path="res://assets/materials/clod.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/spray.tres" id="4"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.05, 0.4, 1)
@@ -19,13 +20,14 @@ point_count = 2
 curve = SubResource("growth")
 
 [sub_resource type="ParticleProcessMaterial" id="dust_motion"]
+resource_local_to_scene = true
 emission_shape = 1
 emission_sphere_radius = 0.2
 angle_min = -30.0
 angle_max = 30.0
+inherit_velocity_ratio = 0.72
 direction = Vector3(0, 1, 0.4)
 spread = 55.0
-inherit_velocity_ratio = 0.72
 initial_velocity_min = 0.6
 initial_velocity_max = 2.2
 angular_velocity_min = -12.0
@@ -43,18 +45,18 @@ material = ExtResource("2")
 center_offset = Vector3(0, 0.34, 0)
 
 [sub_resource type="ParticleProcessMaterial" id="clod_motion"]
+resource_local_to_scene = true
 emission_shape = 1
 emission_sphere_radius = 0.14
 angle_min = -180.0
 angle_max = 180.0
+inherit_velocity_ratio = 0.4
 direction = Vector3(0, 0.8, 1)
 spread = 28.0
-inherit_velocity_ratio = 0.4
 initial_velocity_min = 2.5
 initial_velocity_max = 6.0
 angular_velocity_min = -400.0
 angular_velocity_max = 400.0
-gravity = Vector3(0, -9.8, 0)
 scale_min = 0.4
 scale_max = 1.1
 
@@ -62,10 +64,36 @@ scale_max = 1.1
 material = ExtResource("3")
 size = Vector3(0.08, 0.06, 0.07)
 
-[node name="WheelDust" type="Node3D"]
+[sub_resource type="Gradient" id="drying"]
+offsets = PackedFloat32Array(0, 0.1, 0.6, 1)
+colors = PackedColorArray(0.86, 0.87, 0.84, 0, 0.93, 0.94, 0.92, 0.95, 0.88, 0.89, 0.86, 0.6, 0.8, 0.82, 0.78, 0)
+
+[sub_resource type="GradientTexture1D" id="drying_texture"]
+gradient = SubResource("drying")
+
+[sub_resource type="ParticleProcessMaterial" id="spray_motion"]
+resource_local_to_scene = true
+emission_shape = 1
+emission_sphere_radius = 0.22
+angle_min = -180.0
+angle_max = 180.0
+inherit_velocity_ratio = 0.45
+direction = Vector3(0, 1, 0.25)
+spread = 52.0
+initial_velocity_min = 1.8
+initial_velocity_max = 5.8
+scale_min = 0.12
+scale_max = 0.6
+color_ramp = SubResource("drying_texture")
+
+[sub_resource type="QuadMesh" id="drop"]
+material = ExtResource("4")
+size = Vector2(0.55, 0.55)
+
+[node name="WheelDust" type="Node3D" unique_id=1366398708]
 script = ExtResource("1")
 
-[node name="Dust" type="GPUParticles3D" parent="."]
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=2135803796]
 cast_shadow = 0
 emitting = false
 amount = 84
@@ -76,7 +104,7 @@ visibility_aabb = AABB(-60, -20, -60, 120, 40, 120)
 process_material = SubResource("dust_motion")
 draw_pass_1 = SubResource("puff")
 
-[node name="Clods" type="GPUParticles3D" parent="."]
+[node name="Clods" type="GPUParticles3D" parent="." unique_id=290245841]
 cast_shadow = 0
 emitting = false
 amount = 26
@@ -86,3 +114,14 @@ fixed_fps = 60
 visibility_aabb = AABB(-40, -10, -40, 80, 20, 80)
 process_material = SubResource("clod_motion")
 draw_pass_1 = SubResource("clod")
+
+[node name="Spray" type="GPUParticles3D" parent="." unique_id=1468440922]
+cast_shadow = 0
+emitting = false
+amount = 110
+lifetime = 0.7
+randomness = 0.4
+fixed_fps = 60
+visibility_aabb = AABB(-40, -10, -40, 80, 20, 80)
+process_material = SubResource("spray_motion")
+draw_pass_1 = SubResource("drop")

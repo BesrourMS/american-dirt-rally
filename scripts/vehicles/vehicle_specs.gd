@@ -12,11 +12,18 @@ extends Resource
 @export var acceleration := 7.0
 ## Braking in m/s², before the tyres run out of grip.
 @export var braking := 13.0
-## Share of the engine force sent to the front axle: 0 = rear-wheel drive, 0.5 = 4x4.
-@export_range(0.0, 1.0, 0.05) var front_drive_share := 0.0
 ## Seconds for the engine to answer the pedal. Heavier trucks feel slower to respond.
 @export_range(0.0, 1.0, 0.05) var throttle_lag := 0.25
 @export_range(0.0, 1.0, 0.05) var brake_lag := 0.12
+
+@export_group("Engine sound")
+@export var engine_voice: EngineVoice
+## Raises or lowers the engine's whole tone. Lower sounds like a bigger engine.
+@export_range(0.7, 1.4, 0.01) var engine_tone := 1.0
+@export var idle_rpm := 700.0
+## Revs while the clutch slips, pulling away with the pedal down.
+@export var launch_rpm := 1900.0
+@export var redline_rpm := 4900.0
 
 @export_group("Gearbox")
 ## Speed where each forward gear runs out, in km/h.
@@ -25,6 +32,18 @@ extends Resource
 @export var gear_pull: PackedFloat32Array = [1.25, 1.1, 0.95, 0.85]
 ## Seconds without drive while changing up.
 @export_range(0.0, 0.6, 0.02) var shift_time := 0.2
+
+@export_group("Drivetrain")
+@export var has_four_wheel_drive := true
+## Which axles the differential lock works on.
+@export var has_rear_lock := true
+@export var has_front_lock := false
+## How much more pull the wheel with the better grip can get than the other one, while the
+## differential is not locked. 1 = a plain open differential, 3 = a strong limited-slip one.
+@export_range(1.0, 5.0, 0.1) var rear_diff_bias := 2.5
+@export_range(1.0, 5.0, 0.1) var front_diff_bias := 1.3
+## Slowing down caused by turning the front axle along in 4WD, in m/s².
+@export_range(0.0, 1.0, 0.05) var four_wheel_drag := 0.25
 
 @export_group("Handling")
 @export var front_grip := 1.05

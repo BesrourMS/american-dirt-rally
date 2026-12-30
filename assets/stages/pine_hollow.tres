@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://c0q3nx1i02td0"]
+
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pine_hollow"
+title = "PINE HOLLOW"
+description = "One lap of the road, then the off-road trail and a fast run to the finish."
+ground = "Gravel road, mud, rocks, a ford, a steep hill and a fallen tree"
+scene = "res://scenes/tracks/RallyStage01.tscn"
+length = 3337
+checkpoints = 14

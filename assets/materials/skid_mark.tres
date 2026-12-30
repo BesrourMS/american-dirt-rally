@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://chfdjgdypvg6x"]
 
-[ext_resource type="Shader" path="res://assets/materials/skid_mark.gdshader" id="1"]
+[ext_resource type="Shader" uid="uid://c35t8bmqx7lg" path="res://assets/materials/skid_mark.gdshader" id="1"]
 
 [resource]
 render_priority = -1

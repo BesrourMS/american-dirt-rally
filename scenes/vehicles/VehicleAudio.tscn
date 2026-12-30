@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c3ax2slvmklm0"]
+
+[ext_resource type="Script" uid="uid://byl32ry54b502" path="res://scripts/audio/vehicle_audio.gd" id="1"]
+[ext_resource type="Script" uid="uid://dj35a4flosi5r" path="res://scripts/audio/engine_audio.gd" id="2"]
+[ext_resource type="Script" uid="uid://dfev6tcbnogej" path="res://scripts/audio/tyre_audio.gd" id="3"]
+[ext_resource type="Script" uid="uid://crnf7qarsbu0c" path="res://scripts/audio/chassis_audio.gd" id="4"]
+[ext_resource type="Script" uid="uid://03lcs4nr027d" path="res://scripts/audio/sound_source.gd" id="5"]
+[ext_resource type="AudioStream" uid="uid://b1gwgwpylfsp" path="res://assets/audio/gearbox/shift_1.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://c0pqwccp1fejf" path="res://assets/audio/gearbox/shift_2.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://dpwprmsthe74n" path="res://assets/audio/gearbox/shift_3.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://dl3p2h8h57iy0" path="res://assets/audio/gearbox/four_wheel.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://sc5tck21gh31" path="res://assets/audio/gearbox/diff_lock.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://b8hb6kxjvu5e0" path="res://assets/audio/chassis/suspension_1.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://b5gkg6kdbv1re" path="res://assets/audio/chassis/suspension_2.wav" id="18"]
+[ext_resource type="AudioStream" uid="uid://cgyj7ess0us2x" path="res://assets/audio/chassis/suspension_3.wav" id="19"]
+[ext_resource type="AudioStream" uid="uid://b56dtk6a0gop" path="res://assets/audio/chassis/bottom_1.wav" id="20"]
+[ext_resource type="AudioStream" uid="uid://dobu3jabuoof3" path="res://assets/audio/chassis/bottom_2.wav" id="21"]
+[ext_resource type="AudioStream" uid="uid://dksvlcktqxv7h" path="res://assets/audio/chassis/stone_1.wav" id="22"]
+[ext_resource type="AudioStream" uid="uid://bk27uqythec1t" path="res://assets/audio/chassis/stone_2.wav" id="23"]
+[ext_resource type="AudioStream" uid="uid://bka4jkdx53f5y" path="res://assets/audio/chassis/stone_3.wav" id="24"]
+[ext_resource type="AudioStream" uid="uid://ciw2awprnq3nq" path="res://assets/audio/chassis/stone_4.wav" id="25"]
+[ext_resource type="AudioStream" uid="uid://cyhqw4omvkhka" path="res://assets/audio/chassis/stone_5.wav" id="26"]
+[ext_resource type="AudioStream" uid="uid://bhictenmcvmgy" path="res://assets/audio/chassis/stone_6.wav" id="27"]
+[ext_resource type="AudioStream" uid="uid://c57rdkxrdvugt" path="res://assets/audio/chassis/crash_1.wav" id="28"]
+[ext_resource type="AudioStream" uid="uid://gt7hksh7wjsf" path="res://assets/audio/chassis/crash_2.wav" id="29"]
+[ext_resource type="AudioStream" uid="uid://be7mvp0w5ada1" path="res://assets/audio/handbrake/on.wav" id="30"]
+[ext_resource type="AudioStream" uid="uid://68p7a4x6dnyq" path="res://assets/audio/handbrake/off.wav" id="31"]
+[ext_resource type="AudioStream" uid="uid://u4wkbelbp00s" path="res://assets/audio/tyres/wade.wav" id="40"]
+[ext_resource type="AudioStream" uid="uid://dw65e0jdntvyw" path="res://assets/audio/tyres/splash_1.wav" id="41"]
+[ext_resource type="AudioStream" uid="uid://cr6pn4pn44hjl" path="res://assets/audio/tyres/splash_2.wav" id="42"]
+[ext_resource type="AudioStream" uid="uid://bamkh66a8gjy4" path="res://assets/audio/tyres/splash_3.wav" id="43"]
+
+[node name="VehicleAudio" type="Node3D" unique_id=995061683]
+script = ExtResource("1")
+
+[node name="Engine" type="Node3D" parent="." unique_id=2085559006]
+script = ExtResource("2")
+shift_sounds = Array[AudioStream]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
+four_wheel_sound = ExtResource("9")
+diff_lock_sound = ExtResource("10")
+
+[node name="Exhaust" type="Node3D" parent="Engine" unique_id=1459219808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.55, 1.9)
+script = ExtResource("5")
+bus = &"Exhaust"
+
+[node name="Hood" type="Node3D" parent="Engine" unique_id=259841642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
+script = ExtResource("5")
+bus = &"Hood"
+voices = 12
+
+[node name="Tyres" type="Node3D" parent="." unique_id=1058276335]
+script = ExtResource("3")
+wade_sound = ExtResource("40")
+splash_sounds = Array[AudioStream]([ExtResource("41"), ExtResource("42"), ExtResource("43")])
+
+[node name="Front" type="Node3D" parent="Tyres" unique_id=1333682656]
+script = ExtResource("5")
+bus = &"FrontTyres"
+voices = 12
+
+[node name="Rear" type="Node3D" parent="Tyres" unique_id=1879011646]
+script = ExtResource("5")
+bus = &"RearTyres"
+voices = 12
+
+[node name="Chassis" type="Node3D" parent="." unique_id=612569954]
+script = ExtResource("4")
+suspension_sounds = Array[AudioStream]([ExtResource("17"), ExtResource("18"), ExtResource("19")])
+bottom_sounds = Array[AudioStream]([ExtResource("20"), ExtResource("21")])
+stone_sounds = Array[AudioStream]([ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27")])
+crash_sounds = Array[AudioStream]([ExtResource("28"), ExtResource("29")])
+handbrake_on = ExtResource("30")
+handbrake_off = ExtResource("31")
+
+[node name="Cab" type="Node3D" parent="Chassis" unique_id=734166897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("5")
+bus = &"Cab"
+voices = 4
+
+[node name="Floor" type="Node3D" parent="Chassis" unique_id=1677978189]
+script = ExtResource("5")
+bus = &"Floor"

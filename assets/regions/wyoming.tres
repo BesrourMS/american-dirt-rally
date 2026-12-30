@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://cdvk30cxiagxn"]
+
+[ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
+[ext_resource type="Resource" path="res://assets/stages/sagehen_rim.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+title = "WYOMING"
+state = "Wyoming"
+area = "Foot of the Wind River Range"
+landscape = "Open sagebrush, a valley of red sandstone cliffs, and lakes left by glaciers below granite peaks."
+longitude = -109.6
+latitude = 43.1
+stages = Array[ExtResource("2")]([ExtResource("3")])

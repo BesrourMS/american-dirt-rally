@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://dk4mtwaaeys86"]
+
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "lost_lode_pass"
+title = "LOST LODE PASS"
+description = "Up the valley, along an old wagon road, past the mine and over the pass to the lake."
+ground = "Mountain road, two creek crossings, a bog, a rockslide and a steep climb"
+scene = "res://scenes/tracks/LostLodePass.tscn"
+length = 2351
+checkpoints = 14

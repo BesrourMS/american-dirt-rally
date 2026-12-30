@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cdqc825psvfx5"
+path="res://.godot/imported/prickly_pear.obj-d3ee8f54decc2f267ffe0450af97c280.mesh"
+
+[deps]
+
+files=["res://.godot/imported/prickly_pear.obj-d3ee8f54decc2f267ffe0450af97c280.mesh"]
+
+source_file="res://assets/models/prickly_pear.obj"
+dest_files=["res://.godot/imported/prickly_pear.obj-d3ee8f54decc2f267ffe0450af97c280.mesh", "res://.godot/imported/prickly_pear.obj-d3ee8f54decc2f267ffe0450af97c280.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

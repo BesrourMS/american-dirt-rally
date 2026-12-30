@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bd5ekheuqjmbo"]
+
+[ext_resource type="Script" uid="uid://khvs2rap7hgk" path="res://scripts/rally/rally_director.gd" id="1"]
+[ext_resource type="Script" uid="uid://3de14ylk5ovl" path="res://scripts/audio/interface_audio.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://83yqilo6xwuq" path="res://assets/audio/interface/count.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://nwebwerly2lp" path="res://assets/audio/interface/go.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://ck5oagawkwo6t" path="res://assets/audio/interface/checkpoint.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://ch36468yi2m27" path="res://assets/audio/interface/penalty.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://dmtv526j3o0e8" path="res://assets/audio/interface/finish.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://dmhbhc4pykpsn" path="res://assets/audio/interface/click.wav" id="8"]
+
+[node name="RallyDirector" type="Node" unique_id=1505912648]
+script = ExtResource("1")
+
+[node name="Sounds" type="AudioStreamPlayer" parent="." unique_id=158967184]
+process_mode = 3
+bus = &"Interface"
+script = ExtResource("2")
+count = ExtResource("3")
+go = ExtResource("4")
+checkpoint = ExtResource("5")
+penalty = ExtResource("6")
+finish = ExtResource("7")
+click = ExtResource("8")

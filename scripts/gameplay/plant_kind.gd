@@ -8,6 +8,8 @@ extends Resource
 ## Cheaper stand-in drawn beyond `detail_distance`. Optional.
 @export var far_mesh: Mesh
 @export var detail_distance := 130.0
+## The far mesh is drawn up close too, and `mesh` only adds detail to it.
+@export var keeps_far_mesh := false
 ## Beyond this distance the plant is not drawn at all. 0 = always drawn.
 @export var view_distance := 0.0
 @export var material: Material
@@ -16,9 +18,27 @@ extends Resource
 @export_group("Where it grows")
 ## Average gap between candidates, metres.
 @export var spacing := 8.0
+## A crop: sown in straight rows along X, `spacing` apart, instead of growing where it likes. The
+## mesh is a piece of a row, as long as the spacing.
+@export var in_rows := false
+## Grows only along the trail, not along the road. The distances below then count from it.
+@export var along_trail := false
 ## Allowed distance from the road edge, metres.
 @export var road_gap := 5.0
 @export var road_reach := 1000.0
+## The part of the stage where it grows, seen from above: x and z in metres. Empty = everywhere.
+@export var area := Rect2()
+## Heights between which it grows, in metres: for treelines.
+@export var lowest := -1000.0
+@export var highest := 1000.0
+## Slopes between which it grows, in metres up per metre.
+@export var flattest := 0.0
+@export var steepest := 10.0
+## Grows only this close to a stream or pond, in metres, at most 20. 0 = anywhere.
+@export_range(0.0, 20.0, 0.5) var near_water := 0.0
+## Keeps this far away from a stream, a pond or a dry river bed, in metres. Off by default: plants
+## stand in dry beds too.
+@export var shore_gap := -100.0
 ## Chance of growing at a candidate spot, inside and outside of its groves.
 @export_range(0.0, 1.0) var density_in_groves := 0.8
 @export_range(0.0, 1.0) var density_outside := 0.06

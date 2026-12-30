@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://esvanvs768yq"]
+
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "borrasca_wash"
+title = "BORRASCA WASH"
+description = "Flat out over a dry lake at sunrise, along a ridge in the badlands, up a narrow gorge to a palm spring, then a granite mountain."
+ground = "Dry lake bed, gravel, blow sand, whoops, stone steps and a muddy spring"
+scene = "res://scenes/tracks/BorrascaWash.tscn"
+length = 2648
+checkpoints = 15

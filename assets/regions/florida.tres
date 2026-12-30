@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://day4mbw72wmhj"]
+
+[ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "FLORIDA"
+state = "Florida"
+area = "Big Cypress country, west of Miami"
+landscape = "Limestone tracks through swamp, sawgrass and palms."
+longitude = -81.2
+latitude = 25.9

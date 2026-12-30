@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://gu818qbyjpd4"]
+
+[ext_resource type="Script" uid="uid://b3g1m0l3nbaw1" path="res://scripts/ui/stage_hud.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="plate"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.075, 0.06, 0.82)
+skew = Vector2(0.12, 0)
+border_width_left = 8
+border_color = Color(0.93, 0.62, 0.13, 1)
+
+[sub_resource type="FontVariation" id="label"]
+variation_embolden = 0.6
+
+[sub_resource type="FontVariation" id="number"]
+variation_embolden = 1.1
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[node name="StageHUD" type="CanvasLayer" unique_id=363262223]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="." unique_id=655489397]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RunPlate" type="PanelContainer" parent="Root" unique_id=511610868]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(292, 0)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 40.0
+offset_top = 28.0
+offset_right = 332.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="Rows" type="VBoxContainer" parent="Root/RunPlate" unique_id=1493587953]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="StageTitle" type="Label" parent="Root/RunPlate/Rows" unique_id=521585131]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 17
+text = "PINE HOLLOW"
+
+[node name="Clock" type="Label" parent="Root/RunPlate/Rows" unique_id=1676786405]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 46
+text = "0:00.00"
+
+[node name="Penalty" type="Label" parent="Root/RunPlate/Rows" unique_id=1893083227]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.3, 1)
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 21
+text = "+10 s PENALTY"
+
+[node name="Checkpoint" type="Label" parent="Root/RunPlate/Rows" unique_id=880694325]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 19
+text = "CHECKPOINT  0 / 14"
+
+[node name="Distance" type="Label" parent="Root/RunPlate/Rows" unique_id=150832969]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 19
+text = "NEXT  230 m"
+
+[node name="BestTime" type="Label" parent="Root/RunPlate/Rows" unique_id=1352898390]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.72, 1)
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 17
+text = "BEST  -:--.--"
+
+[node name="SplitPlate" type="PanelContainer" parent="Root" unique_id=845271296]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -290.0
+offset_top = 28.0
+offset_right = -40.0
+offset_bottom = 120.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="Rows" type="VBoxContainer" parent="Root/SplitPlate" unique_id=1702697613]
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="SplitTitle" type="Label" parent="Root/SplitPlate/Rows" unique_id=2015995225]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("label")
+theme_override_font_sizes/font_size = 19
+text = "CHECKPOINT 3"
+horizontal_alignment = 1
+
+[node name="SplitValue" type="Label" parent="Root/SplitPlate/Rows" unique_id=971049487]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 40
+text = "-0.84"
+horizontal_alignment = 1
+
+[node name="Count" type="Label" parent="Root" unique_id=1530709151]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = -20.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.075, 0.06, 1)
+theme_override_constants/outline_size = 28
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 150
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Warning" type="Label" parent="Root" unique_id=411678092]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -100.0
+offset_right = 400.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.075, 0.06, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 38
+text = "WRONG WAY"
+horizontal_alignment = 1
+vertical_alignment = 1

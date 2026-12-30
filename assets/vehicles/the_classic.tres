@@ -1,38 +1,24 @@
-[gd_resource type="Resource" script_class="VehicleSpecs" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="VehicleSpecs" format=3 uid="uid://dbtu73hbc5rfh"]
 
-[ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddsj6u1hfyk7" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
+[ext_resource type="Resource" uid="uid://bq6hf8ykouvwu" path="res://assets/audio/v6_truck.tres" id="2"]
 
 [resource]
 script = ExtResource("1")
 display_name = "The Classic"
-top_speed_kmh = 135.0
-reverse_speed_kmh = 35.0
 acceleration = 6.2
 braking = 11.0
-front_drive_share = 0.0
-throttle_lag = 0.25
-brake_lag = 0.12
-gear_speeds_kmh = PackedFloat32Array(38, 72, 106, 145)
-gear_pull = PackedFloat32Array(1.25, 1.1, 0.95, 0.85)
-shift_time = 0.2
-front_grip = 1.05
+engine_voice = ExtResource("2")
+engine_tone = 0.93
+idle_rpm = 650.0
+launch_rpm = 1800.0
+rear_diff_bias = 2.6
+four_wheel_drag = 0.3
 rear_grip = 0.96
 slide_grip = 0.78
-peak_slip_degrees = 9.0
-power_slide = 0.95
+power_slide = 0.86
 handbrake_grip = 0.25
 handbrake_turn = 7.0
-handbrake_release = 0.5
-max_steer_degrees = 34.0
-steer_rate_slow = 5.5
-steer_rate_fast = 3.0
 counter_steer_assist = 0.6
-max_slide_degrees = 32.0
-fast_slide_share = 0.5
-slide_recovery = 8.0
-wheel_radius = 0.42
-suspension_length = 0.4
 suspension_frequency = 1.55
-suspension_damping = 0.4
-rebound_damping = 0.8
 body_roll = 1.0

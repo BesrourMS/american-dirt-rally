@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://8vubdoo7o2s4"]
+
+[ext_resource type="ArrayMesh" uid="uid://bqys3isj6tshy" path="res://assets/models/sheep_wagon.obj" id="1"]
+[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="2"]
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(2.3, 2.8, 4)
+
+[node name="SheepWagon" type="StaticBody3D" unique_id=821947384]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=518099943]
+material_override = ExtResource("2")
+mesh = ExtResource("1")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=622750699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("box0")

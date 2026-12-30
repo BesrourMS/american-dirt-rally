@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://cg4df15fwswy8"]
+
+[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sagehen_rim"
+title = "SAGEHEN RIM"
+description = "Flat out across the sagebrush, down an old wagon grade through the red cliffs, then up to a lake below the peaks."
+ground = "Fast ranch roads with jumps, sandstone ledges, sand, wet clay and a creek"
+scene = "res://scenes/tracks/SagehenRim.tscn"
+length = 2774
+checkpoints = 15

@@ -5,7 +5,11 @@ extends Camera3D
 ## Everything it follows is smoothed on its own: heading, height, slope, distance and
 ## field of view. That keeps bumps in the truck and out of the picture.
 
-@export var target: PickupTruck
+## The truck to follow, or null while there is none.
+var target: PickupTruck:
+	set(truck):
+		target = truck
+		set_process(target != null)
 
 @export_group("Framing")
 @export var distance := 6.4
@@ -47,6 +51,7 @@ var _snap_tick := 0
 func _ready() -> void:
 	# The camera follows the interpolated truck every rendered frame by itself.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	set_process(target != null)
 
 
 ## Jump straight behind the target, e.g. after a reset. Call it from the physics step.

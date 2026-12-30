@@ -1,30 +1,54 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://cpk80ffemyjmn"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/main.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/tracks/RallyStage01.tscn" id="2"]
+[ext_resource type="Script" uid="uid://clr0ushl8nnyb" path="res://scripts/gameplay/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/Rancher.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="3"]
-[ext_resource type="Script" path="res://scripts/vehicles/chase_camera.gd" id="4"]
+[ext_resource type="Script" uid="uid://dsa0wnwccobhn" path="res://scripts/vehicles/chase_camera.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/RacingHUD.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/vehicles/Rancher.tscn" id="6"]
+[ext_resource type="Script" uid="uid://druqsua5q7jmn" path="res://scripts/gameplay/trail_guide.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/rally/RallyDirector.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StageHUD.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StageMenus.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MapMenu.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LoadingScreen.tscn" id="11"]
+[ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="12"]
+[ext_resource type="Resource" path="res://assets/regions/colorado.tres" id="13"]
+[ext_resource type="Resource" path="res://assets/regions/wyoming.tres" id="14"]
+[ext_resource type="Resource" path="res://assets/regions/texas.tres" id="15"]
+[ext_resource type="Resource" path="res://assets/regions/california.tres" id="16"]
+[ext_resource type="Resource" path="res://assets/regions/florida.tres" id="17"]
+[ext_resource type="Resource" path="res://assets/stages/pine_hollow.tres" id="18"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=827256047]
 process_mode = 3
 script = ExtResource("1")
-trucks = Array[PackedScene]([ExtResource("6"), ExtResource("3")])
+trucks = Array[PackedScene]([ExtResource("2"), ExtResource("3")])
+regions = Array[ExtResource("12")]([ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17")])
+practice = ExtResource("18")
 
-[node name="RallyStage01" parent="." instance=ExtResource("2")]
-process_mode = 1
-
-[node name="PickupTruck" parent="." instance=ExtResource("6")]
-process_mode = 1
-
-[node name="ChaseCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1649131071]
 process_mode = 1
 current = true
 fov = 62.0
 near = 0.1
-far = 1500.0
+far = 1800.0
 script = ExtResource("4")
-target = NodePath("../PickupTruck")
 
-[node name="RacingHUD" parent="." instance=ExtResource("5")]
+[node name="RacingHUD" parent="." unique_id=1479410060 instance=ExtResource("5")]
+visible = false
+
+[node name="TrailGuide" type="Node" parent="." unique_id=237339506]
+process_mode = 1
+script = ExtResource("6")
+
+[node name="RallyDirector" parent="." unique_id=878863310 instance=ExtResource("7")]
+process_mode = 1
+
+[node name="StageHUD" parent="." unique_id=120729340 instance=ExtResource("8")]
+process_mode = 1
+
+[node name="StageMenus" parent="." unique_id=435343190 instance=ExtResource("9")]
+
+[node name="MapMenu" parent="." unique_id=1542766294 instance=ExtResource("10")]
+
+[node name="LoadingScreen" parent="." unique_id=2041549718 instance=ExtResource("11")]

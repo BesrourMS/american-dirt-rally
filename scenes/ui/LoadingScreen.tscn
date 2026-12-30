@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://d0islqmpn31h2"]
+
+[ext_resource type="Script" uid="uid://c63ylio0rp1vf" path="res://scripts/ui/loading_screen.gd" id="1"]
+[ext_resource type="Theme" uid="uid://6l3g2g6r4g43" path="res://assets/ui/menu_theme.tres" id="2"]
+
+[sub_resource type="FontVariation" id="number"]
+variation_embolden = 1.1
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(1, 1, 1, 0.12)
+skew = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.95, 0.65, 0.16, 1)
+skew = Vector2(0.5, 0)
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1303534543]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="." unique_id=766372179]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+
+[node name="Back" type="ColorRect" parent="Root" unique_id=545172833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.075, 0.06, 1)
+
+[node name="Rows" type="VBoxContainer" parent="Root" unique_id=1361812943]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 110.0
+offset_top = -130.0
+offset_right = -110.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Root/Rows" unique_id=671283242]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 68
+text = "LOST LODE PASS"
+
+[node name="Summary" type="Label" parent="Root/Rows" unique_id=374581073]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 24
+text = "2.4 km"
+
+[node name="Description" type="Label" parent="Root/Rows" unique_id=1504727426]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
+theme_override_font_sizes/font_size = 20
+text = "Over the pass."
+autowrap_mode = 2
+
+[node name="Gap1" type="Control" parent="Root/Rows" unique_id=290364903]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Bar" type="ProgressBar" parent="Root/Rows" unique_id=1992732916]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false

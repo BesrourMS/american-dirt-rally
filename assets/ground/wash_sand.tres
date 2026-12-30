@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://c064nigpeplf1"]
+
+[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://0ty2gdlfw70r" path="res://assets/audio/tyres/roll_sand.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://dtar1ckswesga" path="res://assets/audio/tyres/slide_sand.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://payombf7q32g" path="res://assets/audio/tyres/spin_sand.wav" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Dry wash"
+grip = 0.6
+drag = 0.03
+give = 0.07
+depth = 0.3
+digging = 0.03
+stickiness = 1.15
+dust = 0.8
+dust_tint = Color(1.1, 0.84, 0.7, 1)
+clod_colour = Color(0.6, 0.38, 0.27, 1)
+stones = 0.0
+roll_sound = ExtResource("2")
+crunch_sound = ExtResource("2")
+slide_sound = ExtResource("3")
+spin_sound = ExtResource("4")
+paint = Color(0, 1, 0, 0)

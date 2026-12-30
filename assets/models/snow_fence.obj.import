@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bm1qmvocrq2n3"
+path="res://.godot/imported/snow_fence.obj-fb0d4e807b6d5b819e64610c3e8db2a0.mesh"
+
+[deps]
+
+files=["res://.godot/imported/snow_fence.obj-fb0d4e807b6d5b819e64610c3e8db2a0.mesh"]
+
+source_file="res://assets/models/snow_fence.obj"
+dest_files=["res://.godot/imported/snow_fence.obj-fb0d4e807b6d5b819e64610c3e8db2a0.mesh", "res://.godot/imported/snow_fence.obj-fb0d4e807b6d5b819e64610c3e8db2a0.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1402,6 +1402,134 @@ def build_corner_sign():
                             "yellow": ((0.93, 0.66, 0.08), 0, .7)})
 
 
+def build_boulder(name, seed, shape):
+    """Bare rock for trails, about 1 m in radius. Its flat faces are also its collision shape."""
+    rng, m = np.random.default_rng(seed), Mesh()
+    v, out = icosphere(1)
+    cuts = [(d / np.linalg.norm(d), rng.uniform(0.72, 0.92)) for d in rng.normal(0, 1, (7, 3))]  # split along flat planes
+    pts = []
+    for p in v:
+        p = p * rng.uniform(0.94, 1.04)
+        for d, reach in cuts:
+            over = float(np.dot(p, d)) - reach
+            p = p - d * over if over > 0 else p
+        pts.append(p * np.array(shape))
+    for a, b, c in out:
+        n = np.cross(pts[b] - pts[a], pts[c] - pts[a])
+        size = np.linalg.norm(n)
+        if size < 1e-6:
+            continue
+        up = n[1] / size
+        col = np.array((0.50, 0.45, 0.385)) * (0.70 + 0.30 * up) * rng.uniform(0.90, 1.10)
+        m.tri("rock", pts[a], pts[b], pts[c], np.clip(col, 0, 1))
+    m.write(name, {"rock": ((1, 1, 1), 0, 1.0)}, colours=True)
+
+
+def build_fallen_tree():
+    """A trunk along +X from its roots at x = 0 to the snapped end at x = 7. Radius 1: the stage scales Y and Z."""
+    rng, m = np.random.default_rng(12), Mesh()
+    k, bark, wood = 10, np.array((0.30, 0.235, 0.175)), np.array((0.66, 0.52, 0.34))
+    stations = np.linspace(0, 7, 12)
+    wobble = np.cumsum(rng.normal(0, .05, (len(stations), 2)), 0)
+    rings = []
+    for i, x in enumerate(stations):
+        r = (1.0 + 0.55 * math.exp(-x / .35)) * (1 - 0.012 * x)
+        rings.append([np.array((x, wobble[i, 0] + math.sin(2 * math.pi * j / k) * r * rng.uniform(.94, 1.05),
+                                wobble[i, 1] + math.cos(2 * math.pi * j / k) * r * rng.uniform(.94, 1.05))) for j in range(k)])
+    for j in range(k):  # splinters at the snapped end
+        rings[-1][j][0] += rng.uniform(-.25, .30)
+    for a, b in zip(rings, rings[1:]):
+        for j in range(k):
+            n = (j + 1) % k
+            m.quad("prop", a[j], a[n], b[n], b[j], np.clip(bark * rng.uniform(.82, 1.15), 0, 1))
+    tip = sum(rings[-1]) / k - np.array((.18, 0, 0))
+    for j in range(k):
+        m.tri("prop", tip, rings[-1][j], rings[-1][(j + 1) % k], wood * rng.uniform(.85, 1.1))
+    root = sum(rings[0]) / k
+    for j in range(k):
+        m.tri("prop", root, rings[0][(j + 1) % k], rings[0][j], bark * .7)
+    for j in range(9):  # torn roots
+        way = 2 * math.pi * (j + rng.random() * .6) / 9
+        reach = rng.uniform(1.8, 3.6)
+        start = root + np.array((0.12, math.sin(way) * .9, math.cos(way) * .9))
+        m.tris.setdefault("prop", [])
+        before = len(m.tris["prop"])
+        m.beam("prop", start, root + np.array((-rng.uniform(.05, .3), math.sin(way) * reach, math.cos(way) * reach)), rng.uniform(.05, .09))
+        m.tris["prop"][before:] = [(p, n, (np.clip(bark * .85, 0, 1),) * 3) for p, n, _ in m.tris["prop"][before:]]
+    m.write("fallen_tree", {"prop": ((1, 1, 1), 0, 1.0)}, colours=True)
+
+
+def build_trail_sign():
+    """Plank board on two posts, facing +Z. The words are a Label3D in TrailSign.tscn."""
+    m = Mesh()
+    wood, plank = (0.36, 0.27, 0.19), (0.50, 0.37, 0.24)
+    for x in (-0.72, 0.72):
+        coloured_box(m, (x - 0.06, -0.6, -0.06), (x + 0.06, 1.72, 0.06), wood)
+    for i in range(3):
+        y = 0.86 + 0.28 * i
+        coloured_box(m, (-1.05 - 0.03 * (i % 2), y, 0.06), (1.05 + 0.03 * ((i + 1) % 2), y + 0.265, 0.10), plank, (0.95, 1.06, 0.9)[i])
+    m.write("trail_sign", {"prop": ((1, 1, 1), 0, 1.0)}, colours=True)
+
+
+def build_gate_post():
+    """A checkpoint flag: the pole here, the cloth in its own mesh so its colour can change."""
+    m, cloth = Mesh(), Mesh()
+    coloured_box(m, (-0.035, -0.5, -0.035), (0.035, 2.75, 0.035), (0.30, 0.27, 0.24))
+    coloured_box(m, (-0.16, -0.02, -0.16), (0.16, 0.05, 0.16), (0.22, 0.20, 0.18))
+    coloured_box(m, (-0.05, 2.75, -0.05), (0.05, 2.83, 0.05), (0.95, 0.65, 0.16))
+    top = [(0.04, 2.72), (0.30, 2.70), (0.52, 2.58), (0.62, 2.38)]  # curved like a sail
+    low = [(0.04, 1.02), (0.30, 1.00), (0.52, 1.02), (0.62, 1.10)]
+    for z, flip in ((0.012, False), (-0.012, True)):
+        for i in range(3):
+            q = [(*low[i], z), (*low[i + 1], z), (*top[i + 1], z), (*top[i], z)]
+            cloth.quad("cloth", *(reversed(q) if flip else q))
+    m.write("gate_post", {"prop": ((1, 1, 1), 0, 1.0)}, colours=True)
+    cloth.write("gate_flag", {"cloth": ((1, 1, 1), 0, 0.9)})
+
+
+def build_arch_leg():
+    """Lattice tower, 5.2 m high, for the start and finish arches."""
+    m = Mesh()
+    steel, foot = np.array((0.34, 0.33, 0.32)), (0.86, 0.56, 0.12)
+    r, high = 0.21, 5.2
+
+    def bar(a, b, half, tone):
+        before = len(m.tris.get("prop", []))
+        m.beam("prop", a, b, half)
+        m.tris["prop"][before:] = [(p, n, (np.clip(steel * tone, 0, 1),) * 3) for p, n, _ in m.tris["prop"][before:]]
+    corners = [(-r, -r), (r, -r), (r, r), (-r, r)]
+    for x, z in corners:
+        bar((x, -0.4, z), (x, high, z), 0.028, 1.0)
+    bays = 7
+    for i in range(bays):
+        a, b = 0.25 + (high - 0.3) * i / bays, 0.25 + (high - 0.3) * (i + 1) / bays
+        for k in range(4):
+            (x0, z0), (x1, z1) = corners[k], corners[(k + 1) % 4]
+            bar((x0, a, z0), (x1, a, z1), 0.014, 0.85)
+            bar((x0, a, z0) if i % 2 else (x1, a, z1), (x1, b, z1) if i % 2 else (x0, b, z0), 0.012, 0.75)
+    coloured_box(m, (-0.42, -0.35, -0.42), (0.42, 0.22, 0.42), foot)
+    m.write("arch_leg", {"prop": ((1, 1, 1), 0, 1.0)}, colours=True)
+
+
+def build_barrier():
+    """Striped board on two trestles, 2.2 m wide."""
+    m = Mesh()
+    wood, red, white = (0.42, 0.33, 0.24), (0.74, 0.12, 0.08), (0.86, 0.83, 0.77)
+    for x in (-0.85, 0.85):
+        for z in (-0.30, 0.30):
+            before = len(m.tris.get("prop", []))
+            m.beam("prop", (x, -0.15, z), (x, 1.12, 0.0), 0.035)
+            m.tris["prop"][before:] = [(p, n, (np.array(wood),) * 3) for p, n, _ in m.tris["prop"][before:]]
+    for y in (0.42, 0.80):
+        coloured_box(m, (-1.10, y, -0.030), (1.10, y + 0.24, 0.030), white)
+        for z, flip in ((0.033, False), (-0.033, True)):
+            for i in range(5):
+                x = -1.02 + i * 0.42
+                q = [(x, y, z), (x + 0.20, y, z), (x + 0.34, y + 0.24, z), (x + 0.14, y + 0.24, z)]
+                m.quad("prop", *(reversed(q) if flip else q), np.array(red))
+    m.write("barrier", {"prop": ((1, 1, 1), 0, 1.0)}, colours=True)
+
+
 SUN = (-0.568, 0.469, 0.676)  # towards the sun; keep in step with the Sun node in RallyStage01
 
 
@@ -1543,6 +1671,30 @@ def build_textures():
     im = Image.fromarray((np.clip(sky, 0, 1) * 255).astype(np.uint8)).resize((2048, 1024), Image.BICUBIC)
     im.save(TEXTURES / "sky.png")
     print("sky", im.size)
+    # patterns for the trail's grounds, one per channel: red mud, green sand, blue rock, alpha asphalt
+    rng = np.random.default_rng(21)
+    mud = 0.62 * tile_noise(rng, s, 1.7, 3) + 0.38 * tile_noise(rng, s, 1.0, 12)
+    yy, xx = np.mgrid[0:s, 0:s] / s
+    sway = tile_noise(rng, s, 2.2, 1) * 1.6 + tile_noise(rng, s, 1.5, 6) * 0.35
+    sand = 0.5 + 0.30 * np.sin(2 * math.pi * (26 * yy + 3 * xx + sway)) * (0.35 + 0.65 * tile_noise(rng, s, 1.8, 2)) + 0.26 * (tile_noise(rng, s, 0.35) - 0.5)
+    seeds = rng.uniform(0, 1, (46, 2))  # cracks: borders between the nearest two of these points
+    warp = np.stack([yy + 0.05 * (tile_noise(rng, s, 1.6, 3) - .5), xx + 0.05 * (tile_noise(rng, s, 1.6, 3) - .5)], -1)
+    first, second = np.full((s, s), 9.0), np.full((s, s), 9.0)
+    for q in seeds:
+        away = np.abs(warp - q)
+        d = np.hypot(*np.moveaxis(np.minimum(away, 1 - away), -1, 0))
+        second = np.where(d < first, first, np.minimum(second, d))
+        first = np.minimum(first, d)
+    crack = np.clip((second - first) / 0.013, 0, 1)
+    rock = (0.45 + 0.55 * tile_noise(rng, s, 1.25, 2)) * (0.35 + 0.65 * crack)
+    tar = 0.56 + 0.34 * (tile_noise(rng, s, 0.15) - 0.5) + 0.30 * (tile_noise(rng, s, 1.7, 2) - 0.5)
+    split = np.abs(tile_noise(rng, s, 1.75, 2) - 0.5)
+    tar = tar * (0.30 + 0.70 * np.clip(split / 0.010, 0, 1))
+    img = np.clip(np.stack([mud, sand, rock, np.maximum(tar, 0.05)], -1), 0, 1)
+    Image.fromarray((img * 255).astype(np.uint8), "RGBA").save(TEXTURES / "ground_patterns.png")
+    print("ground_patterns", img.shape)
+    waves = 0.6 * tile_noise(rng, 512, 2.0, 5) + 0.4 * tile_noise(rng, 512, 1.6, 12)
+    save("water_normal", relief_map(np.repeat(waves[..., None], 3, -1), 5.0))
 
 
 if __name__ == "__main__":
@@ -1565,5 +1717,13 @@ if __name__ == "__main__":
     build_rear_axle()
     build_rock("rock", 3)
     build_corner_sign()
+    build_boulder("boulder_a", 41, (1.0, 0.62, 0.86))
+    build_boulder("boulder_b", 42, (0.92, 0.80, 1.0))
+    build_boulder("boulder_c", 43, (1.1, 0.50, 0.9))
+    build_fallen_tree()
+    build_trail_sign()
+    build_gate_post()
+    build_arch_leg()
+    build_barrier()
     build_mountains()
     build_textures()

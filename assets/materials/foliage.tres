@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://fuqmaurxhw1f"]
 
-[ext_resource type="Shader" path="res://assets/materials/foliage.gdshader" id="1"]
+[ext_resource type="Shader" uid="uid://c5qp6fu4snl6e" path="res://assets/materials/foliage.gdshader" id="1"]
 
 [resource]
 render_priority = 0

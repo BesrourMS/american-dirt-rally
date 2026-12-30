@@ -1,0 +1,127 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://bgs1xfiwn4yl5"]
+
+[sub_resource type="AudioEffectHardLimiter" id="limiter"]
+resource_name = "HardLimiter"
+ceiling_db = -0.5
+
+[sub_resource type="AudioEffectPanner" id="pan_Floor"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Bird"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Water"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Exhaust"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Hood"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_FrontTyres"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_RearTyres"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Cab"]
+resource_name = "Panner"
+
+[resource]
+bus/0/effect/0/effect = SubResource("limiter")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Engine"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -2.5
+bus/1/send = &"Master"
+bus/2/name = &"Tyres"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/3/name = &"Chassis"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 3.0
+bus/3/send = &"Master"
+bus/4/name = &"Nature"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"
+bus/5/name = &"Exhaust"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Engine"
+bus/5/effect/0/effect = SubResource("pan_Exhaust")
+bus/5/effect/0/enabled = true
+bus/6/name = &"Hood"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"Engine"
+bus/6/effect/0/effect = SubResource("pan_Hood")
+bus/6/effect/0/enabled = true
+bus/7/name = &"FrontTyres"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"Tyres"
+bus/7/effect/0/effect = SubResource("pan_FrontTyres")
+bus/7/effect/0/enabled = true
+bus/8/name = &"RearTyres"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"Tyres"
+bus/8/effect/0/effect = SubResource("pan_RearTyres")
+bus/8/effect/0/enabled = true
+bus/9/name = &"Cab"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = 0.0
+bus/9/send = &"Chassis"
+bus/9/effect/0/effect = SubResource("pan_Cab")
+bus/9/effect/0/enabled = true
+bus/10/name = &"Floor"
+bus/10/solo = false
+bus/10/mute = false
+bus/10/bypass_fx = false
+bus/10/volume_db = 0.0
+bus/10/send = &"Chassis"
+bus/10/effect/0/effect = SubResource("pan_Floor")
+bus/10/effect/0/enabled = true
+bus/11/name = &"Bird"
+bus/11/solo = false
+bus/11/mute = false
+bus/11/bypass_fx = false
+bus/11/volume_db = 0.0
+bus/11/send = &"Nature"
+bus/11/effect/0/effect = SubResource("pan_Bird")
+bus/11/effect/0/enabled = true
+bus/12/name = &"Interface"
+bus/12/solo = false
+bus/12/mute = false
+bus/12/bypass_fx = false
+bus/12/volume_db = -3.0
+bus/12/send = &"Master"
+bus/13/name = &"Water"
+bus/13/solo = false
+bus/13/mute = false
+bus/13/bypass_fx = false
+bus/13/volume_db = 0.0
+bus/13/send = &"Nature"
+bus/13/effect/0/effect = SubResource("pan_Water")
+bus/13/effect/0/enabled = true

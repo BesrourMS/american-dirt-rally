@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://c5h66ckhjyyll"]
+
+[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bo2nipwu70hus" path="res://assets/audio/tyres/roll_grass.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://bsudju2mis873" path="res://assets/audio/tyres/slide_grass.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://7k0jyf5o3dk7" path="res://assets/audio/tyres/spin.wav" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Short grass"
+grip = 0.79
+drag = 0.2
+dust = 0.7
+dust_tint = Color(1.02, 0.9, 0.76, 1)
+clod_colour = Color(0.4, 0.27, 0.18, 1)
+stones = 0.3
+roll_sound = ExtResource("2")
+slide_sound = ExtResource("3")
+spin_sound = ExtResource("4")
