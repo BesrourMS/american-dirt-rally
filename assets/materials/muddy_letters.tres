@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://0cjaptibtk3o"]
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
 
-[ext_resource type="Shader" uid="uid://egpqhcr6suky" path="res://assets/materials/muddy_letters.gdshader" id="1"]
-[ext_resource type="Texture2D" uid="uid://vmfuhlwthus7" path="res://assets/textures/mud_spatter.png" id="2"]
+[ext_resource type="Shader" path="res://assets/materials/muddy_letters.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/mud_spatter.png" id="2"]
 
 [resource]
 shader = ExtResource("1")

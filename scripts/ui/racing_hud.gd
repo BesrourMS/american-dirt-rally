@@ -9,9 +9,9 @@ const KEY_ROWS := [["accelerate"], ["brake"], ["steer_left", "steer_right"], ["h
 	["toggle_four_wheel"], ["toggle_diff_lock"], ["reset_vehicle"], ["restart_stage"], ["switch_truck"],
 	["ignition"], ["pause"]]
 
-const LAMP_OFF := Color(1.0, 1.0, 1.0, 0.28)
-const LAMP_ON := Color(1.0, 0.3, 0.16)
-const ENGAGED := Color(1.0, 0.78, 0.22)
+const LAMP_OFF := UiColours.DIM
+const LAMP_ON := UiColours.BAD
+const ENGAGED := UiColours.ACCENT_LETTERS
 
 var truck: PickupTruck:
 	set(new_truck):
@@ -30,7 +30,7 @@ var _message_fade: Tween
 
 @onready var _speed: Label = %Speed
 @onready var _speed_metric: Label = %SpeedMetric
-@onready var _rev_bar: SegmentBar = %RevBar
+@onready var _rev_bar: RevDial = %RevBar
 @onready var _rpm: Label = %Rpm
 @onready var _drive_mode: Label = %DriveMode
 @onready var _diff_lock: Label = %DiffLock
@@ -58,6 +58,7 @@ func _process(_delta: float) -> void:
 		_shown_speed = roundi(kmh)
 		_speed.text = str(roundi(kmh * KMH_TO_MPH))
 		_speed_metric.text = "%d km/h" % _shown_speed
+	_rev_bar.redline_rpm = truck.specs.redline_rpm
 	_rev_bar.value = truck.engine.rpm / truck.specs.redline_rpm
 	_rpm.text = "%d rpm" % (roundi(truck.engine.rpm / 50.0) * 50)
 	if truck.gear != _shown_gear:

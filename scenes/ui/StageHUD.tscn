@@ -1,47 +1,19 @@
-[gd_scene format=3 uid="uid://cx68nmsf0waq1"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://b3g1m0l3nbaw1" path="res://scripts/ui/stage_hud.gd" id="1"]
-
-[sub_resource type="StyleBoxFlat" id="plate"]
-content_margin_left = 26.0
-content_margin_top = 8.0
-content_margin_right = 26.0
-content_margin_bottom = 10.0
-bg_color = Color(0.09, 0.075, 0.06, 0.82)
-skew = Vector2(0.12, 0)
-border_width_left = 8
-border_color = Color(0.93, 0.62, 0.13, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-corner_detail = 6
-
-[sub_resource type="FontVariation" id="label"]
-variation_embolden = 0.6
-
-[sub_resource type="FontVariation" id="number"]
-variation_embolden = 1.1
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
-
-[sub_resource type="StyleBoxFlat" id="limit_track"]
-bg_color = Color(1, 1, 1, 0.16)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[ext_resource type="Script" path="res://scripts/ui/stage_hud.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
 
 [sub_resource type="StyleBoxFlat" id="limit_fill"]
 bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
 
-[node name="StageHUD" type="CanvasLayer" unique_id=1400885837]
+[node name="StageHUD" type="CanvasLayer"]
 script = ExtResource("1")
 
-[node name="Root" type="Control" parent="." unique_id=1371269960]
+[node name="Root" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,170 +21,212 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="RunPlate" type="PanelContainer" parent="Root" unique_id=1052019989]
+[node name="RunPlate" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(292, 0)
 layout_mode = 1
+custom_minimum_size = Vector2(286, 0)
 anchors_preset = -1
-offset_left = 40.0
-offset_top = 28.0
-offset_right = 332.0
-offset_bottom = 180.0
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30.0
+offset_top = 26.0
+offset_right = 316.0
+offset_bottom = 176.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("plate")
+theme_type_variation = &"Plate"
 
-[node name="Rows" type="VBoxContainer" parent="Root/RunPlate" unique_id=419562146]
+[node name="Rows" type="VBoxContainer" parent="Root/RunPlate"]
 layout_mode = 2
-theme_override_constants/separation = -3
+mouse_filter = 2
+theme_override_constants/separation = 1
 
-[node name="StageTitle" type="Label" parent="Root/RunPlate/Rows" unique_id=181818532]
+[node name="StageTitle" type="Label" parent="Root/RunPlate/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 16
 text = "PINE HOLLOW"
 
-[node name="Clock" type="Label" parent="Root/RunPlate/Rows" unique_id=328674844]
+[node name="Clock" type="Label" parent="Root/RunPlate/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"Figure"
+theme_override_font_sizes/font_size = 58
 text = "0:00.00"
 
-[node name="Penalty" type="Label" parent="Root/RunPlate/Rows" unique_id=1080710782]
+[node name="Penalty" type="Label" parent="Root/RunPlate/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.42, 0.3, 1)
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 21
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(1, 0.34, 0.27, 1)
+theme_override_font_sizes/font_size = 18
 text = "+10 s PENALTY"
 
-[node name="Checkpoint" type="Label" parent="Root/RunPlate/Rows" unique_id=2135415772]
-unique_name_in_owner = true
+[node name="Gap1" type="Control" parent="Root/RunPlate/Rows"]
 layout_mode = 2
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 19
-text = "CHECKPOINT  0 / 14"
-
-[node name="Distance" type="Label" parent="Root/RunPlate/Rows" unique_id=252319407]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 19
-text = "NEXT  230 m"
-
-[node name="BestTime" type="Label" parent="Root/RunPlate/Rows" unique_id=476498878]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.8, 0.72, 1)
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 17
-text = "BEST  -:--.--"
-
-[node name="SplitPlate" type="PanelContainer" parent="Root" unique_id=259524199]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -290.0
-offset_top = 28.0
-offset_right = -40.0
-offset_bottom = 120.0
-grow_horizontal = 0
+custom_minimum_size = Vector2(0, 4)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("plate")
 
-[node name="Rows" type="VBoxContainer" parent="Root/SplitPlate" unique_id=1971982583]
-layout_mode = 2
-theme_override_constants/separation = -4
-
-[node name="SplitTitle" type="Label" parent="Root/SplitPlate/Rows" unique_id=201856389]
+[node name="GateBar" type="ProgressBar" parent="Root/RunPlate/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 19
-text = "CHECKPOINT 3"
-horizontal_alignment = 1
-
-[node name="SplitValue" type="Label" parent="Root/SplitPlate/Rows" unique_id=2011216240]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 40
-text = "-0.84"
-horizontal_alignment = 1
-
-[node name="LimitPlate" type="PanelContainer" parent="Root" unique_id=338752795]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(278, 0)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -318.0
-offset_top = 28.0
-offset_right = -40.0
-offset_bottom = 148.0
-grow_horizontal = 0
+custom_minimum_size = Vector2(0, 3)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("plate")
-
-[node name="Rows" type="VBoxContainer" parent="Root/LimitPlate" unique_id=1911828272]
-layout_mode = 2
-theme_override_constants/separation = -4
-
-[node name="LimitTitle" type="Label" parent="Root/LimitPlate/Rows" unique_id=1243079056]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("label")
-theme_override_font_sizes/font_size = 17
-text = "TIME LEFT"
-
-[node name="TimeLeft" type="Label" parent="Root/LimitPlate/Rows" unique_id=733289516]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 54
-text = "3:05.00"
-
-[node name="LimitBar" type="ProgressBar" parent="Root/LimitPlate/Rows" unique_id=1053199401]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-theme_override_styles/background = SubResource("limit_track")
-theme_override_styles/fill = SubResource("limit_fill")
+max_value = 1.0
+step = 0.001
+value = 0.4
 show_percentage = false
 
-[node name="Count" type="Label" parent="Root" unique_id=1313404378]
+[node name="Gap2" type="Control" parent="Root/RunPlate/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 3)
+mouse_filter = 2
+
+[node name="Line" type="HBoxContainer" parent="Root/RunPlate/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Checkpoint" type="Label" parent="Root/RunPlate/Rows/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+size_flags_horizontal = 3
+text = "CHECKPOINT  0 / 14"
+
+[node name="Distance" type="Label" parent="Root/RunPlate/Rows/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+horizontal_alignment = 2
+text = "NEXT  230 m"
+
+[node name="BestTime" type="Label" parent="Root/RunPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "BEST  -:--.--"
+
+[node name="SplitPlate" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
+custom_minimum_size = Vector2(222, 0)
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -252.0
+offset_top = 26.0
+offset_right = -30.0
+offset_bottom = 118.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"Plate"
+
+[node name="Rows" type="VBoxContainer" parent="Root/SplitPlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="SplitTitle" type="Label" parent="Root/SplitPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+horizontal_alignment = 2
+text = "CHECKPOINT 3"
+
+[node name="SplitValue" type="Label" parent="Root/SplitPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Figure"
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+text = "-0.84"
+
+[node name="LimitPlate" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+custom_minimum_size = Vector2(222, 0)
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -252.0
+offset_top = 26.0
+offset_right = -30.0
+offset_bottom = 146.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"Plate"
+
+[node name="Rows" type="VBoxContainer" parent="Root/LimitPlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="LimitTitle" type="Label" parent="Root/LimitPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+text = "TIME LEFT"
+
+[node name="TimeLeft" type="Label" parent="Root/LimitPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Figure"
+theme_override_font_sizes/font_size = 58
+horizontal_alignment = 2
+text = "3:05.00"
+
+[node name="Gap1" type="Control" parent="Root/LimitPlate/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 4)
+mouse_filter = 2
+
+[node name="LimitBar" type="ProgressBar" parent="Root/LimitPlate/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 4)
+mouse_filter = 2
+theme_override_styles/fill = SubResource("limit_fill")
+step = 0.01
+show_percentage = false
+
+[node name="Count" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+theme_type_variation = &"OnPicture"
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -400.0
-offset_top = -200.0
+offset_top = -220.0
 offset_right = 400.0
 offset_bottom = -20.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.09, 0.075, 0.06, 1)
-theme_override_constants/outline_size = 28
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 150
-text = "3"
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.24, 1)
+theme_override_font_sizes/font_size = 184
+theme_override_constants/shadow_outline_size = 10
 horizontal_alignment = 1
 vertical_alignment = 1
+text = "3"
 
-[node name="Warning" type="Label" parent="Root" unique_id=1172968445]
+[node name="Warning" type="Label" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
+theme_type_variation = &"OnPicture"
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
@@ -221,12 +235,11 @@ anchor_bottom = 0.5
 offset_left = -400.0
 offset_top = -100.0
 offset_right = 400.0
+offset_bottom = 0.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.42, 0.3, 1)
-theme_override_colors/font_outline_color = Color(0.09, 0.075, 0.06, 1)
-theme_override_constants/outline_size = 14
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 38
-text = "WRONG WAY"
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.34, 0.27, 1)
+theme_override_font_sizes/font_size = 42
 horizontal_alignment = 1
 vertical_alignment = 1
+text = "WRONG WAY"

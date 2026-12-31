@@ -1,23 +1,16 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://b6575nrfio32i"]
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
 
-[ext_resource type="Shader" uid="uid://t6ssrhkf7ows" path="res://assets/materials/terrain.gdshader" id="1"]
-[ext_resource type="Texture2D" uid="uid://k1cxtq50f3ao" path="res://assets/textures/grass.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dmpflr7pailfy" path="res://assets/textures/dirt.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://bdfjjt6l7qke5" path="res://assets/textures/dirt_normal.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://hitq28vrgq2h" path="res://assets/textures/grass_normal.png" id="5"]
-[ext_resource type="Texture2D" uid="uid://b6smtao7i7tcp" path="res://assets/textures/ground_patterns.png" id="6"]
+[ext_resource type="Shader" path="res://assets/materials/terrain.gdshader" id="1"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_colour.webp" id="2"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_normal.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground/macro.png" id="4"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1")
-shader_parameter/grass_texture = ExtResource("2")
-shader_parameter/dirt_texture = ExtResource("3")
-shader_parameter/dirt_normal = ExtResource("4")
-shader_parameter/grass_normal = ExtResource("5")
-shader_parameter/grass_tint = Color(0.74, 0.8, 0.6, 1)
-shader_parameter/dry_tint = Color(0.94, 0.88, 0.68, 1)
-shader_parameter/dirt_tint = Color(1, 0.87, 0.77, 1)
-shader_parameter/damp_tint = Color(0.66, 0.56, 0.48, 1)
-shader_parameter/patterns = ExtResource("6")
-shader_parameter/asphalt_tint = Color(0.36, 0.35, 0.34, 1)
-shader_parameter/line_tint = Color(0.78, 0.6, 0.18, 1)
+shader_parameter/ground_colour = ExtResource("2")
+shader_parameter/ground_normal = ExtResource("3")
+shader_parameter/macro = ExtResource("4")
+shader_parameter/turf_tint = Color(0.37, 0.375, 0.28, 1)
+shader_parameter/straw_tint = Color(0.55, 0.53, 0.42, 1)
+shader_parameter/road_tint = Color(0.5, 0.415, 0.34, 1)

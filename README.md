@@ -1,17 +1,17 @@
 # American Dirt Rally
 
 Arcade rally game for Godot 4: old-school pickup trucks on the dirt roads of the American West and beyond.
-**Current state: five regions on the US map, opened one after the other by timed special challenges, an intro, music and volume settings.**
+**Current state: five regions on the US map, opened one after the other by timed special challenges, an intro, music and volume settings. Version 0.11 is a new look for all of it: the driving is the same as in 0.10.**
 
 ## Launch
 
-1. Install Godot 4.4 or newer (standard build, no .NET needed).
+1. Install Godot 4.8 (standard build, no .NET needed) on a PC with a graphics card that runs Vulkan or Direct3D 12.
 2. In the Project Manager choose **Import** and pick `project.godot`.
 3. Press **F5**.
 
 The intro takes about twenty seconds. Any key, click, touch or gamepad button skips it.
 
-The first open imports the assets and takes a few seconds. `Import > Use Multiple Threads` is off on purpose: with it on, the
+The first open imports the assets, which takes a minute or two; later it is quick. `Import > Use Multiple Threads` is off on purpose: with it on, the
 Godot 4.8 editor sometimes crashed during that first import.
 
 ## Controls
@@ -37,7 +37,7 @@ Change any of them in Project Settings > Input Map.
 ## The map
 
 After the intro the game opens on a map of the United States. Pick a pin to see its region: the landscape, the stage, its special
-challenge, and the time limit and your best time for each truck. Amber = open, green = challenge won, grey with a padlock = locked.
+challenge, and the time limit and your best time for each truck. Orange = open, green = challenge won, grey with a padlock = locked.
 
 At first only Colorado and the practice stage are open. The regions open in this order: Colorado, Wyoming, Texas, California, Florida.
 
@@ -153,6 +153,19 @@ Driving tips:
 environment (wind, animals, water, thunder) and music. They work at once, play a sample of what they change, and are saved in
 `settings.cfg` in the user folder. Music plays in the intro and the menus, not while driving, so that the engine can be heard.
 
+## Graphics
+
+**Graphics** on the map and in the pause menu says how much the graphics card has to do. *Auto* starts high and goes down a level by itself
+when the picture stutters for five seconds; the button shows it. *High*, *Medium* and *Low* stay where you put them. The choice is saved in
+`picture.cfg` in the user folder.
+
+| | High | Medium | Low |
+| --- | --- | --- | --- |
+| 3D picture | full size, 4 x smoothing | 85 %, sharpened, 2 x | 67 %, sharpened, none |
+| Light shafts in the haze, bounced light | yes | no | no |
+| Reflections of the surroundings, contact shadows | yes | yes | no |
+| Shadows | as the stage says | a little nearer | half as far, half as fine |
+
 ## Trucks
 
 | | The Rancher | The Classic |
@@ -214,10 +227,6 @@ whoever misses it lands in the canal, and only a reset helps.
 - **Stuck?** Switch on 4WD, then the diff lock. If that is not enough, rock the truck: back a little, then full throttle, and again. That
   wears the edge of the hole down. A hint on screen says what to try next.
 
-## Gameplay Demo
-
-https://github.com/user-attachments/assets/a86ae553-2f82-4096-a856-5075bb33510f
-
 ## Where things are
 
 | Path | What it is |
@@ -242,6 +251,9 @@ https://github.com/user-attachments/assets/a86ae553-2f82-4096-a856-5075bb33510f
 | `scenes/intro/Intro.tscn`, `scripts/intro/` | The intro: its shots, cameras and words; `IntroValley.tscn` is its canyon |
 | `scenes/ui/GameLogo.tscn` | The title |
 | `scenes/ui/SoundMenu.tscn`, `scripts/audio/sound_settings.gd` | Volume sliders; the settings on disk |
+| `scripts/ui/picture_quality.gd` | The graphics levels, and what each leaves out |
+| `assets/ui/menu_theme.tres`, `scripts/ui/ui_colours.gd` | Letters, colours, buttons and panels |
+| `assets/pictures/`, `assets/ui/stage_pictures.tres` | The pictures on the loading screen and the map |
 | `scripts/audio/music.gd` | Plays the two pieces of music |
 | `scripts/vehicles/truck_driver.gd` | Who drives a truck: the player, or in the intro `scripts/intro/road_pilot.gd` |
 | `scenes/rally/` | Flags, arch and barriers |
@@ -273,7 +285,8 @@ https://github.com/user-attachments/assets/a86ae553-2f82-4096-a856-5075bb33510f
 | `assets/audio/v6_truck.tres` | The V6: which loop plays at which revs |
 | `default_bus_layout.tres` | The mix: volume of engine, tyres, chassis, nature, music and interface |
 | `tools/generate_sounds.py`, `generate_music.py` | Source of every sound and of the music; not needed to play |
-| `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py`, `generate_florida_assets.py` | Source of the models and textures; not needed to play |
+| `tools/generate_ground_textures.py`, `generate_skies.py`, `generate_plants.py`, `generate_rocks.py`, `generate_prop_textures.py`, `refine_props.py`, `generate_horizons.py`, `generate_trucks.py`, `generate_effect_textures.py` | Source of the look since version 0.11; not needed to play |
+| `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py`, `generate_florida_assets.py` | Source of the simple shapes that the look was built on, and of the collision shapes; do not run them, they would overwrite the finer models |
 | `tools/build_us_map.py` | Source of the map; not needed to play |
 
 **Tune a truck:** open its file in `assets/vehicles` and edit it in the inspector. Hover a property for its description.
@@ -296,9 +309,9 @@ Put each wheel at the height `wheel radius + suspension length - 0.129`, so the 
 frequency of 1.55). Keep the centre of mass low: a truck tips over at `half the track width / centre of mass height`, which should
 stay well above `front_grip`.
 
-**Swap The Classic's body:** in `PickupTruck.tscn`, change the `Mesh` of the `Body` node to `truck_boxy.obj` or `truck_classic.obj`.
-Paint, mud and lamps follow by themselves, because every body uses the same material slots in the same order (`TRUCK_SLOTS` in
-the asset generator). The driving does not change either: the truck's `Inertia` is set by hand, not taken from the shapes.
+**Swap The Classic's body:** in `PickupTruck.tscn`, change the `Mesh` of the `Body` node to `truck_boxy.obj` (the finished one) or `truck_classic.obj`
+(an older, simple one). Paint, mud and lamps follow by themselves, because every body uses the same material slots in the same order (`SLOTS` in
+`tools/truck_kit.py`). The driving does not change either: the truck's `Inertia` is set by hand, not taken from the shapes.
 
 **Add a stage:** make a scene with a `RallyStage` as its root; `LostLodePass.tscn` shows all the parts. `Road` is where the truck starts,
 `Trail` is optional, and any further `TrackPath` is a side road. A `Stream` is a creek. The markers under `Landmarks` pull the land up or
@@ -331,12 +344,32 @@ fine surface to sink into.
 **Change the scenery:** select `Scenery` in the stage scene. Each entry in `Plants` is one kind of plant with its
 mesh, spacing, distance from the road and colours; add an entry for a new kind. `In Rows` makes it a crop, `Wades` lets it stand in water, and `Floats` lays it on top. Then press **Rebuild Stage** on the root node.
 
-**On a slow PC:** in Project Settings turn down `MSAA 3D` first, then `Anisotropic Filtering Level`. After that, lower the
-sun's `Max Distance` for shadows, then (for Florida) `STEPS` in `swamp_water.gdshader`, then raise the `Spacing` of the grass entries in `Plants` (higher means fewer).
+**On a slow PC:** set *Graphics* to *Low* on the map. If that is not enough, lower `Detail Distance` of the entries in `Plants` on the `Scenery`
+node of the stages (where they change to their simple versions), then raise the `Spacing` of the grass entries (higher means fewer), then (for
+Florida) lower `STEPS` in `swamp_water.gdshader`. What each level leaves out is listed at the top of `scripts/ui/picture_quality.gd`.
 
 **Change the mood:** the `WorldEnvironment` and `Sun` nodes in the stage scene hold all the lighting. Keep `Ambient Light > Color`
 set: without a colour, Godot ignores the ambient `Energy` value.
 
-**Renderer:** the game uses Compatibility, which runs on the widest range of PCs and is the only one that exports to the web.
-It also runs in Forward+, but looks darker there until the lighting is adjusted. Contact shadows (SSAO) need Godot 4.6 or newer;
-older versions simply run without them.
+**Renderer:** the game uses Forward+, and Mobile on Android. Reflections, light shafts and contact shadows exist only in Forward+. It still
+starts in Compatibility, but the light was not adjusted for it.
+
+## How the look is made
+
+Every picture and model was made for this game by the scripts in `tools`; nothing was bought or copied. Only two things come from
+elsewhere: the letters (Barlow, SIL Open Font License, see `assets/ui/fonts/OFL.txt`) and the state borders on the map.
+
+- **Ground:** `terrain.gdshaderinc` and `ground.gdshaderinc` blend sixteen ground pictures with height, normal and roughness. Steep faces
+  are painted from three sides, every picture is laid twice in different sizes and turned at random, and stones stand out where two kinds meet.
+- **Sky and light:** the sky of each stage is worked out from its sun, haze and clouds by `tools/generate_skies.py`. Sun and fog take their
+  colours from the same calculation. The picture is developed with AgX.
+- **Plants:** full models near the road, crossed pictures of the same models far away (`tools/generate_plants.py`). Both change at the same distance.
+- **Rocks:** what is drawn is finer than what is hit. The trucks still touch the shapes of version 0.10 (`boulder_a/b/c.obj`), which must stay as
+  they are; the drawn ones are `boulder_*_look.obj`.
+- **Trucks:** bodies, wheels, glass, lamps and cabs come from `tools/generate_trucks.py`. Each part has a material slot of its own; the paint is
+  `truck_body.gdshader`, which also carries the dust and mud that `TruckMud` asks for.
+- **Interface:** colours, letters, buttons and panels are in `assets/ui/menu_theme.tres`, and the same colours for scripts in
+  `scripts/ui/ui_colours.gd`. To restyle everything, start there. The pictures of the stages are in `assets/pictures`.
+
+To change a generated file, change its script and run it again, for example `python3 tools/generate_trucks.py rancher`. The top of each script
+says what it needs.

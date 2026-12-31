@@ -6,11 +6,19 @@ extends Control
 const LAND_TIME := 0.16
 const DRIFT_TIME := 8.0  ## After landing it keeps growing, too slowly to notice.
 
+## Without the tyre track and the names of the regions, as it stands above the map.
+@export var is_plain := false
+
 var _motion: Tween
 
 @onready var _track: TyreTrack = $Track
 @onready var _title: Control = $Title
 @onready var _regions: Control = $Regions
+
+
+func _ready() -> void:
+	_track.visible = not is_plain
+	_regions.visible = not is_plain
 
 
 func land() -> void:

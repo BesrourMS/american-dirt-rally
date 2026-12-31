@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://bve3ebgr73dmx"]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://ctpb8xj0ug5xn" path="res://scripts/gameplay/knock_over.gd" id="1"]
-[ext_resource type="ArrayMesh" uid="uid://bjl5wtph0ksk7" path="res://assets/models/corner_sign.obj" id="2"]
-[ext_resource type="ArrayMesh" uid="uid://co8bdbhbrl65" path="res://assets/models/corner_sign_arrows.obj" id="3"]
+[ext_resource type="Script" path="res://scripts/gameplay/knock_over.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/corner_sign.obj" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/corner_sign_arrows.obj" id="3"]
+[ext_resource type="Material" path="res://assets/materials/props/prop.tres" id="4"]
 
 [sub_resource type="BoxShape3D" id="board"]
 size = Vector3(1.9, 1.5, 0.2)
@@ -10,29 +11,32 @@ size = Vector3(1.9, 1.5, 0.2)
 [sub_resource type="BoxShape3D" id="reach"]
 size = Vector3(2.1, 1.8, 1)
 
-[node name="CornerSign" type="RigidBody3D" unique_id=461089374]
+[node name="CornerSign" type="RigidBody3D"]
 collision_layer = 0
+collision_mask = 1
 mass = 12.0
 freeze = true
 script = ExtResource("1")
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=725078236]
+[node name="Board" type="MeshInstance3D" parent="."]
+material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Arrows" type="MeshInstance3D" parent="." unique_id=2111793492]
+[node name="Arrows" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.097)
+material_override = ExtResource("4")
 mesh = ExtResource("3")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1984249882]
+[node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("board")
 
-[node name="Trigger" type="Area3D" parent="." unique_id=1609656483]
+[node name="Trigger" type="Area3D" parent="."]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Shape" type="CollisionShape3D" parent="Trigger" unique_id=1556500450]
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("reach")
 

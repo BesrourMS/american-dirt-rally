@@ -1,5 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://di3b3dmilteem"]
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/clod.gdshader" id="1"]
 
 [resource]
-vertex_color_use_as_albedo = true
-metallic_specular = 0.0
+shader = ExtResource("1")

@@ -1,159 +1,109 @@
-[gd_scene format=3 uid="uid://cglden0mv7qr0"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cs64nveplhtbw" path="res://scripts/terrain/track_section.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/materials/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/sky/florida_air.hdr" id="sky_air"]
+[ext_resource type="Texture2D" path="res://assets/sky/florida_clouds.webp" id="sky_clouds"]
+[ext_resource type="Material" path="res://assets/materials/distance/florida_cypress.tres" id="far_trees_look_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/horizon_florida_cypress.obj" id="far_trees_0"]
+[ext_resource type="Material" path="res://assets/materials/distance/florida_pines.tres" id="far_trees_look_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/horizon_florida_pines.obj" id="far_trees_1"]
+[ext_resource type="Material" path="res://assets/materials/distance/florida_palms.tres" id="far_trees_look_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/horizon_florida_palms.obj" id="far_trees_2"]
+[ext_resource type="Material" path="res://assets/materials/rocks/limestone.tres" id="rock_limestone"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_b_look.obj" id="rock_boulder_b_look"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_a_look.obj" id="rock_boulder_a_look"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_c_look.obj" id="rock_boulder_c_look"]
+[ext_resource type="Material" path="res://assets/materials/plants/swamp_tree.tres" id="plant_swamp_tree"]
+[ext_resource type="Material" path="res://assets/materials/plants/reed.tres" id="plant_reed"]
+[ext_resource type="Material" path="res://assets/materials/plants/tall_grass.tres" id="plant_tall_grass"]
+[ext_resource type="Material" path="res://assets/materials/plants/pine.tres" id="plant_pine"]
+[ext_resource type="Material" path="res://assets/materials/plants/palm.tres" id="plant_palm"]
+[ext_resource type="Material" path="res://assets/materials/plants/bush.tres" id="plant_bush"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush_far.obj" id="plant_bush_far"]
+[ext_resource type="Script" path="res://scripts/terrain/track_section.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/ground/marl.tres" id="2"]
 [ext_resource type="Resource" path="res://assets/ground/swamp_floor.tres" id="3"]
 [ext_resource type="Resource" path="res://assets/ground/cap_rock.tres" id="4"]
 [ext_resource type="Resource" path="res://assets/ground/muck.tres" id="5"]
 [ext_resource type="Resource" path="res://assets/ground/leaf_litter.tres" id="6"]
 [ext_resource type="Resource" path="res://assets/ground/planks.tres" id="7"]
-[ext_resource type="ArrayMesh" uid="uid://byl15qkepa6sl" path="res://assets/models/cypress_a.obj" id="8"]
-[ext_resource type="ArrayMesh" uid="uid://hdgcp0t1qlf6" path="res://assets/models/cypress_far.obj" id="9"]
-[ext_resource type="Material" path="res://assets/materials/foliage.tres" id="10"]
-[ext_resource type="Script" uid="uid://bn00qjciujjd3" path="res://scripts/gameplay/plant_kind.gd" id="11"]
-[ext_resource type="ArrayMesh" uid="uid://cmtxuevj8kx1" path="res://assets/models/cypress_b.obj" id="12"]
-[ext_resource type="ArrayMesh" uid="uid://cj2outbci8iav" path="res://assets/models/dwarf_cypress.obj" id="13"]
-[ext_resource type="ArrayMesh" uid="uid://cap6b0wy6thx3" path="res://assets/models/dwarf_cypress_far.obj" id="14"]
-[ext_resource type="ArrayMesh" uid="uid://bdkgpoymv250y" path="res://assets/models/cypress_knees.obj" id="15"]
-[ext_resource type="ArrayMesh" uid="uid://uxgdtgcs27fm" path="res://assets/models/cypress_stump.obj" id="16"]
-[ext_resource type="ArrayMesh" uid="uid://b0wlfddry26xj" path="res://assets/models/alligator_flag.obj" id="17"]
-[ext_resource type="ArrayMesh" uid="uid://fkrpukxqgtam" path="res://assets/models/water_lily.obj" id="18"]
-[ext_resource type="Material" path="res://assets/materials/tall_grass.tres" id="19"]
-[ext_resource type="ArrayMesh" uid="uid://7etnlrdsoe8l" path="res://assets/models/pickerelweed.obj" id="20"]
-[ext_resource type="ArrayMesh" uid="uid://bif63uq123gl7" path="res://assets/models/sawgrass.obj" id="21"]
-[ext_resource type="ArrayMesh" uid="uid://cxhy15ca0b6bg" path="res://assets/models/marsh_grass.obj" id="22"]
-[ext_resource type="ArrayMesh" uid="uid://7nhmh3b704of" path="res://assets/models/slash_pine.obj" id="23"]
-[ext_resource type="ArrayMesh" uid="uid://bein7myhpn0br" path="res://assets/models/slash_pine_far.obj" id="24"]
-[ext_resource type="ArrayMesh" uid="uid://5u3kyh4e2d68" path="res://assets/models/saw_palmetto.obj" id="25"]
-[ext_resource type="ArrayMesh" uid="uid://dppxvnawwnyp8" path="res://assets/models/saw_palmetto_far.obj" id="26"]
-[ext_resource type="ArrayMesh" uid="uid://drsymeplyqjxc" path="res://assets/models/cabbage_palm.obj" id="27"]
-[ext_resource type="ArrayMesh" uid="uid://d1r41fw4ii7f1" path="res://assets/models/cabbage_palm_far.obj" id="28"]
-[ext_resource type="ArrayMesh" uid="uid://ds8w6uf6fl6ir" path="res://assets/models/gumbo_limbo.obj" id="29"]
-[ext_resource type="ArrayMesh" uid="uid://dtff204twcan6" path="res://assets/models/gumbo_limbo_far.obj" id="30"]
-[ext_resource type="ArrayMesh" uid="uid://cvnrk1ixm4c7s" path="res://assets/models/bush.obj" id="31"]
-[ext_resource type="ArrayMesh" uid="uid://lpm7vluw3wdw" path="res://assets/models/great_egret.obj" id="32"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="33"]
-[ext_resource type="ArrayMesh" uid="uid://c13wqh17p6nd7" path="res://assets/models/blue_heron.obj" id="34"]
-[ext_resource type="ArrayMesh" uid="uid://crvcqpo2ixw31" path="res://assets/models/boulder_b.obj" id="35"]
-[ext_resource type="Material" path="res://assets/materials/limestone.tres" id="36"]
-[ext_resource type="Script" uid="uid://ciq3p476x2lnt" path="res://scripts/terrain/land_style.gd" id="37"]
-[ext_resource type="Script" uid="uid://88j4r6v5mghh" path="res://scripts/rally/route_leg.gd" id="38"]
-[ext_resource type="Script" uid="uid://bq0f4jrkcdl1l" path="res://scripts/rally/route_closure.gd" id="39"]
-[ext_resource type="ArrayMesh" uid="uid://c31vgk0vpddmb" path="res://assets/models/power_pole.obj" id="40"]
-[ext_resource type="Script" uid="uid://cyoapakg6nljo" path="res://scripts/gameplay/prop_line.gd" id="41"]
-[ext_resource type="Texture2D" uid="uid://d1oo07q66mojw" path="res://assets/textures/sky_florida.png" id="42"]
-[ext_resource type="Script" uid="uid://b1s15l7okgt0f" path="res://scripts/gameplay/rally_stage.gd" id="43"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cypress_a.obj" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cypress_far.obj" id="9"]
+[ext_resource type="Script" path="res://scripts/gameplay/plant_kind.gd" id="11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cypress_b.obj" id="12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dwarf_cypress.obj" id="13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dwarf_cypress_far.obj" id="14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cypress_knees.obj" id="15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cypress_stump.obj" id="16"]
+[ext_resource type="ArrayMesh" path="res://assets/models/alligator_flag.obj" id="17"]
+[ext_resource type="ArrayMesh" path="res://assets/models/water_lily.obj" id="18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pickerelweed.obj" id="20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sawgrass.obj" id="21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/marsh_grass.obj" id="22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/slash_pine.obj" id="23"]
+[ext_resource type="ArrayMesh" path="res://assets/models/slash_pine_far.obj" id="24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_palmetto.obj" id="25"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_palmetto_far.obj" id="26"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabbage_palm.obj" id="27"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabbage_palm_far.obj" id="28"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gumbo_limbo.obj" id="29"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gumbo_limbo_far.obj" id="30"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush.obj" id="31"]
+[ext_resource type="ArrayMesh" path="res://assets/models/great_egret.obj" id="32"]
+[ext_resource type="Material" path="res://assets/materials/props/prop_swamp.tres" id="33"]
+[ext_resource type="ArrayMesh" path="res://assets/models/blue_heron.obj" id="34"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_b.obj" id="35"]
+[ext_resource type="Script" path="res://scripts/terrain/land_style.gd" id="37"]
+[ext_resource type="Script" path="res://scripts/rally/route_leg.gd" id="38"]
+[ext_resource type="Script" path="res://scripts/rally/route_closure.gd" id="39"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power_pole.obj" id="40"]
+[ext_resource type="Script" path="res://scripts/gameplay/prop_line.gd" id="41"]
+[ext_resource type="Script" path="res://scripts/gameplay/rally_stage.gd" id="43"]
 [ext_resource type="Resource" path="res://assets/ground/wet_prairie.tres" id="44"]
 [ext_resource type="Material" path="res://assets/materials/terrain_swamp.tres" id="45"]
 [ext_resource type="Material" path="res://assets/materials/trail_swamp.tres" id="46"]
 [ext_resource type="Resource" path="res://assets/ground/limerock.tres" id="47"]
-[ext_resource type="Script" uid="uid://fqlir753h75q" path="res://scripts/terrain/track_path.gd" id="48"]
-[ext_resource type="Script" uid="uid://c5k07ai7lmao0" path="res://scripts/terrain/trail_obstacles.gd" id="49"]
-[ext_resource type="ArrayMesh" uid="uid://do4gdkyahc87w" path="res://assets/models/boulder_a.obj" id="50"]
-[ext_resource type="ArrayMesh" uid="uid://sew6f8rvcf7y" path="res://assets/models/boulder_c.obj" id="51"]
-[ext_resource type="ArrayMesh" uid="uid://deovbiexsb14c" path="res://assets/models/fallen_tree.obj" id="52"]
-[ext_resource type="ArrayMesh" uid="uid://bstx0u1myp283" path="res://assets/models/tram_tie.obj" id="53"]
+[ext_resource type="Script" path="res://scripts/terrain/track_path.gd" id="48"]
+[ext_resource type="Script" path="res://scripts/terrain/trail_obstacles.gd" id="49"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_a.obj" id="50"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_c.obj" id="51"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fallen_tree.obj" id="52"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tram_tie.obj" id="53"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/TrailSign.tscn" id="54"]
-[ext_resource type="Script" uid="uid://d1t20fktq28t4" path="res://scripts/terrain/floodwater.gd" id="55"]
+[ext_resource type="Script" path="res://scripts/terrain/floodwater.gd" id="55"]
 [ext_resource type="Material" path="res://assets/materials/swamp_water.tres" id="56"]
-[ext_resource type="Script" uid="uid://c3s32ffi61u6f" path="res://scripts/terrain/dry_wash.gd" id="57"]
-[ext_resource type="Script" uid="uid://dckjbnoeiiw7d" path="res://scripts/terrain/swell.gd" id="58"]
-[ext_resource type="Script" uid="uid://1idjtqcxoxxl" path="res://scripts/terrain/bridge.gd" id="59"]
-[ext_resource type="ArrayMesh" uid="uid://c6cim22dtextq" path="res://assets/models/bridge_bay.obj" id="60"]
-[ext_resource type="ArrayMesh" uid="uid://bao5bhjgwxrxf" path="res://assets/models/bridge_wing.obj" id="61"]
-[ext_resource type="Script" uid="uid://c426bq50r5d7o" path="res://scripts/terrain/surroundings.gd" id="62"]
-[ext_resource type="Script" uid="uid://wkxcs7oi4psl" path="res://scripts/rally/stage_route.gd" id="63"]
+[ext_resource type="Script" path="res://scripts/terrain/dry_wash.gd" id="57"]
+[ext_resource type="Script" path="res://scripts/terrain/swell.gd" id="58"]
+[ext_resource type="Script" path="res://scripts/terrain/bridge.gd" id="59"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bridge_bay.obj" id="60"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bridge_wing.obj" id="61"]
+[ext_resource type="Script" path="res://scripts/terrain/surroundings.gd" id="62"]
+[ext_resource type="Script" path="res://scripts/rally/stage_route.gd" id="63"]
 [ext_resource type="Resource" path="res://assets/stages/limpkin_strand.tres" id="64"]
-[ext_resource type="PackedScene" uid="uid://vqr44jf44xc7" path="res://scenes/rally/GatePost.tscn" id="65"]
-[ext_resource type="PackedScene" uid="uid://cp0h2fmo676gg" path="res://scenes/rally/StageArch.tscn" id="66"]
-[ext_resource type="PackedScene" uid="uid://dd6xqk7oswqwr" path="res://scenes/rally/Barrier.tscn" id="67"]
-[ext_resource type="PackedScene" uid="uid://bchxejfbqdul7" path="res://scenes/props/StiltCamp.tscn" id="68"]
-[ext_resource type="PackedScene" uid="uid://dr563iq8nhtkb" path="res://scenes/props/SwampBuggy.tscn" id="69"]
-[ext_resource type="PackedScene" uid="uid://cqklbov80agc4" path="res://scenes/props/SkidderBoiler.tscn" id="70"]
-[ext_resource type="PackedScene" uid="uid://bm3n6t6a4vsuu" path="res://scenes/props/Alligator.tscn" id="71"]
-[ext_resource type="PackedScene" uid="uid://4ke5ky0bpvki" path="res://scenes/props/PipeGate.tscn" id="72"]
-[ext_resource type="Script" uid="uid://di28o3x3q2sma" path="res://scripts/gameplay/stage_scenery.gd" id="73"]
-[ext_resource type="ArrayMesh" uid="uid://dmteo7jlbicv3" path="res://assets/models/hay_bale.obj" id="74"]
-[ext_resource type="ArrayMesh" uid="uid://s4j2afd0x0p5" path="res://assets/models/wire_fence.obj" id="75"]
-[ext_resource type="PackedScene" uid="uid://bve3ebgr73dmx" path="res://scenes/tracks/CornerSign.tscn" id="76"]
-[ext_resource type="Material" path="res://assets/materials/backdrop_clear.tres" id="77"]
-[ext_resource type="ArrayMesh" uid="uid://86umt2jhf2ji" path="res://assets/models/horizon_florida.obj" id="78"]
-[ext_resource type="Script" uid="uid://bi84qcjl5dy5l" path="res://scripts/audio/stage_ambience.gd" id="79"]
-[ext_resource type="AudioStream" uid="uid://ckftwq2260q7" path="res://assets/audio/nature/breeze.wav" id="80"]
-[ext_resource type="AudioStream" uid="uid://couohwis4ktir" path="res://assets/audio/nature/swamp_chorus.wav" id="81"]
-[ext_resource type="AudioStream" uid="uid://brt180675awpx" path="res://assets/audio/nature/limpkin.wav" id="82"]
-[ext_resource type="AudioStream" uid="uid://dum216wdg8pd0" path="res://assets/audio/nature/pig_frogs.wav" id="83"]
-[ext_resource type="AudioStream" uid="uid://ba7rbi1mtaqhd" path="res://assets/audio/nature/red_shouldered_hawk.wav" id="84"]
-[ext_resource type="AudioStream" uid="uid://dvri3j1ow5kbi" path="res://assets/audio/nature/carolina_wren.wav" id="85"]
-[ext_resource type="AudioStream" uid="uid://sm74lf6b67wr" path="res://assets/audio/nature/barred_owl.wav" id="86"]
-[ext_resource type="AudioStream" uid="uid://byvtkb24ns3k6" path="res://assets/audio/nature/alligator.wav" id="87"]
-[ext_resource type="AudioStream" uid="uid://cjil436doh05b" path="res://assets/audio/nature/thunder_1.wav" id="88"]
-[ext_resource type="AudioStream" uid="uid://dh1hhvs2rypfd" path="res://assets/audio/nature/thunder_2.wav" id="89"]
-[ext_resource type="Script" uid="uid://03lcs4nr027d" path="res://scripts/audio/sound_source.gd" id="90"]
-
-[sub_resource type="Resource" id="land"]
-script = ExtResource("37")
-is_flat = true
-flat_height = 1.97
-hill_height = 0.46
-hill_frequency = 0.022
-verge = 8.0
-rim_height = 0.0
-rim_variation = 0.0
-rim_width = 20.0
-
-[sub_resource type="Curve3D" id="road_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, -1.335, 410, 2.75, 352, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 347.996, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 343.991, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 339.987, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 335.983, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 331.978, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 327.974, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 323.97, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 319.965, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 315.961, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 311.956, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 307.952, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 303.948, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 299.943, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 295.939, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 291.935, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 287.93, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 283.926, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 279.922, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 275.917, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 271.913, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 267.909, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 263.904, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 259.9, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 255.896, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 251.891, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 247.887, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 243.882, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 239.878, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 235.874, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 231.869, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 227.865, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 223.861, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 219.856, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 215.852, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 211.848, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 207.843, 0, 0.017, 1.335, 0, -0.017, -1.335, 410, 2.719, 203.839, 0, 0.049, 1.335, 0, -0.049, -1.335, 410, 2.598, 199.835, 0, 0.067, 1.335, 0, -0.067, -1.335, 410, 2.41, 195.83, 0, 0.068, 1.335, 0, -0.068, -1.335, 410, 2.195, 191.826, 0, 0.053, 1.335, 0, -0.053, -1.335, 410, 2, 187.822, 0, 0.022, 1.335, 0, -0.022, -1.335, 410, 1.865, 183.817, 0, 0, 1.335, 0, 0, -1.335, 410, 1.82, 179.813, 0, -0.026, 1.335, 0, 0.026, -1.335, 410, 1.874, 175.808, 0, -0.055, 1.335, 0, 0.055, -1.335, 410, 2.016, 171.804, 0, -0.069, 1.335, 0, 0.069, -1.335, 410, 2.215, 167.8, 0, -0.066, 1.335, 0, 0.066, -1.335, 410, 2.429, 163.795, 0, -0.047, 1.335, 0, 0.047, -1.335, 410, 2.612, 159.791, 0, -0.013, 1.335, 0, 0.013, -1.335, 410, 2.726, 155.787, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 151.782, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 147.778, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 143.774, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 139.769, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 135.765, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 131.761, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 127.756, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 123.752, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 119.748, 0, -0.085, 1.335, 0, 0.085, -1.335, 410, 2.929, 115.743, 0, -0.128, 1.335, 0, 0.128, -1.335, 410, 3.367, 111.739, 0, 0, 1.335, 0, 0, -1.335, 410, 3.71, 107.734, 0, 0.017, 1.335, 0, -0.017, -1.335, 410, 3.682, 103.73, 0, 0.133, 1.335, 0, -0.133, -1.335, 410, 3.305, 99.726, 0, 0.068, 1.335, 0, -0.068, -1.335, 410, 2.884, 95.721, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 91.717, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 87.713, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 83.708, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 79.704, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 75.7, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 71.695, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 67.691, 0, 0.008, 1.335, 0, -0.008, -1.335, 410, 2.736, 63.687, 0, 0.037, 1.335, 0, -0.037, -1.335, 410, 2.65, 59.682, 0, 0.056, 1.335, 0, -0.056, -1.335, 410, 2.498, 55.678, 0, 0.064, 1.335, 0, -0.064, -1.335, 410, 2.308, 51.674, 0, 0.06, 1.335, 0, -0.06, -1.335, 410, 2.113, 47.669, 0, 0.044, 1.335, 0, -0.044, -1.335, 410, 1.945, 43.665, 0, 0.017, 1.335, 0, -0.017, -1.335, 410, 1.834, 39.66, 0, 0, 1.335, 0, 0, -1.335, 410, 1.8, 35.656, 0, -0.023, 1.335, 0, 0.023, -1.335, 410, 1.848, 31.652, 0, -0.048, 1.335, 0, 0.048, -1.335, 410, 1.97, 27.647, 0, -0.062, 1.335, 0, 0.062, -1.335, 410, 2.145, 23.643, 0, -0.064, 1.335, 0, 0.064, -1.335, 410, 2.342, 19.639, 0, -0.054, 1.335, 0, 0.054, -1.335, 410, 2.528, 15.634, 0, -0.032, 1.335, 0, 0.032, -1.335, 410, 2.67, 11.63, 0, -0.004, 1.335, 0, 0.004, -1.335, 410, 2.743, 7.626, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, 3.621, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -0.383, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -4.387, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -8.392, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -12.396, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -16.4, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -20.405, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -24.409, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -28.414, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -32.418, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -36.422, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -40.427, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -44.431, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -48.435, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -52.44, 0, 0, 1.335, 0, 0, -1.335, 410, 2.75, -56.444, -0.001, 0, 1.335, 0.001, 0, -1.335, 410, 2.75, -60.448, -0.012, 0, 1.335, 0.012, 0, -1.335, 410.005, 2.75, -64.453, 0, 0, 1.335, 0, 0, -1.335, 410.074, 2.75, -68.456, 0.057, 0, 1.333, -0.057, 0, -1.334, 410.006, 2.75, -72.459, 0.141, 0, 1.327, -0.141, 0, -1.326, 409.734, 2.75, -76.454, 0.275, 0, 1.305, -0.275, 0, -1.306, 409.162, 2.751, -80.415, 0.446, 0, 1.258, -0.445, 0, -1.256, 408.089, 2.751, -84.272, 0.701, 0, 1.133, -0.699, 0, -1.13, 406.495, 2.752, -87.937, 0.986, 0, 0.891, -0.988, 0, -0.893, 403.931, 2.753, -90.989, 1.168, 0, 0.64, -1.169, 0, -0.641, 400.629, 2.755, -93.238, 1.272, -0.001, 0.399, -1.272, 0.001, -0.399, 396.954, 2.756, -94.814, 1.318, -0.001, 0.203, -1.319, 0.001, -0.203, 393.037, 2.758, -95.623, 1.332, -0.001, 0.081, -1.332, 0.001, -0.081, 389.053, 2.76, -96.029, 1.334, -0.001, -0.004, -1.335, 0.001, 0.004, 385.051, 2.761, -96.107, 1.335, -0.001, -0.018, -1.335, 0.001, 0.018, 381.048, 2.763, -96.004, 1.335, -0.001, -0.001, -1.335, 0.001, 0.001, 377.044, 2.765, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 373.04, 2.767, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 369.035, 2.769, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 365.031, 2.77, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 361.027, 2.772, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 357.022, 2.774, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 353.018, 2.776, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 349.014, 2.778, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 345.009, 2.78, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 341.005, 2.781, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 337.001, 2.783, -96, 1.335, -0.001, 0, -1.335, 0.001, 0, 332.996, 2.785, -96, 1.335, -0.001, -0.001, -1.335, 0.001, 0.001, 328.992, 2.787, -95.999, 1.335, -0.001, -0.009, -1.335, 0.001, 0.009, 324.987, 2.789, -95.995, 1.335, -0.001, 0.003, -1.335, 0.001, -0.003, 320.983, 2.791, -95.947, 1.334, -0.001, 0.051, -1.334, 0.001, -0.051, 316.98, 2.793, -96.014, 1.33, -0.001, 0.112, -1.33, 0.001, -0.112, 312.983, 2.795, -96.254, 1.321, -0.001, 0.192, -1.321, 0.001, -0.192, 309.003, 2.798, -96.688, 1.305, -0.001, 0.281, -1.305, 0.001, -0.281, 305.064, 2.801, -97.405, 1.283, -0.001, 0.367, -1.283, 0.001, -0.367, 301.18, 2.805, -98.376, 1.255, -0.001, 0.453, -1.255, 0.001, -0.453, 297.37, 2.809, -99.606, 1.226, -0.001, 0.527, -1.226, 0.001, -0.527, 293.652, 2.813, -101.091, 1.197, -0.002, 0.591, -1.197, 0.002, -0.591, 290.015, 2.817, -102.766, 1.17, -0.002, 0.643, -1.17, 0.002, -0.643, 286.473, 2.822, -104.633, 1.148, -0.002, 0.68, -1.148, 0.002, -0.68, 282.998, 2.827, -106.622, 1.132, -0.002, 0.708, -1.132, 0.002, -0.708, 279.584, 2.832, -108.715, 1.128, -0.002, 0.713, -1.128, 0.002, -0.713, 276.208, 2.837, -110.867, 1.132, -0.002, 0.708, -1.132, 0.002, -0.708, 272.813, 2.842, -112.992, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 269.418, 2.848, -115.114, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 266.022, 2.853, -117.236, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 262.626, 2.858, -119.359, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 259.231, 2.864, -121.481, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 255.835, 2.869, -123.603, 1.133, -0.002, 0.706, -1.133, 0.002, -0.706, 252.439, 2.874, -125.726, 1.133, -0.002, 0.706, -1.133, 0.002, -0.706, 249.038, 2.88, -127.838, 1.13, -0.002, 0.711, -1.13, 0.002, -0.711, 245.643, 2.885, -129.963, 1.124, -0.002, 0.721, -1.124, 0.002, -0.72, 242.26, 2.89, -132.104, 1.096, -0.002, 0.761, -1.096, 0.002, -0.761, 238.902, 2.894, -134.285, 1.048, -0.001, 0.827, -1.048, 0.001, -0.827, 235.685, 2.899, -136.668, 1.012, -0.001, 0.871, -1.012, 0.001, -0.871, 232.619, 2.903, -139.243, 0.991, -0.001, 0.894, -0.991, 0.001, -0.894, 229.615, 2.907, -141.892, 0.977, -0.001, 0.91, -0.977, 0.001, -0.91, 226.674, 2.911, -144.609, 0.976, -0.001, 0.91, -0.976, 0.001, -0.91, 223.754, 2.915, -147.35, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 220.817, 2.919, -150.072, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 217.881, 2.922, -152.794, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 214.944, 2.926, -155.516, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 212.007, 2.929, -158.238, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 209.07, 2.933, -160.96, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 206.133, 2.936, -163.682, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 203.196, 2.94, -166.404, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 200.259, 2.944, -169.126, 0.979, -0.002, 0.907, -0.979, 0.002, -0.907, 197.322, 2.947, -171.848, 0.979, -0.109, 0.907, -0.979, 0.109, -0.907, 194.385, 3.18, -174.57, 0.979, -0.154, 0.907, -0.979, 0.154, -0.907, 191.448, 3.732, -177.292, 0.979, 0, 0.907, -0.979, 0, -0.907, 188.511, 4.131, -180.014, 0.979, 0.054, 0.907, -0.979, -0.054, -0.907, 185.575, 4.034, -182.736, 0.979, 0.163, 0.907, -0.979, -0.163, -0.907, 182.638, 3.528, -185.458, 0.979, 0.047, 0.908, -0.979, -0.047, -0.908, 179.701, 3.054, -188.18, 0.976, 0, 0.911, -0.976, 0, -0.911, 176.765, 2.972, -190.903, 0.978, -0.001, 0.908, -0.978, 0.001, -0.908, 173.847, 2.976, -193.646, 0.994, -0.001, 0.89, -0.995, 0.001, -0.89, 170.894, 2.979, -196.35, 1.017, -0.001, 0.864, -1.017, 0.001, -0.864, 167.881, 2.982, -198.987, 1.051, -0.001, 0.822, -1.051, 0.001, -0.822, 164.793, 2.985, -201.536, 1.092, -0.001, 0.768, -1.092, 0.001, -0.768, 161.575, 2.988, -203.919, 1.132, -0.001, 0.708, -1.131, 0.001, -0.708, 158.246, 2.991, -206.143, 1.172, -0.001, 0.639, -1.172, 0.001, -0.639, 154.789, 2.993, -208.163, 1.208, -0.001, 0.568, -1.208, 0.001, -0.568, 151.218, 2.995, -209.973, 1.24, 0, 0.494, -1.24, 0, -0.494, 147.547, 2.996, -211.572, 1.266, 0, 0.423, -1.266, 0, -0.423, 143.784, 2.998, -212.938, 1.285, 0, 0.361, -1.285, 0, -0.361, 139.956, 2.999, -214.111, 1.299, 0, 0.305, -1.299, 0, -0.305, 136.076, 2.999, -215.102, 1.307, 0, 0.269, -1.307, 0, -0.269, 132.161, 3, -215.941, 1.312, 0, 0.245, -1.312, 0, -0.245, 128.232, 3, -216.715, 1.314, 0, 0.234, -1.314, 0, -0.234, 124.289, 3, -217.412, 1.314, 0, 0.237, -1.314, 0, -0.237, 120.347, 3, -218.119, 1.313, 0, 0.239, -1.313, 0, -0.239, 116.408, 3, -218.835, 1.313, 0, 0.239, -1.313, 0, -0.239, 112.468, 3, -219.551, 1.313, 0, 0.239, -1.313, 0, -0.239, 108.528, 3, -220.268, 1.313, 0, 0.239, -1.313, 0, -0.239, 104.588, 3, -220.984, 1.313, 0, 0.239, -1.313, 0, -0.239, 100.649, 3, -221.7, 1.313, 0, 0.239, -1.313, 0, -0.239, 96.709, 3, -222.417, 1.313, 0, 0.239, -1.313, 0, -0.239, 92.769, 3, -223.133, 1.313, 0, 0.239, -1.313, 0, -0.239, 88.829, 3, -223.849, 1.313, 0, 0.239, -1.313, 0, -0.239, 84.889, 3, -224.566, 1.313, 0, 0.239, -1.313, 0, -0.239, 80.95, 3, -225.282, 1.313, 0, 0.242, -1.313, 0, -0.242, 77.01, 3, -225.999, 1.313, 0, 0.24, -1.313, 0, -0.24, 73.073, 3, -226.732, 1.315, 0, 0.228, -1.315, 0, -0.228, 69.132, 3, -227.437, 1.319, 0, 0.208, -1.318, 0, -0.208, 65.182, 2.999, -228.097, 1.324, 0, 0.166, -1.324, 0, -0.166, 61.221, 2.999, -228.684, 1.33, 0, 0.109, -1.33, 0, -0.109, 57.238, 2.998, -229.093, 1.334, 0, 0.048, -1.334, 0, -0.048, 53.242, 2.997, -229.34, 1.334, 0, -0.021, -1.334, 0, 0.021, 49.238, 2.996, -229.381, 1.332, 0.001, -0.09, -1.332, -0.001, 0.09, 45.238, 2.994, -229.213, 1.325, 0.001, -0.158, -1.325, -0.001, 0.158, 41.251, 2.992, -228.841, 1.315, 0.001, -0.226, -1.315, -0.001, 0.226, 37.289, 2.99, -228.263, 1.302, 0.001, -0.296, -1.301, -0.001, 0.295, 33.362, 2.987, -227.484, 1.285, 0.001, -0.361, -1.285, -0.001, 0.361, 29.483, 2.984, -226.49, 1.271, 0.001, -0.406, -1.271, -0.001, 0.406, 25.655, 2.981, -225.318, 1.261, 0.001, -0.439, -1.261, -0.001, 0.439, 21.855, 2.978, -224.053, 1.255, 0.001, -0.456, -1.255, -0.001, 0.456, 18.092, 2.974, -222.685, 1.255, 0.001, -0.454, -1.255, -0.001, 0.454, 14.328, 2.97, -221.319, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 10.56, 2.967, -219.963, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 6.793, 2.963, -218.605, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 3.025, 2.959, -217.249, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -0.742, 2.955, -215.893, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -4.51, 2.951, -214.536, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -8.278, 2.948, -213.18, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -12.045, 2.944, -211.824, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -15.813, 2.94, -210.467, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -19.581, 2.936, -209.111, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -23.348, 2.933, -207.755, 1.257, 0.001, -0.449, -1.257, -0.001, 0.449, -27.116, 2.929, -206.398, 1.256, 0.001, -0.45, -1.256, -0.001, 0.45, -30.89, 2.925, -205.059, 1.252, 0.001, -0.464, -1.252, -0.001, 0.464, -34.655, 2.921, -203.696, 1.244, 0.001, -0.484, -1.244, -0.001, 0.484, -38.399, 2.917, -202.277, 1.229, 0.002, -0.521, -1.229, -0.002, 0.521, -42.118, 2.912, -200.791, 1.207, 0.002, -0.569, -1.207, -0.002, 0.569, -45.771, 2.907, -199.152, 1.176, 0.002, -0.632, -1.175, -0.002, 0.632, -49.359, 2.902, -197.375, 1.13, 0.002, -0.709, -1.13, -0.002, 0.709, -52.82, 2.896, -195.363, 1.077, 0.002, -0.788, -1.077, -0.002, 0.788, -56.137, 2.89, -193.122, 1.007, 0.002, -0.876, -1.007, -0.002, 0.876, -59.278, 2.882, -190.639, 0.936, 0.003, -0.951, -0.936, -0.003, 0.951, -62.17, 2.875, -187.872, 0.896, 0.003, -0.989, -0.896, -0.003, 0.989, -64.893, 2.867, -184.936, 0.869, 0.003, -1.013, -0.869, -0.003, 1.013, -67.545, 2.858, -181.936, 0.853, 0.003, -1.026, -0.853, -0.003, 1.026, -70.107, 2.849, -178.859, 0.85, 0.003, -1.029, -0.85, -0.003, 1.029, -72.665, 2.84, -175.778, 0.847, 0.003, -1.031, -0.847, -0.003, 1.031, -75.207, 2.831, -172.684, 0.848, 0.003, -1.031, -0.848, -0.003, 1.031, -77.749, 2.822, -169.59, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -80.295, 2.813, -166.499, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -82.841, 2.804, -163.408, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -85.386, 2.795, -160.317, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -87.932, 2.786, -157.226, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -90.477, 2.777, -154.135, 0.848, 0.005, -1.031, -0.848, -0.005, 1.031, -93.023, 2.768, -151.044, 0.847, 0.025, -1.032, -0.847, -0.025, 1.032, -95.566, 2.715, -147.95, 0.85, 0.048, -1.029, -0.85, -0.048, 1.029, -98.103, 2.59, -144.853, 0.856, 0.058, -1.024, -0.856, -0.058, 1.024, -100.667, 2.419, -141.776, 0.871, 0.054, -1.011, -0.871, -0.054, 1.011, -103.241, 2.239, -138.709, 0.898, 0.036, -0.988, -0.898, -0.036, 0.988, -105.894, 2.09, -135.71, 0.935, 0.004, -0.953, -0.934, -0.004, 0.953, -108.626, 2.004, -132.783, 1.004, 0, -0.879, -1.004, 0, 0.879, -111.498, 1.998, -129.994, 1.08, -0.032, -0.783, -1.081, 0.032, 0.783, -114.642, 2.073, -127.517, 1.121, -0.05, -0.724, -1.121, 0.05, 0.724, -117.976, 2.208, -125.299, 1.142, -0.053, -0.691, -1.142, 0.053, 0.691, -121.368, 2.373, -123.173, 1.159, -0.042, -0.663, -1.159, 0.042, 0.663, -124.828, 2.526, -121.156, 1.169, -0.016, -0.644, -1.169, 0.016, 0.644, -128.32, 2.631, -119.197, 1.176, 0, -0.631, -1.176, 0, 0.631, -131.844, 2.662, -117.295, 1.177, 0.002, -0.63, -1.177, -0.002, 0.63, -135.378, 2.655, -115.412, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -138.904, 2.648, -113.513, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -142.429, 2.641, -111.615, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -145.955, 2.635, -109.717, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -149.481, 2.628, -107.818, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -153.006, 2.621, -105.92, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -156.532, 2.614, -104.021, 1.174, 0.002, -0.636, -1.174, -0.002, 0.636, -160.057, 2.608, -102.122, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -163.575, 2.601, -100.208, 1.181, 0.002, -0.621, -1.181, -0.002, 0.621, -167.108, 2.594, -98.324, 1.191, 0.004, -0.603, -1.191, -0.004, 0.603, -170.662, 2.587, -96.479, 1.209, 0.019, -0.567, -1.209, -0.019, 0.567, -174.253, 2.551, -94.707, 1.23, 0.048, -0.519, -1.23, -0.048, 0.519, -177.912, 2.43, -93.081, 1.254, 0.06, -0.458, -1.254, -0.06, 0.457, -181.63, 2.254, -91.594, 1.279, 0.055, -0.381, -1.279, -0.055, 0.381, -185.431, 2.069, -90.337, 1.299, 0.032, -0.304, -1.299, -0.032, 0.304, -189.301, 1.922, -89.31, 1.315, 0, -0.228, -1.315, 0, 0.228, -193.224, 1.852, -88.511, 1.326, -0.013, -0.15, -1.326, 0.013, 0.15, -197.187, 1.876, -87.945, 1.333, -0.044, -0.068, -1.333, 0.044, 0.068, -201.177, 1.986, -87.61, 1.334, -0.056, 0.009, -1.335, 0.056, -0.009, -205.18, 2.15, -87.536, 1.333, -0.051, 0.061, -1.333, 0.051, -0.061, -209.182, 2.325, -87.664, 1.331, -0.028, 0.098, -1.331, 0.028, -0.098, -213.179, 2.461, -87.899, 1.33, 0, 0.116, -1.33, 0, -0.116, -217.168, 2.52, -88.253, 1.33, 0.001, 0.113, -1.33, -0.001, -0.113, -221.158, 2.518, -88.595, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -225.148, 2.513, -88.928, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -229.139, 2.509, -89.262, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -233.129, 2.505, -89.594, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -237.12, 2.501, -89.927, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -241.11, 2.497, -90.259, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -245.101, 2.493, -90.592, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -249.091, 2.488, -90.924, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -253.082, 2.484, -91.257, 1.33, 0.001, 0.114, -1.33, -0.001, -0.114, -257.072, 2.48, -91.593, 1.33, 0.001, 0.109, -1.33, -0.001, -0.109, -261.061, 2.476, -91.941, 1.331, 0.001, 0.097, -1.331, -0.001, -0.097, -265.054, 2.472, -92.246, 1.333, 0.001, 0.074, -1.333, -0.001, -0.074, -269.049, 2.468, -92.523, 1.334, 0.001, 0.028, -1.334, -0.001, -0.028, -273.049, 2.464, -92.69, 1.334, 0.001, -0.03, -1.334, -0.001, 0.03, -277.053, 2.46, -92.692, 1.33, 0.001, -0.11, -1.33, -0.001, 0.11, -281.053, 2.456, -92.51, 1.319, 0.001, -0.204, -1.319, -0.001, 0.204, -285.028, 2.453, -92.033, 1.301, 0.001, -0.297, -1.301, -0.001, 0.297, -288.961, 2.449, -91.285, 1.275, 0.001, -0.395, -1.275, -0.001, 0.395, -292.829, 2.446, -90.253, 1.249, 0.001, -0.47, -1.249, -0.001, 0.47, -296.604, 2.443, -88.919, 1.23, 0.001, -0.518, -1.23, -0.001, 0.518, -300.322, 2.44, -87.432, 1.215, 0.001, -0.552, -1.215, -0.001, 0.552, -303.982, 2.437, -85.809, 1.212, 0.001, -0.559, -1.212, -0.001, 0.559, -307.612, 2.435, -84.12, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -311.256, 2.432, -82.458, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -314.896, 2.429, -80.791, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -318.538, 2.427, -79.125, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -322.18, 2.424, -77.461, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -325.822, 2.422, -75.796, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -329.464, 2.419, -74.131, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -333.106, 2.416, -72.466, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -336.747, 2.414, -70.801, 1.213, 0.001, -0.557, -1.213, -0.001, 0.557, -340.389, 2.411, -69.136, 1.213, 0.001, -0.558, -1.213, -0.001, 0.558, -344.025, 2.409, -67.459, 1.217, 0.001, -0.547, -1.217, -0.001, 0.547, -347.665, 2.406, -65.79, 1.225, 0.001, -0.531, -1.225, -0.001, 0.53, -351.33, 2.405, -64.175, 1.24, 0, -0.494, -1.24, 0, 0.494, -355.014, 2.403, -62.607, 1.263, 0, -0.43, -1.264, 0, 0.43, -358.766, 2.402, -61.211, 1.278, 0, -0.386, -1.278, 0, 0.386, -362.592, 2.401, -60.029, 1.28, 0, -0.38, -1.28, 0, 0.38, -366.433, 2.4, -58.897, 1.28, 0, -0.38, -1.28, 0, 0.38, -370.27, 2.4, -57.751, 1.28, 0, -0.379, -1.28, 0, 0.379, -374.11, 2.4, -56.616, 1.279, 0, -0.38, -1.279, 0, 0.38, -377.948, 2.4, -55.475, 1.279, 0, -0.38, -1.279, 0, 0.38, -381.787, 2.4, -54.334, 1.279, 0, -0.38, -1.279, 0, 0.38, -385.625, 2.4, -53.193, 1.279, 0, -0.38, -1.279, 0, 0.38, -389.463, 2.4, -52.051, 1.279, 0, -0.38, -1.279, 0, 0.38, -393.302, 2.4, -50.91, 1.279, 0, -0.38, -1.279, 0, 0.38, -397.14, 2.4, -49.769, 1.279, 0, -0.38, -1.279, 0, 0.38, -400.978, 2.4, -48.628, 1.279, 0, -0.38, -1.279, 0, 0.38, -404.817, 2.4, -47.487, 1.279, 0, -0.383, -1.279, 0, 0.383, -408.655, 2.4, -46.346, 1.278, 0, -0.384, -1.278, 0, 0.384, -412.489, 2.4, -45.19, 1.282, 0, -0.371, -1.282, 0, 0.371, -416.324, 2.4, -44.04, 1.288, 0, -0.349, -1.288, 0, 0.349, -420.181, 2.4, -42.963, 1.3, 0, -0.304, -1.299, 0, 0.304, -424.053, 2.4, -41.944, 1.315, 0, -0.228, -1.315, 0, 0.228, -427.975, 2.4, -41.137, 1.325, 0, -0.156, -1.326, 0, 0.156, -431.939, 2.4, -40.575, 1.332, 0, -0.089, -1.332, 0, 0.089, -435.926, 2.4, -40.202, 1.334, 0, -0.032, -1.334, 0, 0.032, -439.926, 2.4, -40.042, 1.335, 0, -0.01, -1.335, 0, 0.01, -443.93, 2.4, -40.008, 1.335, 0, -0.002, -1.335, 0, 0.002, -447.935, 2.4, -39.984, 1.335, 0, 0.003, -1.335, 0, -0.003, -451.939, 2.4, -39.996, 1.335, 0, 0.001, -1.335, 0, -0.001, -455.943, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -459.948, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -463.952, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -467.956, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -471.961, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -475.965, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -479.97, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -483.974, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -487.978, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -491.983, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -495.987, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -499.991, 2.4, -40, 1.335, 0, 0, -1.335, 0, 0, -503.996, 2.4, -40, 1.335, 0, 0, 0, 0, 0, -508, 2.4, -40),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 364
-
-[sub_resource type="Curve" id="road_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 8.4), 0.0, 0.0, 0, 0, Vector2(0.29, 8), 0.0, 0.0, 0, 0, Vector2(0.32, 6.8), 0.0, 0.0, 0, 0, Vector2(0.36, 7.2), 0.0, 0.0, 0, 0, Vector2(0.6, 7.4), 0.0, 0.0, 0, 0, Vector2(1, 7), 0.0, 0.0, 0, 0]
-point_count = 6
-
-[sub_resource type="Resource" id="planks_road"]
-script = ExtResource("1")
-from = 455.7
-to = 478.9
-ground = ExtResource("7")
-bank = 0.0
-
-[sub_resource type="Curve3D" id="tramroad_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, 1.106, 0, -0.749, 34, 2.85, 256, -1.106, 0, 0.749, 1.106, 0, -0.749, 37.317, 2.85, 253.753, -1.106, 0, 0.749, 1.106, 0, -0.749, 40.633, 2.85, 251.507, -1.106, 0, 0.749, 1.106, 0, -0.749, 43.95, 2.85, 249.26, -1.106, 0, 0.749, 1.106, 0, -0.749, 47.266, 2.85, 247.013, -1.106, 0, 0.749, 1.106, 0, -0.749, 50.583, 2.85, 244.767, -1.106, 0, 0.749, 1.106, 0, -0.749, 53.899, 2.85, 242.52, -1.106, 0, 0.749, 1.106, 0, -0.749, 57.216, 2.85, 240.273, -1.106, 0, 0.749, 1.106, 0, -0.749, 60.532, 2.85, 238.026, -1.106, 0, 0.749, 1.106, 0, -0.749, 63.849, 2.85, 235.78, -1.106, 0, 0.749, 1.106, 0, -0.749, 67.165, 2.85, 233.533, -1.106, 0, 0.749, 1.106, 0, -0.749, 70.482, 2.85, 231.286, -1.106, 0, 0.749, 1.106, 0, -0.749, 73.799, 2.85, 229.04, -1.104, 0, 0.75, 1.104, 0, -0.75, 77.115, 2.85, 226.793, -1.101, 0, 0.755, 1.101, 0, -0.755, 80.425, 2.85, 224.537, -1.109, 0, 0.743, 1.109, 0, -0.743, 83.722, 2.85, 222.261, -1.127, 0, 0.715, 1.127, 0, -0.715, 87.081, 2.85, 220.079, -1.157, 0, 0.666, 1.157, 0, -0.666, 90.486, 2.85, 217.969, -1.209, 0, 0.565, 1.21, 0, -0.565, 94.019, 2.85, 216.085, -1.256, 0, 0.451, 1.257, 0, -0.451, 97.733, 2.85, 214.586, -1.286, 0, 0.359, 1.286, 0, -0.359, 101.552, 2.85, 213.382, -1.306, 0, 0.275, 1.307, 0, -0.275, 105.444, 2.85, 212.436, -1.315, 0, 0.233, 1.315, 0, -0.233, 109.387, 2.85, 211.73, -1.316, 0, 0.227, 1.316, 0, -0.227, 113.332, 2.85, 211.035, -1.317, 0, 0.222, 1.317, 0, -0.222, 117.282, 2.85, 210.369, -1.317, 0, 0.223, 1.317, 0, -0.223, 121.232, 2.85, 209.705, -1.316, 0, 0.224, 1.316, 0, -0.224, 125.182, 2.85, 209.033, -1.316, 0, 0.224, 1.316, 0, -0.224, 129.131, 2.85, 208.361, -1.316, 0, 0.224, 1.316, 0, -0.224, 133.08, 2.85, 207.689, -1.316, 0, 0.224, 1.316, 0, -0.224, 137.029, 2.85, 207.016, -1.316, 0, 0.224, 1.316, 0, -0.224, 140.978, 2.85, 206.344, -1.316, 0, 0.224, 1.316, 0, -0.224, 144.927, 2.85, 205.672, -1.316, 0, 0.224, 1.316, 0, -0.224, 148.876, 2.85, 205, -1.316, 0, 0.224, 1.316, 0, -0.224, 152.825, 2.85, 204.328, -1.316, 0, 0.224, 1.316, 0, -0.224, 156.774, 2.85, 203.655, -1.316, 0, 0.224, 1.316, 0, -0.224, 160.723, 2.85, 202.983, -1.316, 0, 0.224, 1.316, 0, -0.224, 164.672, 2.85, 202.311, -1.316, 0, 0.224, 1.316, 0, -0.224, 168.621, 2.85, 201.639, -1.317, 0, 0.223, 1.317, 0, -0.223, 172.571, 2.85, 200.967, -1.317, 0, 0.222, 1.317, 0, -0.222, 176.521, 2.85, 200.301, -1.316, 0, 0.228, 1.316, 0, -0.228, 180.471, 2.85, 199.635, -1.314, 0, 0.237, 1.314, 0, -0.237, 184.415, 2.85, 198.935, -1.309, 0, 0.262, 1.309, 0, -0.262, 188.355, 2.85, 198.213, -1.298, 0, 0.314, 1.298, 0, -0.314, 192.27, 2.85, 197.363, -1.287, 0, 0.355, 1.287, 0, -0.355, 196.139, 2.85, 196.327, -1.286, 0, 0.359, 1.286, 0, -0.359, 199.993, 2.85, 195.236, -1.287, 0, 0.356, 1.287, 0, -0.356, 203.855, 2.85, 194.171, -1.287, 0, 0.356, 1.287, 0, -0.356, 207.715, 2.85, 193.1, -1.287, 0, 0.356, 1.287, 0, -0.356, 211.576, 2.85, 192.032, -1.287, -0.008, 0.356, 1.287, 0.008, -0.356, 215.437, 2.862, 190.964, -1.287, -0.151, 0.356, 1.287, 0.151, -0.356, 219.298, 3.235, 189.896, -1.287, -0.113, 0.356, 1.287, 0.113, -0.356, 223.159, 3.809, 188.828, -1.287, 0, 0.356, 1.287, 0, -0.356, 227.02, 4.048, 187.76, -1.287, 0.137, 0.356, 1.287, -0.137, -0.356, 230.881, 3.731, 186.693, -1.287, 0.132, 0.355, 1.287, -0.132, -0.355, 234.742, 3.152, 185.625, -1.287, 0, 0.355, 1.287, 0, -0.355, 238.603, 2.851, 184.56, -1.287, 0, 0.356, 1.287, 0, -0.356, 242.464, 2.85, 183.492, -1.287, 0, 0.357, 1.287, 0, -0.357, 246.326, 2.85, 182.426, -1.281, 0, 0.378, 1.281, 0, -0.378, 250.185, 2.85, 181.352, -1.269, 0, 0.414, 1.269, 0, -0.414, 254.009, 2.851, 180.16, -1.253, 0, 0.463, 1.252, 0, -0.462, 257.801, 2.851, 178.868, -1.226, 0, 0.529, 1.226, 0, -0.529, 261.522, 2.852, 177.386, -1.195, 0, 0.596, 1.195, 0, -0.596, 265.154, 2.853, 175.697, -1.159, -0.001, 0.663, 1.159, 0.001, -0.663, 268.686, 2.855, 173.809, -1.118, -0.001, 0.729, 1.118, 0.001, -0.729, 272.104, 2.857, 171.72, -1.073, -0.001, 0.794, 1.073, 0.001, -0.794, 275.394, 2.859, 169.437, -1.024, -0.001, 0.857, 1.024, 0.001, -0.857, 278.541, 2.861, 166.959, -0.971, -0.001, 0.917, 0.971, 0.001, -0.917, 281.534, 2.864, 164.297, -0.914, -0.001, 0.973, 0.914, 0.001, -0.973, 284.363, 2.867, 161.462, -0.855, -0.001, 1.025, 0.856, 0.001, -1.025, 287.016, 2.871, 158.461, -0.796, -0.001, 1.072, 0.796, 0.001, -1.072, 289.494, 2.875, 155.314, -0.734, -0.001, 1.115, 0.734, 0.001, -1.115, 291.787, 2.879, 152.031, -0.668, -0.001, 1.156, 0.668, 0.001, -1.156, 293.897, 2.883, 148.626, -0.606, -0.002, 1.19, 0.606, 0.002, -1.19, 295.795, 2.888, 145.099, -0.569, -0.002, 1.208, 0.569, 0.002, -1.208, 297.53, 2.893, 141.488, -0.548, -0.002, 1.218, 0.548, 0.002, -1.218, 299.211, 2.898, 137.852, -0.538, -0.002, 1.222, 0.538, 0.002, -1.222, 300.819, 2.903, 134.183, -0.542, -0.002, 1.22, 0.542, 0.002, -1.22, 302.438, 2.908, 130.519, -0.541, -0.002, 1.221, 0.541, 0.002, -1.221, 304.073, 2.913, 126.862, -0.538, -0.002, 1.222, 0.538, 0.002, -1.222, 305.686, 2.918, 123.196, -0.523, -0.002, 1.229, 0.523, 0.002, -1.229, 307.3, 2.922, 119.53, -0.483, -0.001, 1.245, 0.483, 0.001, -1.245, 308.823, 2.927, 115.825, -0.429, -0.001, 1.264, 0.429, 0.001, -1.264, 310.197, 2.931, 112.062, -0.352, -0.001, 1.288, 0.352, 0.001, -1.288, 311.398, 2.935, 108.241, -0.257, -0.001, 1.31, 0.257, 0.001, -1.31, 312.305, 2.939, 104.34, -0.165, -0.001, 1.325, 0.165, 0.001, -1.325, 312.937, 2.942, 100.385, -0.07, -0.001, 1.333, 0.07, 0.001, -1.333, 313.291, 2.944, 96.396, 0.019, -0.001, 1.335, -0.019, 0.001, -1.335, 313.36, 2.946, 92.391, 0.108, 0, 1.331, -0.108, 0, -1.331, 313.176, 2.948, 88.39, 0.183, 0, 1.323, -0.183, 0, -1.323, 312.714, 2.949, 84.412, 0.228, 0, 1.316, -0.228, 0, -1.316, 312.081, 2.949, 80.457, 0.259, 0, 1.31, -0.259, 0, -1.31, 311.346, 2.95, 76.519, 0.269, 0, 1.308, -0.269, 0, -1.308, 310.525, 2.95, 72.598, 0.263, 0, 1.309, -0.263, 0, -1.309, 309.734, 2.95, 68.671, 0.262, 0, 1.309, -0.262, 0, -1.309, 308.949, 2.95, 64.743, 0.261, 0, 1.31, -0.261, 0, -1.31, 308.164, 2.95, 60.815, 0.262, 0, 1.309, -0.262, 0, -1.309, 307.382, 2.95, 56.886, 0.259, 0, 1.31, -0.259, 0, -1.31, 306.591, 2.95, 52.959, 0.269, 0, 1.308, -0.269, 0, -1.308, 305.825, 2.95, 49.027, 0.305, 0, 1.3, -0.306, 0, -1.3, 304.976, 2.95, 45.112, 0.358, 0, 1.286, -0.358, 0, -1.286, 303.993, 2.95, 41.229, 0.452, 0, 1.256, -0.452, 0, -1.256, 302.826, 2.949, 37.398, 0.569, 0, 1.207, -0.569, 0, -1.208, 301.284, 2.949, 33.703, 0.678, 0, 1.15, -0.678, 0, -1.149, 299.416, 2.948, 30.16, 0.786, 0, 1.079, -0.786, 0, -1.079, 297.218, 2.947, 26.813, 0.886, 0, 0.998, -0.886, 0, -0.998, 294.708, 2.946, 23.693, 0.982, 0, 0.904, -0.982, 0, -0.904, 291.906, 2.945, 20.833, 1.065, 0, 0.805, -1.065, 0, -0.805, 288.826, 2.943, 18.274, 1.136, 0.001, 0.701, -1.136, -0.001, -0.701, 285.523, 2.942, 16.01, 1.193, 0.001, 0.599, -1.193, -0.001, -0.599, 282.018, 2.94, 14.074, 1.224, 0.001, 0.533, -1.224, -0.001, -0.533, 278.371, 2.938, 12.417, 1.243, 0.001, 0.488, -1.243, -0.001, -0.489, 274.673, 2.936, 10.879, 1.253, 0.001, 0.461, -1.253, -0.001, -0.461, 270.917, 2.934, 9.487, 1.255, 0.001, 0.456, -1.255, -0.001, -0.456, 267.154, 2.933, 8.111, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 263.387, 2.931, 6.75, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 259.618, 2.929, 5.394, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 255.851, 2.927, 4.031, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 252.083, 2.925, 2.668, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 248.316, 2.923, 1.306, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 244.549, 2.921, -0.057, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 240.782, 2.919, -1.419, 1.256, 0.001, 0.455, -1.256, -0.001, -0.455, 237.015, 2.916, -2.782, 1.255, 0.001, 0.457, -1.255, -0.001, -0.457, 233.249, 2.915, -4.147, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 229.487, 2.913, -5.522, 1.259, 0.001, 0.444, -1.259, -0.001, -0.444, 225.712, 2.911, -6.864, 1.266, 0.001, 0.425, -1.266, -0.001, -0.425, 221.931, 2.909, -8.187, 1.279, 0.001, 0.382, -1.279, -0.001, -0.382, 218.118, 2.907, -9.413, 1.295, 0.001, 0.326, -1.295, -0.001, -0.326, 214.256, 2.905, -10.477, 1.312, 0, 0.248, -1.312, 0, -0.247, 210.351, 2.904, -11.366, 1.326, 0, 0.152, -1.326, 0, -0.152, 206.39, 2.903, -11.961, 1.334, 0, 0.061, -1.334, 0, -0.061, 202.398, 2.902, -12.279, 1.335, 0, -0.034, -1.335, 0, 0.034, 198.393, 2.901, -12.326, 1.331, 0, -0.11, -1.331, 0, 0.11, 194.396, 2.901, -12.077, 1.325, 0, -0.164, -1.325, 0, 0.164, 190.411, 2.9, -11.664, 1.32, 0.002, -0.202, -1.32, -0.002, 0.202, 186.446, 2.898, -11.095, 1.319, 0.04, -0.207, -1.319, -0.04, 0.207, 182.492, 2.81, -10.453, 1.32, 0.071, -0.2, -1.32, -0.071, 0.2, 178.531, 2.618, -9.854, 1.32, 0.079, -0.199, -1.32, -0.079, 0.199, 174.57, 2.375, -9.256, 1.32, 0.062, -0.199, -1.32, -0.062, 0.199, 170.609, 2.145, -8.658, 1.32, 0.02, -0.199, -1.32, -0.02, 0.199, 166.648, 1.991, -8.06, 1.32, 0, -0.199, -1.32, 0, 0.199, 162.687, 1.953, -7.462, 1.32, -0.041, -0.199, -1.32, 0.041, 0.199, 158.726, 2.042, -6.864, 1.32, -0.072, -0.199, -1.32, 0.072, 0.199, 154.765, 2.234, -6.266, 1.32, -0.079, -0.199, -1.32, 0.079, 0.199, 150.804, 2.477, -5.669, 1.32, -0.061, -0.199, -1.32, 0.061, 0.199, 146.843, 2.707, -5.071, 1.32, -0.021, -0.199, -1.32, 0.021, 0.199, 142.882, 2.86, -4.473, 1.32, 0, -0.199, -1.32, 0, 0.199, 138.921, 2.9, -3.875, 1.32, 0, -0.199, -1.32, 0, 0.199, 134.96, 2.9, -3.277, 1.32, 0, -0.199, -1.32, 0, 0.199, 130.999, 2.9, -2.679, 1.32, 0, -0.199, -1.32, 0, 0.199, 127.038, 2.9, -2.081, 1.32, 0, -0.199, -1.32, 0, 0.199, 123.077, 2.9, -1.483, 1.321, 0, -0.195, -1.321, 0, 0.195, 119.116, 2.9, -0.886, 1.321, 0, -0.197, -1.321, 0, 0.197, 115.151, 2.9, -0.313, 1.318, -0.001, -0.216, -1.318, 0.001, 0.216, 111.192, 2.902, 0.297, 1.313, -0.093, -0.246, -1.312, 0.093, 0.245, 107.246, 3.117, 0.983, 1.299, -0.107, -0.307, -1.299, 0.107, 0.307, 103.318, 3.52, 1.77, 1.276, 0, -0.391, -1.277, 0, 0.391, 99.455, 3.786, 2.824, 1.255, 0.046, -0.455, -1.255, -0.046, 0.455, 95.663, 3.7, 4.117, 1.235, 0.12, -0.508, -1.235, -0.12, 0.508, 91.925, 3.331, 5.556, 1.221, 0.042, -0.541, -1.221, -0.042, 0.541, 88.255, 2.978, 7.162, 1.22, 0, -0.543, -1.22, 0, 0.543, 84.601, 2.9, 8.803, 1.221, 0, -0.54, -1.221, 0, 0.54, 80.937, 2.9, 10.421, 1.221, 0, -0.54, -1.221, 0, 0.54, 77.273, 2.9, 12.042, 1.221, 0, -0.54, -1.221, 0, 0.54, 73.609, 2.9, 13.661, 1.221, 0, -0.54, -1.221, 0, 0.54, 69.945, 2.9, 15.28, 1.221, 0, -0.54, -1.221, 0, 0.54, 66.281, 2.9, 16.899, 1.221, 0, -0.54, -1.221, 0, 0.54, 62.617, 2.9, 18.518, 1.221, 0, -0.54, -1.221, 0, 0.54, 58.953, 2.9, 20.137, 1.221, 0, -0.54, -1.221, 0, 0.54, 55.289, 2.9, 21.756, 1.221, 0, -0.54, -1.221, 0, 0.54, 51.624, 2.9, 23.375, 1.221, 0, -0.54, -1.221, 0, 0.54, 47.96, 2.9, 24.994, 1.221, 0, -0.54, -1.221, 0, 0.54, 44.296, 2.9, 26.613, 1.221, 0, -0.54, -1.221, 0, 0.54, 40.632, 2.9, 28.232, 1.22, 0, -0.543, -1.22, 0, 0.543, 36.968, 2.9, 29.851, 1.216, 0, -0.551, -1.216, 0, 0.551, 33.313, 2.9, 31.491, 1.228, 0, -0.525, -1.228, 0, 0.525, 29.669, 2.9, 33.155, 1.253, 0, -0.462, -1.253, 0, 0.462, 25.949, 2.9, 34.638, 1.276, 0, -0.393, -1.276, 0, 0.393, 22.155, 2.9, 35.924, 1.297, 0, -0.318, -1.297, 0, 0.318, 18.296, 2.9, 36.995, 1.314, 0, -0.238, -1.314, 0, 0.238, 14.379, 2.9, 37.831, 1.327, 0, -0.149, -1.327, 0, 0.149, 10.417, 2.9, 38.42, 1.334, 0, -0.059, -1.334, 0, 0.059, 6.424, 2.9, 38.726, 1.335, 0, 0.022, -1.335, 0, -0.022, 2.419, 2.9, 38.776, 1.331, 0, 0.101, -1.331, 0, -0.101, -1.582, 2.9, 38.594, 1.328, 0, 0.139, -1.328, 0, -0.139, -5.565, 2.9, 38.172, 1.329, 0, 0.132, -1.329, 0, -0.132, -9.55, 2.9, 37.757, 1.329, 0, 0.127, -1.329, 0, -0.127, -13.537, 2.9, 37.377, 1.329, 0, 0.127, -1.329, 0, -0.127, -17.525, 2.9, 36.998, 1.329, 0, 0.127, -1.329, 0, -0.127, -21.513, 2.9, 36.618, 1.329, 0, 0.127, -1.329, 0, -0.127, -25.501, 2.9, 36.238, 1.329, 0, 0.127, -1.329, 0, -0.127, -29.489, 2.9, 35.858, 1.329, 0, 0.127, -1.329, 0, -0.127, -33.477, 2.9, 35.478, 1.329, 0, 0.127, -1.329, 0, -0.127, -37.464, 2.9, 35.099, 1.329, 0, 0.126, -1.329, 0, -0.126, -41.452, 2.9, 34.719, 1.329, 0, 0.125, -1.329, 0, -0.125, -45.44, 2.9, 34.34, 1.329, 0, 0.127, -1.329, 0, -0.127, -49.429, 2.9, 33.971, 1.329, 0, 0.132, -1.329, 0, -0.132, -53.416, 2.9, 33.578, 1.327, 0, 0.147, -1.327, 0, -0.147, -57.401, 2.9, 33.177, 1.322, 0, 0.188, -1.322, 0, -0.188, -61.378, 2.9, 32.696, 1.313, 0, 0.242, -1.313, 0, -0.242, -65.331, 2.9, 32.049, 1.297, 0, 0.318, -1.297, 0, -0.318, -69.254, 2.9, 31.241, 1.27, 0, 0.411, -1.27, 0, -0.411, -73.106, 2.9, 30.144, 1.247, 0, 0.478, -1.247, 0, -0.478, -76.87, 2.9, 28.775, 1.228, 0, 0.524, -1.228, 0, -0.524, -80.584, 2.9, 27.275, 1.215, 0, 0.553, -1.215, 0, -0.553, -84.238, 2.9, 25.633, 1.215, 0, 0.553, -1.215, 0, -0.553, -87.876, 2.9, 23.956, 1.218, 0, 0.548, -1.218, 0, -0.548, -91.529, 2.9, 22.312, 1.218, 0, 0.548, -1.218, 0, -0.548, -95.182, 2.9, 20.668, 1.218, 0, 0.548, -1.218, 0, -0.548, -98.835, 2.9, 19.024, 1.218, 0, 0.548, -1.218, 0, -0.548, -102.488, 2.9, 17.38, 1.218, 0, 0.548, -1.218, 0, -0.548, -106.141, 2.9, 15.737, 1.218, 0, 0.548, -1.218, 0, -0.548, -109.794, 2.9, 14.093, 1.218, 0, 0.548, -1.218, 0, -0.548, -113.447, 2.9, 12.449, 1.218, 0, 0.548, -1.218, 0, -0.548, -117.1, 2.9, 10.805, 1.217, 0, 0.549, -1.217, 0, -0.549, -120.753, 2.9, 9.161, 1.218, 0, 0.548, -1.217, 0, -0.548, -124.405, 2.9, 7.514, 1.217, 0, 0.549, -1.217, 0, -0.549, -128.058, 2.9, 5.871, 1.218, 0, 0.547, -1.218, 0, -0.547, -131.707, 2.9, 4.218, 1.23, 0, 0.519, -1.23, 0, -0.519, -135.366, 2.9, 2.588, 1.249, 0, 0.473, -1.249, 0, -0.472, -139.088, 2.9, 1.107, 1.275, 0, 0.397, -1.274, 0, -0.396, -142.858, 2.9, -0.247, 1.305, 0, 0.279, -1.305, 0, -0.279, -146.729, 2.9, -1.27, 1.325, 0, 0.16, -1.325, 0, -0.16, -150.681, 2.9, -1.916, 1.334, 0, 0.042, -1.334, 0, -0.042, -154.673, 2.9, -2.231, 1.333, 0, -0.065, -1.334, 0, 0.065, -158.677, 2.9, -2.17, 1.328, 0, -0.134, -1.328, 0, 0.134, -162.669, 2.9, -1.838, 1.323, 0, -0.182, -1.323, 0, 0.182, -166.646, 2.9, -1.367, 1.319, 0, -0.206, -1.319, 0, 0.206, -170.604, 2.9, -0.746, 1.319, 0, -0.208, -1.319, 0, 0.208, -174.562, 2.9, -0.129, 1.319, 0, -0.209, -1.319, 0, 0.209, -178.518, 2.9, 0.499, 1.319, 0, -0.209, -1.319, 0, 0.209, -182.474, 2.9, 1.128, 1.319, 0, -0.208, -1.319, 0, 0.208, -186.431, 2.9, 1.752, 1.319, 0, -0.208, -1.319, 0, 0.208, -190.388, 2.9, 2.377, 1.319, 0, -0.208, -1.319, 0, 0.208, -194.345, 2.9, 3.002, 1.319, 0, -0.208, -1.319, 0, 0.208, -198.302, 2.9, 3.627, 1.319, 0, -0.208, -1.319, 0, 0.208, -202.259, 2.9, 4.251, 1.319, 0, -0.208, -1.319, 0, 0.208, -206.216, 2.9, 4.876, 1.319, 0, -0.208, -1.319, 0, 0.208, -210.173, 2.9, 5.501, 1.319, 0, -0.208, -1.319, 0, 0.208, -214.129, 2.9, 6.126, 1.319, 0, -0.208, -1.319, 0, 0.208, -218.086, 2.9, 6.75, 1.319, 0, -0.208, -1.319, 0, 0.208, -222.043, 2.9, 7.375, 1.319, 0, -0.208, 0, 0, 0, -226, 2.9, 8),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 242
-
-[sub_resource type="Curve" id="tramroad_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 6.4), 0.0, 0.0, 0, 0, Vector2(0.36, 6.4), 0.0, 0.0, 0, 0, Vector2(0.4, 6), 0.0, 0.0, 0, 0, Vector2(0.45, 6.6), 0.0, 0.0, 0, 0, Vector2(1, 6.8), 0.0, 0.0, 0, 0]
-point_count = 5
-
-[sub_resource type="Resource" id="planks_tram"]
-script = ExtResource("1")
-from = 371.1
-to = 386.3
-ground = ExtResource("7")
-bank = 0.0
-
-[sub_resource type="Curve3D" id="trail_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, -9.406, -0.006, 4.309, -339.783, 2.412, -69.415, 6.33, 0.054, -8.184, -6.751, -0.057, 8.729, -364, 2.25, -50, 1.974, 0.016, -10.857, -2.15, -0.017, 11.825, -378, 2.08, -20, -3.302, 0, -11.556, 3.523, 0, 12.33, -376, 2.05, 16, -7.641, 0, -10.299, 7.865, 0, 10.6, -358, 2.05, 50, -10.437, 0.029, -8.08, 10.397, -0.029, 8.049, -330, 2, 78, -11.824, 0.04, -5.752, 12.913, -0.043, 6.282, -296, 1.68, 98, -13.524, 0, -4.83, 14.495, 0, 5.177, -256, 1.6, 114, -14.29, -0.011, -5.716, 12.457, 0.01, 4.983, -212, 1.62, 128, -11.319, -0.041, -7.203, 10.804, 0.039, 6.875, -176, 1.7, 146, -10.399, -0.116, -7.474, 10.961, 0.122, 7.878, -146, 1.95, 170, -12.206, -0.135, -5.764, 12.011, 0.133, 5.672, -112, 2.55, 192, -12.867, 0, -3.299, 13.171, 0, 3.377, -74, 2.85, 204, -13.231, 0, -3.134, 12.119, 0, 2.87, -34, 2.85, 212, -11.989, 0.256, -3.372, 9.344, -0.199, 2.628, 2, 2.25, 222, -9.632, 0, -1.204, 9.267, 0, 1.158, 30, 1.42, 230, -9.142, -0.191, 1.911, 11.837, 0.247, -2.475, 58, 2.3, 229, -10.646, 0, 5.736, 0, 0, 0, 92.233, 2.85, 216.989),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 18
-
-[sub_resource type="Curve" id="trail_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 4.6), 0.0, 0.0, 0, 0, Vector2(0.3, 4.8), 0.0, 0.0, 0, 0, Vector2(1, 4.6), 0.0, 0.0, 0, 0]
-point_count = 3
+[ext_resource type="PackedScene" path="res://scenes/rally/GatePost.tscn" id="65"]
+[ext_resource type="PackedScene" path="res://scenes/rally/StageArch.tscn" id="66"]
+[ext_resource type="PackedScene" path="res://scenes/rally/Barrier.tscn" id="67"]
+[ext_resource type="PackedScene" path="res://scenes/props/StiltCamp.tscn" id="68"]
+[ext_resource type="PackedScene" path="res://scenes/props/SwampBuggy.tscn" id="69"]
+[ext_resource type="PackedScene" path="res://scenes/props/SkidderBoiler.tscn" id="70"]
+[ext_resource type="PackedScene" path="res://scenes/props/Alligator.tscn" id="71"]
+[ext_resource type="PackedScene" path="res://scenes/props/PipeGate.tscn" id="72"]
+[ext_resource type="Script" path="res://scripts/gameplay/stage_scenery.gd" id="73"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hay_bale.obj" id="74"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wire_fence.obj" id="75"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/CornerSign.tscn" id="76"]
+[ext_resource type="Script" path="res://scripts/audio/stage_ambience.gd" id="79"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/breeze.wav" id="80"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/swamp_chorus.wav" id="81"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/limpkin.wav" id="82"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/pig_frogs.wav" id="83"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/red_shouldered_hawk.wav" id="84"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/carolina_wren.wav" id="85"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/barred_owl.wav" id="86"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/alligator.wav" id="87"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/thunder_1.wav" id="88"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/thunder_2.wav" id="89"]
+[ext_resource type="Script" path="res://scripts/audio/sound_source.gd" id="90"]
 
 [sub_resource type="Resource" id="swamp_track"]
 script = ExtResource("1")
@@ -163,6 +113,7 @@ from = 7.0
 to = 26.0
 shape = 1
 height = 0.1
+spacing = 6.0
 bank = 0.1
 
 [sub_resource type="Resource" id="wet_prairie"]
@@ -172,6 +123,9 @@ advice = "Marl under a hand of water, as slippery as soap. Brake early."
 from = 52.0
 to = 140.0
 ground = ExtResource("2")
+shape = 0
+height = 0
+spacing = 6.0
 bank = 0.0
 
 [sub_resource type="Resource" id="buggy_ruts"]
@@ -183,6 +137,7 @@ to = 184.0
 ground = ExtResource("2")
 shape = 1
 height = 0.24
+spacing = 6.0
 bank = 0.0
 
 [sub_resource type="Resource" id="strand"]
@@ -192,6 +147,9 @@ advice = "Water up to the hubs. It holds the truck back: 4WD."
 from = 206.0
 to = 254.0
 ground = ExtResource("3")
+shape = 0
+height = 0
+spacing = 6.0
 bank = 0.0
 
 [sub_resource type="Resource" id="holes"]
@@ -203,6 +161,7 @@ to = 294.0
 ground = ExtResource("4")
 shape = 2
 height = 0.27
+spacing = 6.0
 bank = 0.0
 
 [sub_resource type="Resource" id="ties"]
@@ -226,6 +185,7 @@ to = 388.0
 ground = ExtResource("5")
 shape = 1
 height = 0.1
+spacing = 6.0
 bank = 0.0
 
 [sub_resource type="Resource" id="hammock"]
@@ -233,6 +193,9 @@ script = ExtResource("1")
 from = 412.0
 to = 452.0
 ground = ExtResource("6")
+shape = 0
+height = 0
+spacing = 6.0
 bank = 0.12
 
 [sub_resource type="Resource" id="windfall"]
@@ -244,6 +207,7 @@ to = 480.0
 ground = ExtResource("6")
 shape = 5
 height = 0.42
+spacing = 6.0
 bank = 0.12
 
 [sub_resource type="Resource" id="hammock_end"]
@@ -251,6 +215,9 @@ script = ExtResource("1")
 from = 480.0
 to = 534.0
 ground = ExtResource("6")
+shape = 0
+height = 0
+spacing = 6.0
 bank = 0.12
 
 [sub_resource type="Resource" id="gator_hole"]
@@ -260,26 +227,477 @@ advice = "The deepest water on the stage. Somebody lives here: do not stop."
 from = 566.0
 to = 594.0
 ground = ExtResource("3")
+shape = 0
+height = 0
+spacing = 6.0
 bank = 0.0
 
-[sub_resource type="Curve3D" id="canal_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, -73.333, 384, 0.35, 420, 0, 0, 73.333, 0, 0, -66.667, 384, 0.35, 200, 0, 0, 66.667, 0, 0, -66.667, 384, 0.35, 0, 0, 0, 66.667, 0, 0, -73.333, 384, 0.35, -200, 0, 0, 73.333, 0, 0, 0, 384, 0.35, -420),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
-}
-point_count = 5
+[sub_resource type="Resource" id="planks_road"]
+script = ExtResource("1")
+from = 455.7
+to = 478.90000000000003
+ground = ExtResource("7")
+shape = 0
+height = 0.0
+spacing = 6.0
+bank = 0.0
 
-[sub_resource type="Curve3D" id="slough_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, -14.667, 0.033, -0.667, 384, 0.35, 60, 14.665, -0.024, -0.698, -13.467, 0.022, 0.641, 340, 0.45, 58, 13.479, -0.021, 0.321, -14.903, 0.024, -0.355, 300, 0.5, 64, 14.903, -0.045, 0.347, -14.138, 0.043, -0.329, 256, 0.6, 56, 14, -0.067, -2, 0, 0, 0, 214, 0.8, 62),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
-}
-point_count = 5
+[sub_resource type="Resource" id="planks_tram"]
+script = ExtResource("1")
+from = 371.09999999999997
+to = 386.3
+ground = ExtResource("7")
+shape = 0
+height = 0.0
+spacing = 6.0
+bank = 0.0
+
+[sub_resource type="Resource" id="cypress_tall"]
+script = ExtResource("11")
+mesh = ExtResource("8")
+far_mesh = ExtResource("9")
+material = ExtResource("plant_swamp_tree")
+detail_distance = 60.0
+spacing = 5.2
+road_gap = 3.4
+density_in_groves = 0.78
+density_outside = 0.78
+smallest = 0.82
+largest = 1.12
+lowest = 0.84
+highest = 1.42
+wades = 1.4
+trunk_radius = 0.85
+tint_a = Color(0.956, 0.976, 0.946, 1)
+tint_b = Color(1.06, 1.05, 1.02, 1)
+
+[sub_resource type="Resource" id="cypress"]
+script = ExtResource("11")
+mesh = ExtResource("12")
+far_mesh = ExtResource("9")
+material = ExtResource("plant_swamp_tree")
+detail_distance = 54.0
+spacing = 4.6
+road_gap = 2.6
+density_in_groves = 0.74
+density_outside = 0.74
+smallest = 0.62
+largest = 0.95
+lowest = 1.36
+highest = 1.72
+wades = 1.0
+trunk_radius = 0.55
+tint_a = Color(0.958, 0.978, 0.948, 1)
+tint_b = Color(1.06, 1.05, 1.01, 1)
+
+[sub_resource type="Resource" id="dwarf"]
+script = ExtResource("11")
+mesh = ExtResource("13")
+far_mesh = ExtResource("14")
+material = ExtResource("plant_swamp_tree")
+detail_distance = 44.0
+spacing = 7.6
+road_gap = 3.0
+density_in_groves = 0.6
+density_outside = 0.1
+grove_seed = 91
+smallest = 0.55
+largest = 1.15
+lowest = 1.76
+highest = 2.1
+wades = 0.4
+trunk_radius = 0.18
+tint_a = Color(0.963, 0.973, 0.953, 1)
+tint_b = Color(1.05, 1.04, 1.01, 1)
+
+[sub_resource type="Resource" id="knees"]
+script = ExtResource("11")
+mesh = ExtResource("15")
+material = ExtResource("plant_swamp_tree")
+view_distance = 90.0
+spacing = 3.6
+road_gap = 0.9
+density_in_groves = 0.6
+density_outside = 0.4
+grove_seed = 92
+smallest = 0.55
+largest = 1.15
+lowest = 0.9
+highest = 1.8
+wades = 1.3
+
+[sub_resource type="Resource" id="stumps"]
+script = ExtResource("11")
+mesh = ExtResource("16")
+material = ExtResource("plant_swamp_tree")
+view_distance = 190.0
+spacing = 13.0
+road_gap = 2.6
+density_in_groves = 0.5
+density_outside = 0.2
+grove_seed = 93
+smallest = 0.7
+largest = 1.15
+lowest = 1.2
+highest = 1.75
+wades = 1.0
+area = Rect2(-372, 62, 252, 108)
+trunk_radius = 0.8
+
+[sub_resource type="Resource" id="flags"]
+script = ExtResource("11")
+mesh = ExtResource("17")
+material = ExtResource("plant_reed")
+view_distance = 120.0
+spacing = 2.6
+road_gap = 1.6
+density_in_groves = 0.75
+density_outside = 0.12
+grove_seed = 94
+smallest = 0.8
+largest = 1.35
+lowest = 0.8
+highest = 1.72
+wades = 1.4
+
+[sub_resource type="Resource" id="lilies"]
+script = ExtResource("11")
+mesh = ExtResource("18")
+material = ExtResource("plant_reed")
+view_distance = 80.0
+casts_shadow = false
+floats = true
+spacing = 3.0
+road_gap = 1.0
+density_in_groves = 0.62
+density_outside = 0.03
+grove_seed = 95
+smallest = 0.8
+largest = 1.5
+lowest = 0.6
+highest = 1.78
+wades = 1.8
+
+[sub_resource type="Resource" id="pickerel"]
+script = ExtResource("11")
+mesh = ExtResource("20")
+material = ExtResource("plant_reed")
+view_distance = 80.0
+casts_shadow = false
+spacing = 1.5
+road_gap = 0.6
+density_in_groves = 0.62
+density_outside = 0.03
+grove_seed = 96
+smallest = 0.9
+largest = 1.5
+lowest = 1.6
+highest = 1.98
+wades = 0.6
+
+[sub_resource type="Resource" id="sawgrass_road"]
+script = ExtResource("11")
+mesh = ExtResource("21")
+material = ExtResource("plant_tall_grass")
+view_distance = 80.0
+spacing = 1.35
+road_gap = 1.0
+road_reach = 23.0
+density_in_groves = 0.8
+density_outside = 0.34
+grove_seed = 97
+smallest = 0.7
+largest = 1.2
+lowest = 1.8
+highest = 2.62
+wades = 0.35
+casts_shadow = false
+tint_a = Color(0.955, 0.986, 0.925, 1)
+tint_b = Color(1.09, 1.06, 0.986, 1)
+
+[sub_resource type="Resource" id="marsh_grass"]
+script = ExtResource("11")
+mesh = ExtResource("22")
+material = ExtResource("plant_tall_grass")
+view_distance = 80.0
+spacing = 1.15
+road_gap = 0.3
+road_reach = 14.0
+density_in_groves = 0.62
+density_outside = 0.55
+grove_seed = 98
+smallest = 0.7
+largest = 1.3
+lowest = 1.86
+highest = 2.75
+wades = 0.25
+casts_shadow = false
+tint_a = Color(0.955, 0.986, 0.925, 1)
+tint_b = Color(1.09, 1.06, 0.986, 1)
+
+[sub_resource type="Resource" id="pines"]
+script = ExtResource("11")
+mesh = ExtResource("23")
+far_mesh = ExtResource("24")
+material = ExtResource("plant_pine")
+detail_distance = 60.0
+spacing = 7.5
+road_gap = 4.0
+density_in_groves = 0.66
+density_outside = 0.3
+grove_seed = 99
+smallest = 0.72
+largest = 1.12
+lowest = 2.22
+area = Rect2(-70, -284, 364, 116)
+trunk_radius = 0.26
+tint_a = Color(0.961, 0.976, 0.961, 1)
+tint_b = Color(1.06, 1.04, 1, 1)
+
+[sub_resource type="Resource" id="pines_south"]
+script = ExtResource("11")
+mesh = ExtResource("23")
+far_mesh = ExtResource("24")
+material = ExtResource("plant_pine")
+detail_distance = 60.0
+spacing = 7.5
+road_gap = 4.0
+density_in_groves = 0.66
+density_outside = 0.36
+grove_seed = 99
+smallest = 0.72
+largest = 1.12
+lowest = 2.22
+area = Rect2(106, -42, 200, 60)
+trunk_radius = 0.26
+tint_a = Color(0.961, 0.976, 0.961, 1)
+tint_b = Color(1.06, 1.04, 1, 1)
+
+[sub_resource type="Resource" id="palmetto"]
+script = ExtResource("11")
+mesh = ExtResource("25")
+far_mesh = ExtResource("26")
+material = ExtResource("plant_palm")
+detail_distance = 38.0
+view_distance = 130.0
+spacing = 2.6
+road_gap = 1.6
+density_in_groves = 0.78
+density_outside = 0.34
+grove_seed = 100
+smallest = 0.75
+largest = 1.3
+lowest = 2.3
+area = Rect2(-70, -284, 364, 116)
+tint_a = Color(0.958, 0.983, 0.983, 1)
+tint_b = Color(1.06, 1.03, 0.983, 1)
+
+[sub_resource type="Resource" id="palmetto_south"]
+script = ExtResource("11")
+mesh = ExtResource("25")
+far_mesh = ExtResource("26")
+material = ExtResource("plant_palm")
+detail_distance = 38.0
+view_distance = 130.0
+spacing = 2.6
+road_gap = 1.6
+density_in_groves = 0.78
+density_outside = 0.38
+grove_seed = 100
+smallest = 0.75
+largest = 1.3
+lowest = 2.3
+area = Rect2(106, -42, 200, 60)
+tint_a = Color(0.958, 0.983, 0.983, 1)
+tint_b = Color(1.06, 1.03, 0.983, 1)
+
+[sub_resource type="Resource" id="palms_road"]
+script = ExtResource("11")
+mesh = ExtResource("27")
+far_mesh = ExtResource("28")
+material = ExtResource("plant_palm")
+detail_distance = 60.0
+spacing = 9.0
+road_gap = 3.4
+road_reach = 9.0
+density_in_groves = 0.42
+density_outside = 0.02
+grove_seed = 101
+smallest = 0.6
+largest = 1.15
+lowest = 2.18
+trunk_radius = 0.24
+
+[sub_resource type="Resource" id="gumbo_0"]
+script = ExtResource("11")
+mesh = ExtResource("29")
+far_mesh = ExtResource("30")
+material = ExtResource("plant_swamp_tree")
+detail_distance = 54.0
+spacing = 5.6
+road_gap = 2.3
+density_in_groves = 0.76
+density_outside = 0.76
+smallest = 0.85
+largest = 1.25
+lowest = 2.44
+area = Rect2(-128, 166, 148, 84)
+trunk_radius = 0.36
+tint_a = Color(0.944, 0.964, 0.944, 1)
+tint_b = Color(1.07, 1.07, 1.02, 1)
+
+[sub_resource type="Resource" id="hammock_palm_0"]
+script = ExtResource("11")
+mesh = ExtResource("27")
+far_mesh = ExtResource("28")
+material = ExtResource("plant_palm")
+detail_distance = 60.0
+spacing = 5.4
+road_gap = 2.6
+density_in_groves = 0.42
+density_outside = 0.42
+smallest = 0.7
+largest = 1.3
+lowest = 2.3
+area = Rect2(-128, 166, 148, 84)
+trunk_radius = 0.24
+
+[sub_resource type="Resource" id="hammock_shrub_0"]
+script = ExtResource("11")
+mesh = ExtResource("31")
+detail_distance = 36.0
+far_mesh = ExtResource("plant_bush_far")
+material = ExtResource("plant_bush")
+view_distance = 240.0
+spacing = 2.7
+road_gap = 1.5
+density_in_groves = 0.6
+density_outside = 0.3
+grove_seed = 102
+smallest = 0.55
+largest = 1.35
+lowest = 2.3
+area = Rect2(-128, 166, 148, 84)
+tint_a = Color(0.906, 0.955, 0.882, 1)
+tint_b = Color(1.1, 1.15, 1, 1)
+
+[sub_resource type="Resource" id="gumbo_1"]
+script = ExtResource("11")
+mesh = ExtResource("29")
+far_mesh = ExtResource("30")
+material = ExtResource("plant_swamp_tree")
+detail_distance = 54.0
+spacing = 5.6
+road_gap = 2.3
+density_in_groves = 0.76
+density_outside = 0.76
+smallest = 0.85
+largest = 1.25
+lowest = 2.44
+area = Rect2(-224, -36, 116, 64)
+trunk_radius = 0.36
+tint_a = Color(0.944, 0.964, 0.944, 1)
+tint_b = Color(1.07, 1.07, 1.02, 1)
+
+[sub_resource type="Resource" id="hammock_palm_1"]
+script = ExtResource("11")
+mesh = ExtResource("27")
+far_mesh = ExtResource("28")
+material = ExtResource("plant_palm")
+detail_distance = 60.0
+spacing = 5.4
+road_gap = 2.6
+density_in_groves = 0.42
+density_outside = 0.42
+smallest = 0.7
+largest = 1.3
+lowest = 2.3
+area = Rect2(-224, -36, 116, 64)
+trunk_radius = 0.24
+
+[sub_resource type="Resource" id="hammock_shrub_1"]
+script = ExtResource("11")
+mesh = ExtResource("31")
+detail_distance = 36.0
+far_mesh = ExtResource("plant_bush_far")
+material = ExtResource("plant_bush")
+view_distance = 240.0
+spacing = 2.7
+road_gap = 1.5
+density_in_groves = 0.6
+density_outside = 0.3
+grove_seed = 102
+smallest = 0.55
+largest = 1.35
+lowest = 2.3
+area = Rect2(-224, -36, 116, 64)
+tint_a = Color(0.906, 0.955, 0.882, 1)
+tint_b = Color(1.1, 1.15, 1, 1)
+
+[sub_resource type="Resource" id="egrets"]
+script = ExtResource("11")
+mesh = ExtResource("32")
+material = ExtResource("33")
+view_distance = 260.0
+spacing = 13.0
+road_gap = 11.0
+density_in_groves = 0.16
+density_outside = 0.012
+grove_seed = 104
+smallest = 0.95
+largest = 1.15
+lowest = 1.86
+highest = 2.09
+wades = 0.3
+
+[sub_resource type="Resource" id="herons"]
+script = ExtResource("11")
+mesh = ExtResource("34")
+material = ExtResource("33")
+view_distance = 260.0
+spacing = 23.0
+road_gap = 11.0
+density_in_groves = 0.1
+density_outside = 0.015
+grove_seed = 105
+smallest = 0.95
+largest = 1.1
+lowest = 1.75
+highest = 2.05
+wades = 0.4
+
+[sub_resource type="Resource" id="cap_stones"]
+script = ExtResource("11")
+mesh = ExtResource("rock_boulder_b_look")
+material = ExtResource("rock_limestone")
+view_distance = 95.0
+casts_shadow = false
+spacing = 3.2
+road_gap = 0.4
+road_reach = 6.0
+density_in_groves = 0.42
+density_outside = 0.1
+grove_seed = 106
+smallest = 0.1
+largest = 0.34
+lowest = 2.12
+tint_a = Color(0.84, 0.82, 0.8, 1)
+tint_b = Color(1.12, 1.1, 1.07, 1)
+
+[sub_resource type="Resource" id="land"]
+script = ExtResource("37")
+is_flat = true
+flat_height = 1.97
+hill_height = 0.46
+hill_frequency = 0.022
+verge = 8.0
+rim_height = 0.0
+rim_variation = 0.0
+rim_width = 20.0
 
 [sub_resource type="Resource" id="leg_canal"]
 script = ExtResource("38")
+path = "Road"
 from = 45.0
 to = 1282.0
 checkpoints = PackedFloat32Array(205, 372, 500, 648, 808, 962, 1112, 1236)
@@ -287,6 +705,7 @@ checkpoints = PackedFloat32Array(205, 372, 500, 648, 808, 962, 1112, 1236)
 [sub_resource type="Resource" id="leg_swamp"]
 script = ExtResource("38")
 path = "Trail"
+from = 0.0
 to = 639.0
 checkpoints = PackedFloat32Array(148, 300, 404, 612)
 
@@ -299,13 +718,16 @@ checkpoints = PackedFloat32Array(238, 430, 592, 742)
 
 [sub_resource type="Resource" id="road_closed"]
 script = ExtResource("39")
+path = "Road"
 offset = 1328.0
+closed_from = 0.0
 closed_until = 99999.0
 
 [sub_resource type="Resource" id="tram_closed"]
 script = ExtResource("39")
 path = "TramRoad"
 offset = 50.0
+closed_from = 0.0
 closed_until = 99999.0
 
 [sub_resource type="Curve3D" id="poles_line"]
@@ -316,461 +738,126 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="Resource" id="cypress_tall"]
-script = ExtResource("11")
-mesh = ExtResource("8")
-far_mesh = ExtResource("9")
-detail_distance = 62.0
-material = ExtResource("10")
-spacing = 5.2
-road_gap = 3.4
-lowest = 0.84
-highest = 1.42
-wades = 1.4
-density_in_groves = 0.78
-density_outside = 0.78
-smallest = 0.82
-largest = 1.12
-tint_a = Color(0.88, 0.92, 0.86, 1)
-tint_b = Color(1.08, 1.06, 1, 1)
-trunk_radius = 0.85
-
-[sub_resource type="Resource" id="cypress"]
-script = ExtResource("11")
-mesh = ExtResource("12")
-far_mesh = ExtResource("9")
-detail_distance = 56.0
-material = ExtResource("10")
-spacing = 4.6
-road_gap = 2.6
-lowest = 1.36
-highest = 1.72
-wades = 1.0
-density_in_groves = 0.74
-density_outside = 0.74
-smallest = 0.62
-largest = 0.95
-tint_a = Color(0.9, 0.94, 0.88, 1)
-tint_b = Color(1.1, 1.08, 1, 1)
-trunk_radius = 0.55
-
-[sub_resource type="Resource" id="dwarf"]
-script = ExtResource("11")
-mesh = ExtResource("13")
-far_mesh = ExtResource("14")
-detail_distance = 60.0
-material = ExtResource("10")
-spacing = 7.6
-road_gap = 3.0
-lowest = 1.76
-highest = 2.1
-wades = 0.4
-density_in_groves = 0.6
-density_outside = 0.1
-grove_seed = 91
-smallest = 0.55
-largest = 1.15
-tint_a = Color(0.92, 0.94, 0.9, 1)
-tint_b = Color(1.1, 1.08, 1.02, 1)
-trunk_radius = 0.18
-
-[sub_resource type="Resource" id="knees"]
-script = ExtResource("11")
-mesh = ExtResource("15")
-view_distance = 90.0
-material = ExtResource("10")
-spacing = 3.6
-road_gap = 0.9
-lowest = 0.9
-highest = 1.8
-wades = 1.3
-density_in_groves = 0.6
-density_outside = 0.4
-grove_seed = 92
-smallest = 0.55
-largest = 1.15
-
-[sub_resource type="Resource" id="stumps"]
-script = ExtResource("11")
-mesh = ExtResource("16")
-view_distance = 190.0
-material = ExtResource("10")
-spacing = 13.0
-road_gap = 2.6
-area = Rect2(-372, 62, 252, 108)
-lowest = 1.2
-highest = 1.75
-wades = 1.0
-density_in_groves = 0.5
-density_outside = 0.2
-grove_seed = 93
-smallest = 0.7
-largest = 1.15
-trunk_radius = 0.8
-
-[sub_resource type="Resource" id="flags"]
-script = ExtResource("11")
-mesh = ExtResource("17")
-view_distance = 120.0
-material = ExtResource("10")
-spacing = 2.6
-road_gap = 1.6
-lowest = 0.8
-highest = 1.72
-wades = 1.4
-density_in_groves = 0.75
-density_outside = 0.12
-grove_seed = 94
-largest = 1.35
-
-[sub_resource type="Resource" id="lilies"]
-script = ExtResource("11")
-mesh = ExtResource("18")
-view_distance = 80.0
-material = ExtResource("19")
-casts_shadow = false
-spacing = 3.0
-road_gap = 1.0
-lowest = 0.6
-highest = 1.78
-wades = 1.8
-floats = true
-density_in_groves = 0.62
-density_outside = 0.03
-grove_seed = 95
-largest = 1.5
-
-[sub_resource type="Resource" id="pickerel"]
-script = ExtResource("11")
-mesh = ExtResource("20")
-view_distance = 80.0
-material = ExtResource("19")
-casts_shadow = false
-spacing = 1.5
-road_gap = 0.6
-lowest = 1.6
-highest = 1.98
-wades = 0.6
-density_in_groves = 0.62
-density_outside = 0.03
-grove_seed = 96
-smallest = 0.9
-largest = 1.5
-
-[sub_resource type="Resource" id="sawgrass_road"]
-script = ExtResource("11")
-mesh = ExtResource("21")
-view_distance = 80.0
-material = ExtResource("19")
-casts_shadow = false
-spacing = 1.35
-road_gap = 1.0
-road_reach = 23.0
-lowest = 1.8
-highest = 2.62
-wades = 0.35
-density_outside = 0.34
-grove_seed = 97
-smallest = 0.7
-largest = 1.2
-tint_a = Color(0.86, 0.92, 0.8, 1)
-tint_b = Color(1.12, 1.06, 0.92, 1)
-
-[sub_resource type="Resource" id="marsh_grass"]
-script = ExtResource("11")
-mesh = ExtResource("22")
-view_distance = 80.0
-material = ExtResource("19")
-casts_shadow = false
-spacing = 1.15
-road_gap = 0.3
-road_reach = 14.0
-lowest = 1.86
-highest = 2.75
-wades = 0.25
-density_in_groves = 0.62
-density_outside = 0.55
-grove_seed = 98
-smallest = 0.7
-largest = 1.3
-tint_a = Color(0.86, 0.92, 0.8, 1)
-tint_b = Color(1.12, 1.06, 0.92, 1)
-
-[sub_resource type="Resource" id="pines"]
-script = ExtResource("11")
-mesh = ExtResource("23")
-far_mesh = ExtResource("24")
-detail_distance = 66.0
-material = ExtResource("10")
-spacing = 7.5
-road_gap = 4.0
-area = Rect2(-70, -284, 364, 116)
-lowest = 2.22
-density_in_groves = 0.66
-density_outside = 0.3
-grove_seed = 99
-smallest = 0.72
-largest = 1.12
-tint_a = Color(0.9, 0.93, 0.9, 1)
-tint_b = Color(1.1, 1.05, 0.98, 1)
-trunk_radius = 0.26
-
-[sub_resource type="Resource" id="pines_south"]
-script = ExtResource("11")
-mesh = ExtResource("23")
-far_mesh = ExtResource("24")
-detail_distance = 66.0
-material = ExtResource("10")
-spacing = 7.5
-road_gap = 4.0
-area = Rect2(106, -42, 200, 60)
-lowest = 2.22
-density_in_groves = 0.66
-density_outside = 0.36
-grove_seed = 99
-smallest = 0.72
-largest = 1.12
-tint_a = Color(0.9, 0.93, 0.9, 1)
-tint_b = Color(1.1, 1.05, 0.98, 1)
-trunk_radius = 0.26
-
-[sub_resource type="Resource" id="palmetto"]
-script = ExtResource("11")
-mesh = ExtResource("25")
-far_mesh = ExtResource("26")
-detail_distance = 46.0
-view_distance = 130.0
-material = ExtResource("10")
-spacing = 2.6
-road_gap = 1.6
-area = Rect2(-70, -284, 364, 116)
-lowest = 2.3
-density_in_groves = 0.78
-density_outside = 0.34
-grove_seed = 100
-smallest = 0.75
-largest = 1.3
-tint_a = Color(0.9, 0.95, 0.95, 1)
-tint_b = Color(1.1, 1.05, 0.95, 1)
-
-[sub_resource type="Resource" id="palmetto_south"]
-script = ExtResource("11")
-mesh = ExtResource("25")
-far_mesh = ExtResource("26")
-detail_distance = 46.0
-view_distance = 130.0
-material = ExtResource("10")
-spacing = 2.6
-road_gap = 1.6
-area = Rect2(106, -42, 200, 60)
-lowest = 2.3
-density_in_groves = 0.78
-density_outside = 0.38
-grove_seed = 100
-smallest = 0.75
-largest = 1.3
-tint_a = Color(0.9, 0.95, 0.95, 1)
-tint_b = Color(1.1, 1.05, 0.95, 1)
-
-[sub_resource type="Resource" id="palms_road"]
-script = ExtResource("11")
-mesh = ExtResource("27")
-far_mesh = ExtResource("28")
-detail_distance = 74.0
-material = ExtResource("10")
-spacing = 9.0
-road_gap = 3.4
-road_reach = 9.0
-lowest = 2.18
-density_in_groves = 0.42
-density_outside = 0.02
-grove_seed = 101
-smallest = 0.6
-largest = 1.15
-trunk_radius = 0.24
-
-[sub_resource type="Resource" id="gumbo_0"]
-script = ExtResource("11")
-mesh = ExtResource("29")
-far_mesh = ExtResource("30")
-detail_distance = 60.0
-material = ExtResource("10")
-spacing = 5.6
-road_gap = 2.3
-area = Rect2(-128, 166, 148, 84)
-lowest = 2.44
-density_in_groves = 0.76
-density_outside = 0.76
-smallest = 0.85
-largest = 1.25
-tint_a = Color(0.86, 0.9, 0.86, 1)
-tint_b = Color(1.1, 1.1, 1, 1)
-trunk_radius = 0.36
-
-[sub_resource type="Resource" id="hammock_palm_0"]
-script = ExtResource("11")
-mesh = ExtResource("27")
-far_mesh = ExtResource("28")
-detail_distance = 66.0
-material = ExtResource("10")
-spacing = 5.4
-road_gap = 2.6
-area = Rect2(-128, 166, 148, 84)
-lowest = 2.3
-density_in_groves = 0.42
-density_outside = 0.42
-smallest = 0.7
-largest = 1.3
-trunk_radius = 0.24
-
-[sub_resource type="Resource" id="hammock_shrub_0"]
-script = ExtResource("11")
-mesh = ExtResource("31")
-view_distance = 130.0
-material = ExtResource("10")
-spacing = 2.7
-road_gap = 1.5
-area = Rect2(-128, 166, 148, 84)
-lowest = 2.3
-density_in_groves = 0.6
-density_outside = 0.3
-grove_seed = 102
-smallest = 0.55
-largest = 1.35
-tint_a = Color(0.85, 0.95, 0.8, 1)
-tint_b = Color(1.25, 1.35, 1.05, 1)
-
-[sub_resource type="Resource" id="gumbo_1"]
-script = ExtResource("11")
-mesh = ExtResource("29")
-far_mesh = ExtResource("30")
-detail_distance = 60.0
-material = ExtResource("10")
-spacing = 5.6
-road_gap = 2.3
-area = Rect2(-224, -36, 116, 64)
-lowest = 2.44
-density_in_groves = 0.76
-density_outside = 0.76
-smallest = 0.85
-largest = 1.25
-tint_a = Color(0.86, 0.9, 0.86, 1)
-tint_b = Color(1.1, 1.1, 1, 1)
-trunk_radius = 0.36
-
-[sub_resource type="Resource" id="hammock_palm_1"]
-script = ExtResource("11")
-mesh = ExtResource("27")
-far_mesh = ExtResource("28")
-detail_distance = 66.0
-material = ExtResource("10")
-spacing = 5.4
-road_gap = 2.6
-area = Rect2(-224, -36, 116, 64)
-lowest = 2.3
-density_in_groves = 0.42
-density_outside = 0.42
-smallest = 0.7
-largest = 1.3
-trunk_radius = 0.24
-
-[sub_resource type="Resource" id="hammock_shrub_1"]
-script = ExtResource("11")
-mesh = ExtResource("31")
-view_distance = 130.0
-material = ExtResource("10")
-spacing = 2.7
-road_gap = 1.5
-area = Rect2(-224, -36, 116, 64)
-lowest = 2.3
-density_in_groves = 0.6
-density_outside = 0.3
-grove_seed = 102
-smallest = 0.55
-largest = 1.35
-tint_a = Color(0.85, 0.95, 0.8, 1)
-tint_b = Color(1.25, 1.35, 1.05, 1)
-
-[sub_resource type="Resource" id="egrets"]
-script = ExtResource("11")
-mesh = ExtResource("32")
-view_distance = 260.0
-material = ExtResource("33")
-spacing = 13.0
-road_gap = 11.0
-lowest = 1.86
-highest = 2.09
-wades = 0.3
-density_in_groves = 0.16
-density_outside = 0.012
-grove_seed = 104
-smallest = 0.95
-largest = 1.15
-
-[sub_resource type="Resource" id="herons"]
-script = ExtResource("11")
-mesh = ExtResource("34")
-view_distance = 260.0
-material = ExtResource("33")
-spacing = 23.0
-road_gap = 11.0
-lowest = 1.75
-highest = 2.05
-wades = 0.4
-density_in_groves = 0.1
-density_outside = 0.015
-grove_seed = 105
-smallest = 0.95
-largest = 1.1
-
-[sub_resource type="Resource" id="cap_stones"]
-script = ExtResource("11")
-mesh = ExtResource("35")
-view_distance = 95.0
-material = ExtResource("36")
-casts_shadow = false
-spacing = 3.2
-road_gap = 0.4
-road_reach = 6.0
-lowest = 2.12
-density_in_groves = 0.42
-density_outside = 0.1
-grove_seed = 106
-smallest = 0.1
-largest = 0.34
-tint_a = Color(0.85, 0.84, 0.8, 1)
-tint_b = Color(1.12, 1.1, 1.02, 1)
-
-[sub_resource type="PanoramaSkyMaterial" id="sky_material"]
-panorama = ExtResource("42")
-energy_multiplier = 1.12
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+shader_parameter/air = ExtResource("sky_air")
+shader_parameter/clouds = ExtResource("sky_clouds")
+shader_parameter/energy = 3.0
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("sky_material")
+process_mode = 1
+radiance_size = 3
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
-ambient_light_color = Color(0.72, 0.77, 0.8, 1)
-ambient_light_sky_contribution = 0.35
-ambient_light_energy = 0.95
-tonemap_mode = 2
-tonemap_white = 5.0
-ssao_intensity = 1.6
-ssao_light_affect = 0.1
+ambient_light_energy = 1.0
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.0
+tonemap_agx_contrast = 1.32
+ssr_enabled = true
+ssr_max_steps = 48
+ssr_fade_in = 0.1
+ssr_fade_out = 2.0
+ssr_depth_tolerance = 0.3
+ssao_radius = 1.6
+ssao_intensity = 2.4
+ssao_power = 1.4
+ssao_detail = 0.6
+ssao_light_affect = 0.12
+ssao_ao_channel_affect = 0.4
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.8
 glow_enabled = true
-glow_intensity = 0.35
+glow_levels/2 = 0.6
+glow_levels/3 = 0.8
+glow_levels/4 = 0.6
+glow_levels/5 = 0.4
+glow_intensity = 0.32
+glow_strength = 0.95
+glow_bloom = 0.02
+glow_blend_mode = 1
+glow_hdr_threshold = 1.35
+glow_hdr_scale = 1.4
 fog_enabled = true
-fog_light_color = Color(0.76, 0.79, 0.79, 1)
-fog_sun_scatter = 0.14
-fog_density = 0.0011
+fog_light_color = Color(0.973, 0.998, 1.000, 1)
+fog_light_energy = 0.679
+fog_sun_scatter = 0.10
+fog_density = 0.00055
+fog_aerial_perspective = 0.45
 fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0022
+volumetric_fog_albedo = Color(0.973, 0.998, 1.000, 1)
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 130.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_ambient_inject = 0.35
+volumetric_fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_contrast = 1.07
+adjustment_contrast = 1.02
 adjustment_saturation = 1.05
 
-[node name="LimpkinStrand" type="Node3D" unique_id=1854608887]
+[sub_resource type="Curve" id="road_width"]
+max_value = 14.0
+_data = [Vector2(0, 8.4), 0.0, 0.0, 0, 0, Vector2(0.29, 8.0), 0.0, 0.0, 0, 0, Vector2(0.32, 6.8), 0.0, 0.0, 0, 0, Vector2(0.36, 7.2), 0.0, 0.0, 0, 0, Vector2(0.6, 7.4), 0.0, 0.0, 0, 0, Vector2(1, 7.0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="Curve3D" id="road_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -1.335, 410, 2.75, 352, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 347.996, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 343.991, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 339.987, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 335.983, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 331.978, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 327.974, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 323.97, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 319.965, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 315.961, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 311.956, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 307.952, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 303.948, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 299.943, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 295.939, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 291.935, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 287.93, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 283.926, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 279.922, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 275.917, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 271.913, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 267.909, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 263.904, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 259.9, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 255.896, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 251.891, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 247.887, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 243.882, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 239.878, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 235.874, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 231.869, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 227.865, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 223.861, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 219.856, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 215.852, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 211.848, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 207.843, 0, 0.017, 1.335, -0, -0.017, -1.335, 410, 2.719, 203.839, 0, 0.049, 1.335, -0, -0.049, -1.335, 410, 2.598, 199.835, -0, 0.067, 1.335, 0, -0.067, -1.335, 410, 2.41, 195.83, -0, 0.068, 1.335, 0, -0.068, -1.335, 410, 2.195, 191.826, -0, 0.053, 1.335, 0, -0.053, -1.335, 410, 2, 187.822, 0, 0.022, 1.335, -0, -0.022, -1.335, 410, 1.865, 183.817, -0, -0, 1.335, 0, 0, -1.335, 410, 1.82, 179.813, -0, -0.026, 1.335, 0, 0.026, -1.335, 410, 1.874, 175.808, -0, -0.055, 1.335, 0, 0.055, -1.335, 410, 2.016, 171.804, -0, -0.069, 1.335, 0, 0.069, -1.335, 410, 2.215, 167.8, -0, -0.066, 1.335, 0, 0.066, -1.335, 410, 2.429, 163.795, -0, -0.047, 1.335, 0, 0.047, -1.335, 410, 2.612, 159.791, -0, -0.013, 1.335, 0, 0.013, -1.335, 410, 2.726, 155.787, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 151.782, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 147.778, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 143.774, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 139.769, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 135.765, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 131.761, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 127.756, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 123.752, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 119.748, -0, -0.085, 1.335, 0, 0.085, -1.335, 410, 2.929, 115.743, 0, -0.128, 1.335, -0, 0.128, -1.335, 410, 3.367, 111.739, 0, -0, 1.335, -0, 0, -1.335, 410, 3.71, 107.734, -0, 0.017, 1.335, 0, -0.017, -1.335, 410, 3.682, 103.73, -0, 0.133, 1.335, 0, -0.133, -1.335, 410, 3.305, 99.726, -0, 0.068, 1.335, 0, -0.068, -1.335, 410, 2.884, 95.721, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 91.717, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 87.713, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 83.708, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 79.704, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, 75.7, 0, 0, 1.335, -0, -0, -1.335, 410, 2.75, 71.695, -0, 0, 1.335, 0, -0, -1.335, 410, 2.75, 67.691, -0, 0.008, 1.335, 0, -0.008, -1.335, 410, 2.736, 63.687, -0, 0.037, 1.335, 0, -0.037, -1.335, 410, 2.65, 59.682, -0, 0.056, 1.335, 0, -0.056, -1.335, 410, 2.498, 55.678, -0, 0.064, 1.335, 0, -0.064, -1.335, 410, 2.308, 51.674, -0, 0.06, 1.335, 0, -0.06, -1.335, 410, 2.113, 47.669, -0, 0.044, 1.335, 0, -0.044, -1.335, 410, 1.945, 43.665, 0, 0.017, 1.335, -0, -0.017, -1.335, 410, 1.834, 39.66, 0, -0, 1.335, -0, 0, -1.335, 410, 1.8, 35.656, -0, -0.023, 1.335, 0, 0.023, -1.335, 410, 1.848, 31.652, -0, -0.048, 1.335, 0, 0.048, -1.335, 410, 1.97, 27.647, -0, -0.062, 1.335, 0, 0.062, -1.335, 410, 2.145, 23.643, -0, -0.064, 1.335, 0, 0.064, -1.335, 410, 2.342, 19.639, -0, -0.054, 1.335, 0, 0.054, -1.335, 410, 2.528, 15.634, -0, -0.032, 1.335, 0, 0.032, -1.335, 410, 2.67, 11.63, -0, -0.004, 1.335, 0, 0.004, -1.335, 410, 2.743, 7.626, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, 3.621, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -0.383, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -4.387, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, -8.392, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -12.396, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -16.4, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -20.405, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -24.409, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -28.414, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -32.418, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -36.422, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -40.427, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -44.431, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -48.435, 0, -0, 1.335, -0, 0, -1.335, 410, 2.75, -52.44, -0, -0, 1.335, 0, 0, -1.335, 410, 2.75, -56.444, -0.001, -0, 1.335, 0.001, 0, -1.335, 410, 2.75, -60.448, -0.012, -0, 1.335, 0.012, 0, -1.335, 410.005, 2.75, -64.453, -0, -0, 1.335, 0, 0, -1.335, 410.074, 2.75, -68.456, 0.057, -0, 1.333, -0.057, 0, -1.334, 410.006, 2.75, -72.459, 0.141, -0, 1.327, -0.141, 0, -1.326, 409.734, 2.75, -76.454, 0.275, -0, 1.305, -0.275, 0, -1.306, 409.162, 2.751, -80.415, 0.446, -0, 1.258, -0.445, 0, -1.256, 408.089, 2.751, -84.272, 0.701, -0, 1.133, -0.699, 0, -1.13, 406.495, 2.752, -87.937, 0.986, -0, 0.891, -0.988, 0, -0.893, 403.931, 2.753, -90.989, 1.168, -0, 0.64, -1.169, 0, -0.641, 400.629, 2.755, -93.238, 1.272, -0.001, 0.399, -1.272, 0.001, -0.399, 396.954, 2.756, -94.814, 1.318, -0.001, 0.203, -1.319, 0.001, -0.203, 393.037, 2.758, -95.623, 1.332, -0.001, 0.081, -1.332, 0.001, -0.081, 389.053, 2.76, -96.029, 1.334, -0.001, -0.004, -1.335, 0.001, 0.004, 385.051, 2.761, -96.107, 1.335, -0.001, -0.018, -1.335, 0.001, 0.018, 381.048, 2.763, -96.004, 1.335, -0.001, -0.001, -1.335, 0.001, 0.001, 377.044, 2.765, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 373.04, 2.767, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 369.035, 2.769, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 365.031, 2.77, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 361.027, 2.772, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 357.022, 2.774, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 353.018, 2.776, -96, 1.335, -0.001, 0, -1.335, 0.001, -0, 349.014, 2.778, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 345.009, 2.78, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 341.005, 2.781, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 337.001, 2.783, -96, 1.335, -0.001, -0, -1.335, 0.001, 0, 332.996, 2.785, -96, 1.335, -0.001, -0.001, -1.335, 0.001, 0.001, 328.992, 2.787, -95.999, 1.335, -0.001, -0.009, -1.335, 0.001, 0.009, 324.987, 2.789, -95.995, 1.335, -0.001, 0.003, -1.335, 0.001, -0.003, 320.983, 2.791, -95.947, 1.334, -0.001, 0.051, -1.334, 0.001, -0.051, 316.98, 2.793, -96.014, 1.33, -0.001, 0.112, -1.33, 0.001, -0.112, 312.983, 2.795, -96.254, 1.321, -0.001, 0.192, -1.321, 0.001, -0.192, 309.003, 2.798, -96.688, 1.305, -0.001, 0.281, -1.305, 0.001, -0.281, 305.064, 2.801, -97.405, 1.283, -0.001, 0.367, -1.283, 0.001, -0.367, 301.18, 2.805, -98.376, 1.255, -0.001, 0.453, -1.255, 0.001, -0.453, 297.37, 2.809, -99.606, 1.226, -0.001, 0.527, -1.226, 0.001, -0.527, 293.652, 2.813, -101.091, 1.197, -0.002, 0.591, -1.197, 0.002, -0.591, 290.015, 2.817, -102.766, 1.17, -0.002, 0.643, -1.17, 0.002, -0.643, 286.473, 2.822, -104.633, 1.148, -0.002, 0.68, -1.148, 0.002, -0.68, 282.998, 2.827, -106.622, 1.132, -0.002, 0.708, -1.132, 0.002, -0.708, 279.584, 2.832, -108.715, 1.128, -0.002, 0.713, -1.128, 0.002, -0.713, 276.208, 2.837, -110.867, 1.132, -0.002, 0.708, -1.132, 0.002, -0.708, 272.813, 2.842, -112.992, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 269.418, 2.848, -115.114, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 266.022, 2.853, -117.236, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 262.626, 2.858, -119.359, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 259.231, 2.864, -121.481, 1.132, -0.002, 0.707, -1.132, 0.002, -0.707, 255.835, 2.869, -123.603, 1.133, -0.002, 0.706, -1.133, 0.002, -0.706, 252.439, 2.874, -125.726, 1.133, -0.002, 0.706, -1.133, 0.002, -0.706, 249.038, 2.88, -127.838, 1.13, -0.002, 0.711, -1.13, 0.002, -0.711, 245.643, 2.885, -129.963, 1.124, -0.002, 0.721, -1.124, 0.002, -0.72, 242.26, 2.89, -132.104, 1.096, -0.002, 0.761, -1.096, 0.002, -0.761, 238.902, 2.894, -134.285, 1.048, -0.001, 0.827, -1.048, 0.001, -0.827, 235.685, 2.899, -136.668, 1.012, -0.001, 0.871, -1.012, 0.001, -0.871, 232.619, 2.903, -139.243, 0.991, -0.001, 0.894, -0.991, 0.001, -0.894, 229.615, 2.907, -141.892, 0.977, -0.001, 0.91, -0.977, 0.001, -0.91, 226.674, 2.911, -144.609, 0.976, -0.001, 0.91, -0.976, 0.001, -0.91, 223.754, 2.915, -147.35, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 220.817, 2.919, -150.072, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 217.881, 2.922, -152.794, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 214.944, 2.926, -155.516, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 212.007, 2.929, -158.238, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 209.07, 2.933, -160.96, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 206.133, 2.936, -163.682, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 203.196, 2.94, -166.404, 0.979, -0.001, 0.907, -0.979, 0.001, -0.907, 200.259, 2.944, -169.126, 0.979, -0.002, 0.907, -0.979, 0.002, -0.907, 197.322, 2.947, -171.848, 0.979, -0.109, 0.907, -0.979, 0.109, -0.907, 194.385, 3.18, -174.57, 0.979, -0.154, 0.907, -0.979, 0.154, -0.907, 191.448, 3.732, -177.292, 0.979, -0, 0.907, -0.979, 0, -0.907, 188.511, 4.131, -180.014, 0.979, 0.054, 0.907, -0.979, -0.054, -0.907, 185.575, 4.034, -182.736, 0.979, 0.163, 0.907, -0.979, -0.163, -0.907, 182.638, 3.528, -185.458, 0.979, 0.047, 0.908, -0.979, -0.047, -0.908, 179.701, 3.054, -188.18, 0.976, -0, 0.911, -0.976, 0, -0.911, 176.765, 2.972, -190.903, 0.978, -0.001, 0.908, -0.978, 0.001, -0.908, 173.847, 2.976, -193.646, 0.994, -0.001, 0.89, -0.995, 0.001, -0.89, 170.894, 2.979, -196.35, 1.017, -0.001, 0.864, -1.017, 0.001, -0.864, 167.881, 2.982, -198.987, 1.051, -0.001, 0.822, -1.051, 0.001, -0.822, 164.793, 2.985, -201.536, 1.092, -0.001, 0.768, -1.092, 0.001, -0.768, 161.575, 2.988, -203.919, 1.132, -0.001, 0.708, -1.131, 0.001, -0.708, 158.246, 2.991, -206.143, 1.172, -0.001, 0.639, -1.172, 0.001, -0.639, 154.789, 2.993, -208.163, 1.208, -0.001, 0.568, -1.208, 0.001, -0.568, 151.218, 2.995, -209.973, 1.24, -0, 0.494, -1.24, 0, -0.494, 147.547, 2.996, -211.572, 1.266, -0, 0.423, -1.266, 0, -0.423, 143.784, 2.998, -212.938, 1.285, -0, 0.361, -1.285, 0, -0.361, 139.956, 2.999, -214.111, 1.299, -0, 0.305, -1.299, 0, -0.305, 136.076, 2.999, -215.102, 1.307, -0, 0.269, -1.307, 0, -0.269, 132.161, 3, -215.941, 1.312, -0, 0.245, -1.312, 0, -0.245, 128.232, 3, -216.715, 1.314, -0, 0.234, -1.314, 0, -0.234, 124.289, 3, -217.412, 1.314, -0, 0.237, -1.314, 0, -0.237, 120.347, 3, -218.119, 1.313, -0, 0.239, -1.313, 0, -0.239, 116.408, 3, -218.835, 1.313, -0, 0.239, -1.313, 0, -0.239, 112.468, 3, -219.551, 1.313, -0, 0.239, -1.313, 0, -0.239, 108.528, 3, -220.268, 1.313, -0, 0.239, -1.313, 0, -0.239, 104.588, 3, -220.984, 1.313, -0, 0.239, -1.313, 0, -0.239, 100.649, 3, -221.7, 1.313, -0, 0.239, -1.313, 0, -0.239, 96.709, 3, -222.417, 1.313, -0, 0.239, -1.313, 0, -0.239, 92.769, 3, -223.133, 1.313, -0, 0.239, -1.313, 0, -0.239, 88.829, 3, -223.849, 1.313, 0, 0.239, -1.313, -0, -0.239, 84.889, 3, -224.566, 1.313, 0, 0.239, -1.313, -0, -0.239, 80.95, 3, -225.282, 1.313, 0, 0.242, -1.313, -0, -0.242, 77.01, 3, -225.999, 1.313, 0, 0.24, -1.313, -0, -0.24, 73.073, 3, -226.732, 1.315, 0, 0.228, -1.315, -0, -0.228, 69.132, 3, -227.437, 1.319, 0, 0.208, -1.318, -0, -0.208, 65.182, 2.999, -228.097, 1.324, 0, 0.166, -1.324, -0, -0.166, 61.221, 2.999, -228.684, 1.33, 0, 0.109, -1.33, -0, -0.109, 57.238, 2.998, -229.093, 1.334, 0, 0.048, -1.334, -0, -0.048, 53.242, 2.997, -229.34, 1.334, 0, -0.021, -1.334, -0, 0.021, 49.238, 2.996, -229.381, 1.332, 0.001, -0.09, -1.332, -0.001, 0.09, 45.238, 2.994, -229.213, 1.325, 0.001, -0.158, -1.325, -0.001, 0.158, 41.251, 2.992, -228.841, 1.315, 0.001, -0.226, -1.315, -0.001, 0.226, 37.289, 2.99, -228.263, 1.302, 0.001, -0.296, -1.301, -0.001, 0.295, 33.362, 2.987, -227.484, 1.285, 0.001, -0.361, -1.285, -0.001, 0.361, 29.483, 2.984, -226.49, 1.271, 0.001, -0.406, -1.271, -0.001, 0.406, 25.655, 2.981, -225.318, 1.261, 0.001, -0.439, -1.261, -0.001, 0.439, 21.855, 2.978, -224.053, 1.255, 0.001, -0.456, -1.255, -0.001, 0.456, 18.092, 2.974, -222.685, 1.255, 0.001, -0.454, -1.255, -0.001, 0.454, 14.328, 2.97, -221.319, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 10.56, 2.967, -219.963, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 6.793, 2.963, -218.605, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, 3.025, 2.959, -217.249, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -0.742, 2.955, -215.893, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -4.51, 2.951, -214.536, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -8.278, 2.948, -213.18, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -12.045, 2.944, -211.824, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -15.813, 2.94, -210.467, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -19.581, 2.936, -209.111, 1.256, 0.001, -0.452, -1.256, -0.001, 0.452, -23.348, 2.933, -207.755, 1.257, 0.001, -0.449, -1.257, -0.001, 0.449, -27.116, 2.929, -206.398, 1.256, 0.001, -0.45, -1.256, -0.001, 0.45, -30.89, 2.925, -205.059, 1.252, 0.001, -0.464, -1.252, -0.001, 0.464, -34.655, 2.921, -203.696, 1.244, 0.001, -0.484, -1.244, -0.001, 0.484, -38.399, 2.917, -202.277, 1.229, 0.002, -0.521, -1.229, -0.002, 0.521, -42.118, 2.912, -200.791, 1.207, 0.002, -0.569, -1.207, -0.002, 0.569, -45.771, 2.907, -199.152, 1.176, 0.002, -0.632, -1.175, -0.002, 0.632, -49.359, 2.902, -197.375, 1.13, 0.002, -0.709, -1.13, -0.002, 0.709, -52.82, 2.896, -195.363, 1.077, 0.002, -0.788, -1.077, -0.002, 0.788, -56.137, 2.89, -193.122, 1.007, 0.002, -0.876, -1.007, -0.002, 0.876, -59.278, 2.882, -190.639, 0.936, 0.003, -0.951, -0.936, -0.003, 0.951, -62.17, 2.875, -187.872, 0.896, 0.003, -0.989, -0.896, -0.003, 0.989, -64.893, 2.867, -184.936, 0.869, 0.003, -1.013, -0.869, -0.003, 1.013, -67.545, 2.858, -181.936, 0.853, 0.003, -1.026, -0.853, -0.003, 1.026, -70.107, 2.849, -178.859, 0.85, 0.003, -1.029, -0.85, -0.003, 1.029, -72.665, 2.84, -175.778, 0.847, 0.003, -1.031, -0.847, -0.003, 1.031, -75.207, 2.831, -172.684, 0.848, 0.003, -1.031, -0.848, -0.003, 1.031, -77.749, 2.822, -169.59, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -80.295, 2.813, -166.499, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -82.841, 2.804, -163.408, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -85.386, 2.795, -160.317, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -87.932, 2.786, -157.226, 0.849, 0.003, -1.03, -0.849, -0.003, 1.03, -90.477, 2.777, -154.135, 0.848, 0.005, -1.031, -0.848, -0.005, 1.031, -93.023, 2.768, -151.044, 0.847, 0.025, -1.032, -0.847, -0.025, 1.032, -95.566, 2.715, -147.95, 0.85, 0.048, -1.029, -0.85, -0.048, 1.029, -98.103, 2.59, -144.853, 0.856, 0.058, -1.024, -0.856, -0.058, 1.024, -100.667, 2.419, -141.776, 0.871, 0.054, -1.011, -0.871, -0.054, 1.011, -103.241, 2.239, -138.709, 0.898, 0.036, -0.988, -0.898, -0.036, 0.988, -105.894, 2.09, -135.71, 0.935, 0.004, -0.953, -0.934, -0.004, 0.953, -108.626, 2.004, -132.783, 1.004, -0, -0.879, -1.004, 0, 0.879, -111.498, 1.998, -129.994, 1.08, -0.032, -0.783, -1.081, 0.032, 0.783, -114.642, 2.073, -127.517, 1.121, -0.05, -0.724, -1.121, 0.05, 0.724, -117.976, 2.208, -125.299, 1.142, -0.053, -0.691, -1.142, 0.053, 0.691, -121.368, 2.373, -123.173, 1.159, -0.042, -0.663, -1.159, 0.042, 0.663, -124.828, 2.526, -121.156, 1.169, -0.016, -0.644, -1.169, 0.016, 0.644, -128.32, 2.631, -119.197, 1.176, -0, -0.631, -1.176, 0, 0.631, -131.844, 2.662, -117.295, 1.177, 0.002, -0.63, -1.177, -0.002, 0.63, -135.378, 2.655, -115.412, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -138.904, 2.648, -113.513, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -142.429, 2.641, -111.615, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -145.955, 2.635, -109.717, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -149.481, 2.628, -107.818, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -153.006, 2.621, -105.92, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -156.532, 2.614, -104.021, 1.174, 0.002, -0.636, -1.174, -0.002, 0.636, -160.057, 2.608, -102.122, 1.175, 0.002, -0.633, -1.175, -0.002, 0.633, -163.575, 2.601, -100.208, 1.181, 0.002, -0.621, -1.181, -0.002, 0.621, -167.108, 2.594, -98.324, 1.191, 0.004, -0.603, -1.191, -0.004, 0.603, -170.662, 2.587, -96.479, 1.209, 0.019, -0.567, -1.209, -0.019, 0.567, -174.253, 2.551, -94.707, 1.23, 0.048, -0.519, -1.23, -0.048, 0.519, -177.912, 2.43, -93.081, 1.254, 0.06, -0.458, -1.254, -0.06, 0.457, -181.63, 2.254, -91.594, 1.279, 0.055, -0.381, -1.279, -0.055, 0.381, -185.431, 2.069, -90.337, 1.299, 0.032, -0.304, -1.299, -0.032, 0.304, -189.301, 1.922, -89.31, 1.315, -0, -0.228, -1.315, 0, 0.228, -193.224, 1.852, -88.511, 1.326, -0.013, -0.15, -1.326, 0.013, 0.15, -197.187, 1.876, -87.945, 1.333, -0.044, -0.068, -1.333, 0.044, 0.068, -201.177, 1.986, -87.61, 1.334, -0.056, 0.009, -1.335, 0.056, -0.009, -205.18, 2.15, -87.536, 1.333, -0.051, 0.061, -1.333, 0.051, -0.061, -209.182, 2.325, -87.664, 1.331, -0.028, 0.098, -1.331, 0.028, -0.098, -213.179, 2.461, -87.899, 1.33, -0, 0.116, -1.33, 0, -0.116, -217.168, 2.52, -88.253, 1.33, 0.001, 0.113, -1.33, -0.001, -0.113, -221.158, 2.518, -88.595, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -225.148, 2.513, -88.928, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -229.139, 2.509, -89.262, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -233.129, 2.505, -89.594, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -237.12, 2.501, -89.927, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -241.11, 2.497, -90.259, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -245.101, 2.493, -90.592, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -249.091, 2.488, -90.924, 1.33, 0.001, 0.111, -1.33, -0.001, -0.111, -253.082, 2.484, -91.257, 1.33, 0.001, 0.114, -1.33, -0.001, -0.114, -257.072, 2.48, -91.593, 1.33, 0.001, 0.109, -1.33, -0.001, -0.109, -261.061, 2.476, -91.941, 1.331, 0.001, 0.097, -1.331, -0.001, -0.097, -265.054, 2.472, -92.246, 1.333, 0.001, 0.074, -1.333, -0.001, -0.074, -269.049, 2.468, -92.523, 1.334, 0.001, 0.028, -1.334, -0.001, -0.028, -273.049, 2.464, -92.69, 1.334, 0.001, -0.03, -1.334, -0.001, 0.03, -277.053, 2.46, -92.692, 1.33, 0.001, -0.11, -1.33, -0.001, 0.11, -281.053, 2.456, -92.51, 1.319, 0.001, -0.204, -1.319, -0.001, 0.204, -285.028, 2.453, -92.033, 1.301, 0.001, -0.297, -1.301, -0.001, 0.297, -288.961, 2.449, -91.285, 1.275, 0.001, -0.395, -1.275, -0.001, 0.395, -292.829, 2.446, -90.253, 1.249, 0.001, -0.47, -1.249, -0.001, 0.47, -296.604, 2.443, -88.919, 1.23, 0.001, -0.518, -1.23, -0.001, 0.518, -300.322, 2.44, -87.432, 1.215, 0.001, -0.552, -1.215, -0.001, 0.552, -303.982, 2.437, -85.809, 1.212, 0.001, -0.559, -1.212, -0.001, 0.559, -307.612, 2.435, -84.12, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -311.256, 2.432, -82.458, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -314.896, 2.429, -80.791, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -318.538, 2.427, -79.125, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -322.18, 2.424, -77.461, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -325.822, 2.422, -75.796, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -329.464, 2.419, -74.131, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -333.106, 2.416, -72.466, 1.214, 0.001, -0.555, -1.214, -0.001, 0.555, -336.747, 2.414, -70.801, 1.213, 0.001, -0.557, -1.213, -0.001, 0.557, -340.389, 2.411, -69.136, 1.213, 0.001, -0.558, -1.213, -0.001, 0.558, -344.025, 2.409, -67.459, 1.217, 0.001, -0.547, -1.217, -0.001, 0.547, -347.665, 2.406, -65.79, 1.225, 0.001, -0.531, -1.225, -0.001, 0.53, -351.33, 2.405, -64.175, 1.24, 0, -0.494, -1.24, -0, 0.494, -355.014, 2.403, -62.607, 1.263, 0, -0.43, -1.264, -0, 0.43, -358.766, 2.402, -61.211, 1.278, 0, -0.386, -1.278, -0, 0.386, -362.592, 2.401, -60.029, 1.28, 0, -0.38, -1.28, -0, 0.38, -366.433, 2.4, -58.897, 1.28, 0, -0.38, -1.28, -0, 0.38, -370.27, 2.4, -57.751, 1.28, 0, -0.379, -1.28, -0, 0.379, -374.11, 2.4, -56.616, 1.279, 0, -0.38, -1.279, -0, 0.38, -377.948, 2.4, -55.475, 1.279, 0, -0.38, -1.279, -0, 0.38, -381.787, 2.4, -54.334, 1.279, -0, -0.38, -1.279, 0, 0.38, -385.625, 2.4, -53.193, 1.279, -0, -0.38, -1.279, 0, 0.38, -389.463, 2.4, -52.051, 1.279, -0, -0.38, -1.279, 0, 0.38, -393.302, 2.4, -50.91, 1.279, -0, -0.38, -1.279, 0, 0.38, -397.14, 2.4, -49.769, 1.279, -0, -0.38, -1.279, 0, 0.38, -400.978, 2.4, -48.628, 1.279, -0, -0.38, -1.279, 0, 0.38, -404.817, 2.4, -47.487, 1.279, -0, -0.383, -1.279, 0, 0.383, -408.655, 2.4, -46.346, 1.278, -0, -0.384, -1.278, 0, 0.384, -412.489, 2.4, -45.19, 1.282, -0, -0.371, -1.282, 0, 0.371, -416.324, 2.4, -44.04, 1.288, -0, -0.349, -1.288, 0, 0.349, -420.181, 2.4, -42.963, 1.3, -0, -0.304, -1.299, 0, 0.304, -424.053, 2.4, -41.944, 1.315, -0, -0.228, -1.315, 0, 0.228, -427.975, 2.4, -41.137, 1.325, -0, -0.156, -1.326, 0, 0.156, -431.939, 2.4, -40.575, 1.332, -0, -0.089, -1.332, 0, 0.089, -435.926, 2.4, -40.202, 1.334, -0, -0.032, -1.334, 0, 0.032, -439.926, 2.4, -40.042, 1.335, -0, -0.01, -1.335, 0, 0.01, -443.93, 2.4, -40.008, 1.335, -0, -0.002, -1.335, 0, 0.002, -447.935, 2.4, -39.984, 1.335, -0, 0.003, -1.335, 0, -0.003, -451.939, 2.4, -39.996, 1.335, -0, 0.001, -1.335, 0, -0.001, -455.943, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -459.948, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -463.952, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -467.956, 2.4, -40, 1.335, -0, 0, -1.335, 0, -0, -471.961, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -475.965, 2.4, -40, 1.335, 0, -0, -1.335, -0, 0, -479.97, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -483.974, 2.4, -40, 1.335, -0, 0, -1.335, 0, -0, -487.978, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -491.983, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -495.987, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -499.991, 2.4, -40, 1.335, -0, -0, -1.335, 0, 0, -503.996, 2.4, -40, 1.335, -0, -0, 0, 0, 0, -508, 2.4, -40),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 364
+
+[sub_resource type="Curve" id="tramroad_width"]
+max_value = 14.0
+_data = [Vector2(0, 6.4), 0.0, 0.0, 0, 0, Vector2(0.36, 6.4), 0.0, 0.0, 0, 0, Vector2(0.4, 6.0), 0.0, 0.0, 0, 0, Vector2(0.45, 6.6), 0.0, 0.0, 0, 0, Vector2(1, 6.8), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve3D" id="tramroad_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 1.106, 0, -0.749, 34, 2.85, 256, -1.106, -0, 0.749, 1.106, 0, -0.749, 37.317, 2.85, 253.753, -1.106, -0, 0.749, 1.106, 0, -0.749, 40.633, 2.85, 251.507, -1.106, -0, 0.749, 1.106, 0, -0.749, 43.95, 2.85, 249.26, -1.106, -0, 0.749, 1.106, 0, -0.749, 47.266, 2.85, 247.013, -1.106, -0, 0.749, 1.106, 0, -0.749, 50.583, 2.85, 244.767, -1.106, 0, 0.749, 1.106, -0, -0.749, 53.899, 2.85, 242.52, -1.106, -0, 0.749, 1.106, 0, -0.749, 57.216, 2.85, 240.273, -1.106, -0, 0.749, 1.106, 0, -0.749, 60.532, 2.85, 238.026, -1.106, -0, 0.749, 1.106, 0, -0.749, 63.849, 2.85, 235.78, -1.106, -0, 0.749, 1.106, 0, -0.749, 67.165, 2.85, 233.533, -1.106, -0, 0.749, 1.106, 0, -0.749, 70.482, 2.85, 231.286, -1.106, -0, 0.749, 1.106, 0, -0.749, 73.799, 2.85, 229.04, -1.104, -0, 0.75, 1.104, 0, -0.75, 77.115, 2.85, 226.793, -1.101, -0, 0.755, 1.101, 0, -0.755, 80.425, 2.85, 224.537, -1.109, -0, 0.743, 1.109, 0, -0.743, 83.722, 2.85, 222.261, -1.127, -0, 0.715, 1.127, 0, -0.715, 87.081, 2.85, 220.079, -1.157, -0, 0.666, 1.157, 0, -0.666, 90.486, 2.85, 217.969, -1.209, -0, 0.565, 1.21, 0, -0.565, 94.019, 2.85, 216.085, -1.256, -0, 0.451, 1.257, 0, -0.451, 97.733, 2.85, 214.586, -1.286, -0, 0.359, 1.286, 0, -0.359, 101.552, 2.85, 213.382, -1.306, -0, 0.275, 1.307, 0, -0.275, 105.444, 2.85, 212.436, -1.315, -0, 0.233, 1.315, 0, -0.233, 109.387, 2.85, 211.73, -1.316, -0, 0.227, 1.316, 0, -0.227, 113.332, 2.85, 211.035, -1.317, -0, 0.222, 1.317, 0, -0.222, 117.282, 2.85, 210.369, -1.317, -0, 0.223, 1.317, 0, -0.223, 121.232, 2.85, 209.705, -1.316, -0, 0.224, 1.316, 0, -0.224, 125.182, 2.85, 209.033, -1.316, -0, 0.224, 1.316, 0, -0.224, 129.131, 2.85, 208.361, -1.316, -0, 0.224, 1.316, 0, -0.224, 133.08, 2.85, 207.689, -1.316, -0, 0.224, 1.316, 0, -0.224, 137.029, 2.85, 207.016, -1.316, -0, 0.224, 1.316, 0, -0.224, 140.978, 2.85, 206.344, -1.316, -0, 0.224, 1.316, 0, -0.224, 144.927, 2.85, 205.672, -1.316, -0, 0.224, 1.316, 0, -0.224, 148.876, 2.85, 205, -1.316, -0, 0.224, 1.316, 0, -0.224, 152.825, 2.85, 204.328, -1.316, -0, 0.224, 1.316, 0, -0.224, 156.774, 2.85, 203.655, -1.316, -0, 0.224, 1.316, 0, -0.224, 160.723, 2.85, 202.983, -1.316, -0, 0.224, 1.316, 0, -0.224, 164.672, 2.85, 202.311, -1.316, -0, 0.224, 1.316, 0, -0.224, 168.621, 2.85, 201.639, -1.317, -0, 0.223, 1.317, 0, -0.223, 172.571, 2.85, 200.967, -1.317, -0, 0.222, 1.317, 0, -0.222, 176.521, 2.85, 200.301, -1.316, -0, 0.228, 1.316, 0, -0.228, 180.471, 2.85, 199.635, -1.314, -0, 0.237, 1.314, 0, -0.237, 184.415, 2.85, 198.935, -1.309, -0, 0.262, 1.309, 0, -0.262, 188.355, 2.85, 198.213, -1.298, -0, 0.314, 1.298, 0, -0.314, 192.27, 2.85, 197.363, -1.287, -0, 0.355, 1.287, 0, -0.355, 196.139, 2.85, 196.327, -1.286, 0, 0.359, 1.286, -0, -0.359, 199.993, 2.85, 195.236, -1.287, -0, 0.356, 1.287, 0, -0.356, 203.855, 2.85, 194.171, -1.287, -0, 0.356, 1.287, 0, -0.356, 207.715, 2.85, 193.1, -1.287, -0, 0.356, 1.287, 0, -0.356, 211.576, 2.85, 192.032, -1.287, -0.008, 0.356, 1.287, 0.008, -0.356, 215.437, 2.862, 190.964, -1.287, -0.151, 0.356, 1.287, 0.151, -0.356, 219.298, 3.235, 189.896, -1.287, -0.113, 0.356, 1.287, 0.113, -0.356, 223.159, 3.809, 188.828, -1.287, -0, 0.356, 1.287, 0, -0.356, 227.02, 4.048, 187.76, -1.287, 0.137, 0.356, 1.287, -0.137, -0.356, 230.881, 3.731, 186.693, -1.287, 0.132, 0.355, 1.287, -0.132, -0.355, 234.742, 3.152, 185.625, -1.287, 0, 0.355, 1.287, -0, -0.355, 238.603, 2.851, 184.56, -1.287, -0, 0.356, 1.287, 0, -0.356, 242.464, 2.85, 183.492, -1.287, -0, 0.357, 1.287, 0, -0.357, 246.326, 2.85, 182.426, -1.281, -0, 0.378, 1.281, 0, -0.378, 250.185, 2.85, 181.352, -1.269, -0, 0.414, 1.269, 0, -0.414, 254.009, 2.851, 180.16, -1.253, -0, 0.463, 1.252, 0, -0.462, 257.801, 2.851, 178.868, -1.226, -0, 0.529, 1.226, 0, -0.529, 261.522, 2.852, 177.386, -1.195, -0, 0.596, 1.195, 0, -0.596, 265.154, 2.853, 175.697, -1.159, -0.001, 0.663, 1.159, 0.001, -0.663, 268.686, 2.855, 173.809, -1.118, -0.001, 0.729, 1.118, 0.001, -0.729, 272.104, 2.857, 171.72, -1.073, -0.001, 0.794, 1.073, 0.001, -0.794, 275.394, 2.859, 169.437, -1.024, -0.001, 0.857, 1.024, 0.001, -0.857, 278.541, 2.861, 166.959, -0.971, -0.001, 0.917, 0.971, 0.001, -0.917, 281.534, 2.864, 164.297, -0.914, -0.001, 0.973, 0.914, 0.001, -0.973, 284.363, 2.867, 161.462, -0.855, -0.001, 1.025, 0.856, 0.001, -1.025, 287.016, 2.871, 158.461, -0.796, -0.001, 1.072, 0.796, 0.001, -1.072, 289.494, 2.875, 155.314, -0.734, -0.001, 1.115, 0.734, 0.001, -1.115, 291.787, 2.879, 152.031, -0.668, -0.001, 1.156, 0.668, 0.001, -1.156, 293.897, 2.883, 148.626, -0.606, -0.002, 1.19, 0.606, 0.002, -1.19, 295.795, 2.888, 145.099, -0.569, -0.002, 1.208, 0.569, 0.002, -1.208, 297.53, 2.893, 141.488, -0.548, -0.002, 1.218, 0.548, 0.002, -1.218, 299.211, 2.898, 137.852, -0.538, -0.002, 1.222, 0.538, 0.002, -1.222, 300.819, 2.903, 134.183, -0.542, -0.002, 1.22, 0.542, 0.002, -1.22, 302.438, 2.908, 130.519, -0.541, -0.002, 1.221, 0.541, 0.002, -1.221, 304.073, 2.913, 126.862, -0.538, -0.002, 1.222, 0.538, 0.002, -1.222, 305.686, 2.918, 123.196, -0.523, -0.002, 1.229, 0.523, 0.002, -1.229, 307.3, 2.922, 119.53, -0.483, -0.001, 1.245, 0.483, 0.001, -1.245, 308.823, 2.927, 115.825, -0.429, -0.001, 1.264, 0.429, 0.001, -1.264, 310.197, 2.931, 112.062, -0.352, -0.001, 1.288, 0.352, 0.001, -1.288, 311.398, 2.935, 108.241, -0.257, -0.001, 1.31, 0.257, 0.001, -1.31, 312.305, 2.939, 104.34, -0.165, -0.001, 1.325, 0.165, 0.001, -1.325, 312.937, 2.942, 100.385, -0.07, -0.001, 1.333, 0.07, 0.001, -1.333, 313.291, 2.944, 96.396, 0.019, -0.001, 1.335, -0.019, 0.001, -1.335, 313.36, 2.946, 92.391, 0.108, -0, 1.331, -0.108, 0, -1.331, 313.176, 2.948, 88.39, 0.183, -0, 1.323, -0.183, 0, -1.323, 312.714, 2.949, 84.412, 0.228, -0, 1.316, -0.228, 0, -1.316, 312.081, 2.949, 80.457, 0.259, -0, 1.31, -0.259, 0, -1.31, 311.346, 2.95, 76.519, 0.269, -0, 1.308, -0.269, 0, -1.308, 310.525, 2.95, 72.598, 0.263, -0, 1.309, -0.263, 0, -1.309, 309.734, 2.95, 68.671, 0.262, -0, 1.309, -0.262, 0, -1.309, 308.949, 2.95, 64.743, 0.261, -0, 1.31, -0.261, 0, -1.31, 308.164, 2.95, 60.815, 0.262, 0, 1.309, -0.262, -0, -1.309, 307.382, 2.95, 56.886, 0.259, 0, 1.31, -0.259, -0, -1.31, 306.591, 2.95, 52.959, 0.269, 0, 1.308, -0.269, -0, -1.308, 305.825, 2.95, 49.027, 0.305, 0, 1.3, -0.306, -0, -1.3, 304.976, 2.95, 45.112, 0.358, 0, 1.286, -0.358, -0, -1.286, 303.993, 2.95, 41.229, 0.452, 0, 1.256, -0.452, -0, -1.256, 302.826, 2.949, 37.398, 0.569, 0, 1.207, -0.569, -0, -1.208, 301.284, 2.949, 33.703, 0.678, 0, 1.15, -0.678, -0, -1.149, 299.416, 2.948, 30.16, 0.786, 0, 1.079, -0.786, -0, -1.079, 297.218, 2.947, 26.813, 0.886, 0, 0.998, -0.886, -0, -0.998, 294.708, 2.946, 23.693, 0.982, 0, 0.904, -0.982, -0, -0.904, 291.906, 2.945, 20.833, 1.065, 0, 0.805, -1.065, -0, -0.805, 288.826, 2.943, 18.274, 1.136, 0.001, 0.701, -1.136, -0.001, -0.701, 285.523, 2.942, 16.01, 1.193, 0.001, 0.599, -1.193, -0.001, -0.599, 282.018, 2.94, 14.074, 1.224, 0.001, 0.533, -1.224, -0.001, -0.533, 278.371, 2.938, 12.417, 1.243, 0.001, 0.488, -1.243, -0.001, -0.489, 274.673, 2.936, 10.879, 1.253, 0.001, 0.461, -1.253, -0.001, -0.461, 270.917, 2.934, 9.487, 1.255, 0.001, 0.456, -1.255, -0.001, -0.456, 267.154, 2.933, 8.111, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 263.387, 2.931, 6.75, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 259.618, 2.929, 5.394, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 255.851, 2.927, 4.031, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 252.083, 2.925, 2.668, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 248.316, 2.923, 1.306, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 244.549, 2.921, -0.057, 1.256, 0.001, 0.454, -1.256, -0.001, -0.454, 240.782, 2.919, -1.419, 1.256, 0.001, 0.455, -1.256, -0.001, -0.455, 237.015, 2.916, -2.782, 1.255, 0.001, 0.457, -1.255, -0.001, -0.457, 233.249, 2.915, -4.147, 1.256, 0.001, 0.453, -1.256, -0.001, -0.453, 229.487, 2.913, -5.522, 1.259, 0.001, 0.444, -1.259, -0.001, -0.444, 225.712, 2.911, -6.864, 1.266, 0.001, 0.425, -1.266, -0.001, -0.425, 221.931, 2.909, -8.187, 1.279, 0.001, 0.382, -1.279, -0.001, -0.382, 218.118, 2.907, -9.413, 1.295, 0.001, 0.326, -1.295, -0.001, -0.326, 214.256, 2.905, -10.477, 1.312, 0, 0.248, -1.312, -0, -0.247, 210.351, 2.904, -11.366, 1.326, 0, 0.152, -1.326, -0, -0.152, 206.39, 2.903, -11.961, 1.334, 0, 0.061, -1.334, -0, -0.061, 202.398, 2.902, -12.279, 1.335, 0, -0.034, -1.335, -0, 0.034, 198.393, 2.901, -12.326, 1.331, 0, -0.11, -1.331, -0, 0.11, 194.396, 2.901, -12.077, 1.325, 0, -0.164, -1.325, -0, 0.164, 190.411, 2.9, -11.664, 1.32, 0.002, -0.202, -1.32, -0.002, 0.202, 186.446, 2.898, -11.095, 1.319, 0.04, -0.207, -1.319, -0.04, 0.207, 182.492, 2.81, -10.453, 1.32, 0.071, -0.2, -1.32, -0.071, 0.2, 178.531, 2.618, -9.854, 1.32, 0.079, -0.199, -1.32, -0.079, 0.199, 174.57, 2.375, -9.256, 1.32, 0.062, -0.199, -1.32, -0.062, 0.199, 170.609, 2.145, -8.658, 1.32, 0.02, -0.199, -1.32, -0.02, 0.199, 166.648, 1.991, -8.06, 1.32, -0, -0.199, -1.32, 0, 0.199, 162.687, 1.953, -7.462, 1.32, -0.041, -0.199, -1.32, 0.041, 0.199, 158.726, 2.042, -6.864, 1.32, -0.072, -0.199, -1.32, 0.072, 0.199, 154.765, 2.234, -6.266, 1.32, -0.079, -0.199, -1.32, 0.079, 0.199, 150.804, 2.477, -5.669, 1.32, -0.061, -0.199, -1.32, 0.061, 0.199, 146.843, 2.707, -5.071, 1.32, -0.021, -0.199, -1.32, 0.021, 0.199, 142.882, 2.86, -4.473, 1.32, -0, -0.199, -1.32, 0, 0.199, 138.921, 2.9, -3.875, 1.32, 0, -0.199, -1.32, -0, 0.199, 134.96, 2.9, -3.277, 1.32, -0, -0.199, -1.32, 0, 0.199, 130.999, 2.9, -2.679, 1.32, -0, -0.199, -1.32, 0, 0.199, 127.038, 2.9, -2.081, 1.32, -0, -0.199, -1.32, 0, 0.199, 123.077, 2.9, -1.483, 1.321, -0, -0.195, -1.321, 0, 0.195, 119.116, 2.9, -0.886, 1.321, -0, -0.197, -1.321, 0, 0.197, 115.151, 2.9, -0.313, 1.318, -0.001, -0.216, -1.318, 0.001, 0.216, 111.192, 2.902, 0.297, 1.313, -0.093, -0.246, -1.312, 0.093, 0.245, 107.246, 3.117, 0.983, 1.299, -0.107, -0.307, -1.299, 0.107, 0.307, 103.318, 3.52, 1.77, 1.276, -0, -0.391, -1.277, 0, 0.391, 99.455, 3.786, 2.824, 1.255, 0.046, -0.455, -1.255, -0.046, 0.455, 95.663, 3.7, 4.117, 1.235, 0.12, -0.508, -1.235, -0.12, 0.508, 91.925, 3.331, 5.556, 1.221, 0.042, -0.541, -1.221, -0.042, 0.541, 88.255, 2.978, 7.162, 1.22, 0, -0.543, -1.22, -0, 0.543, 84.601, 2.9, 8.803, 1.221, -0, -0.54, -1.221, 0, 0.54, 80.937, 2.9, 10.421, 1.221, -0, -0.54, -1.221, 0, 0.54, 77.273, 2.9, 12.042, 1.221, -0, -0.54, -1.221, 0, 0.54, 73.609, 2.9, 13.661, 1.221, -0, -0.54, -1.221, 0, 0.54, 69.945, 2.9, 15.28, 1.221, 0, -0.54, -1.221, -0, 0.54, 66.281, 2.9, 16.899, 1.221, -0, -0.54, -1.221, 0, 0.54, 62.617, 2.9, 18.518, 1.221, -0, -0.54, -1.221, 0, 0.54, 58.953, 2.9, 20.137, 1.221, -0, -0.54, -1.221, 0, 0.54, 55.289, 2.9, 21.756, 1.221, -0, -0.54, -1.221, 0, 0.54, 51.624, 2.9, 23.375, 1.221, -0, -0.54, -1.221, 0, 0.54, 47.96, 2.9, 24.994, 1.221, -0, -0.54, -1.221, 0, 0.54, 44.296, 2.9, 26.613, 1.221, -0, -0.54, -1.221, 0, 0.54, 40.632, 2.9, 28.232, 1.22, -0, -0.543, -1.22, 0, 0.543, 36.968, 2.9, 29.851, 1.216, 0, -0.551, -1.216, -0, 0.551, 33.313, 2.9, 31.491, 1.228, -0, -0.525, -1.228, 0, 0.525, 29.669, 2.9, 33.155, 1.253, -0, -0.462, -1.253, 0, 0.462, 25.949, 2.9, 34.638, 1.276, -0, -0.393, -1.276, 0, 0.393, 22.155, 2.9, 35.924, 1.297, -0, -0.318, -1.297, 0, 0.318, 18.296, 2.9, 36.995, 1.314, -0, -0.238, -1.314, 0, 0.238, 14.379, 2.9, 37.831, 1.327, -0, -0.149, -1.327, 0, 0.149, 10.417, 2.9, 38.42, 1.334, -0, -0.059, -1.334, 0, 0.059, 6.424, 2.9, 38.726, 1.335, -0, 0.022, -1.335, 0, -0.022, 2.419, 2.9, 38.776, 1.331, 0, 0.101, -1.331, -0, -0.101, -1.582, 2.9, 38.594, 1.328, -0, 0.139, -1.328, 0, -0.139, -5.565, 2.9, 38.172, 1.329, -0, 0.132, -1.329, 0, -0.132, -9.55, 2.9, 37.757, 1.329, -0, 0.127, -1.329, 0, -0.127, -13.537, 2.9, 37.377, 1.329, -0, 0.127, -1.329, 0, -0.127, -17.525, 2.9, 36.998, 1.329, -0, 0.127, -1.329, 0, -0.127, -21.513, 2.9, 36.618, 1.329, -0, 0.127, -1.329, 0, -0.127, -25.501, 2.9, 36.238, 1.329, -0, 0.127, -1.329, 0, -0.127, -29.489, 2.9, 35.858, 1.329, -0, 0.127, -1.329, 0, -0.127, -33.477, 2.9, 35.478, 1.329, 0, 0.127, -1.329, -0, -0.127, -37.464, 2.9, 35.099, 1.329, -0, 0.126, -1.329, 0, -0.126, -41.452, 2.9, 34.719, 1.329, -0, 0.125, -1.329, 0, -0.125, -45.44, 2.9, 34.34, 1.329, -0, 0.127, -1.329, 0, -0.127, -49.429, 2.9, 33.971, 1.329, -0, 0.132, -1.329, 0, -0.132, -53.416, 2.9, 33.578, 1.327, -0, 0.147, -1.327, 0, -0.147, -57.401, 2.9, 33.177, 1.322, -0, 0.188, -1.322, 0, -0.188, -61.378, 2.9, 32.696, 1.313, -0, 0.242, -1.313, 0, -0.242, -65.331, 2.9, 32.049, 1.297, -0, 0.318, -1.297, 0, -0.318, -69.254, 2.9, 31.241, 1.27, 0, 0.411, -1.27, -0, -0.411, -73.106, 2.9, 30.144, 1.247, -0, 0.478, -1.247, 0, -0.478, -76.87, 2.9, 28.775, 1.228, -0, 0.524, -1.228, 0, -0.524, -80.584, 2.9, 27.275, 1.215, -0, 0.553, -1.215, 0, -0.553, -84.238, 2.9, 25.633, 1.215, -0, 0.553, -1.215, 0, -0.553, -87.876, 2.9, 23.956, 1.218, -0, 0.548, -1.218, 0, -0.548, -91.529, 2.9, 22.312, 1.218, -0, 0.548, -1.218, 0, -0.548, -95.182, 2.9, 20.668, 1.218, -0, 0.548, -1.218, 0, -0.548, -98.835, 2.9, 19.024, 1.218, -0, 0.548, -1.218, 0, -0.548, -102.488, 2.9, 17.38, 1.218, 0, 0.548, -1.218, -0, -0.548, -106.141, 2.9, 15.737, 1.218, -0, 0.548, -1.218, 0, -0.548, -109.794, 2.9, 14.093, 1.218, -0, 0.548, -1.218, 0, -0.548, -113.447, 2.9, 12.449, 1.218, -0, 0.548, -1.218, 0, -0.548, -117.1, 2.9, 10.805, 1.217, -0, 0.549, -1.217, 0, -0.549, -120.753, 2.9, 9.161, 1.218, -0, 0.548, -1.217, 0, -0.548, -124.405, 2.9, 7.514, 1.217, -0, 0.549, -1.217, 0, -0.549, -128.058, 2.9, 5.871, 1.218, -0, 0.547, -1.218, 0, -0.547, -131.707, 2.9, 4.218, 1.23, -0, 0.519, -1.23, 0, -0.519, -135.366, 2.9, 2.588, 1.249, -0, 0.473, -1.249, 0, -0.472, -139.088, 2.9, 1.107, 1.275, -0, 0.397, -1.274, 0, -0.396, -142.858, 2.9, -0.247, 1.305, -0, 0.279, -1.305, 0, -0.279, -146.729, 2.9, -1.27, 1.325, -0, 0.16, -1.325, 0, -0.16, -150.681, 2.9, -1.916, 1.334, -0, 0.042, -1.334, 0, -0.042, -154.673, 2.9, -2.231, 1.333, -0, -0.065, -1.334, 0, 0.065, -158.677, 2.9, -2.17, 1.328, 0, -0.134, -1.328, -0, 0.134, -162.669, 2.9, -1.838, 1.323, -0, -0.182, -1.323, 0, 0.182, -166.646, 2.9, -1.367, 1.319, -0, -0.206, -1.319, 0, 0.206, -170.604, 2.9, -0.746, 1.319, -0, -0.208, -1.319, 0, 0.208, -174.562, 2.9, -0.129, 1.319, -0, -0.209, -1.319, 0, 0.209, -178.518, 2.9, 0.499, 1.319, -0, -0.209, -1.319, 0, 0.209, -182.474, 2.9, 1.128, 1.319, -0, -0.208, -1.319, 0, 0.208, -186.431, 2.9, 1.752, 1.319, -0, -0.208, -1.319, 0, 0.208, -190.388, 2.9, 2.377, 1.319, -0, -0.208, -1.319, 0, 0.208, -194.345, 2.9, 3.002, 1.319, 0, -0.208, -1.319, -0, 0.208, -198.302, 2.9, 3.627, 1.319, -0, -0.208, -1.319, 0, 0.208, -202.259, 2.9, 4.251, 1.319, -0, -0.208, -1.319, 0, 0.208, -206.216, 2.9, 4.876, 1.319, -0, -0.208, -1.319, 0, 0.208, -210.173, 2.9, 5.501, 1.319, -0, -0.208, -1.319, 0, 0.208, -214.129, 2.9, 6.126, 1.319, -0, -0.208, -1.319, 0, 0.208, -218.086, 2.9, 6.75, 1.319, -0, -0.208, -1.319, 0, 0.208, -222.043, 2.9, 7.375, 1.319, -0, -0.208, 0, 0, 0, -226, 2.9, 8),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 242
+
+[sub_resource type="Curve" id="trail_width"]
+max_value = 14.0
+_data = [Vector2(0, 4.6), 0.0, 0.0, 0, 0, Vector2(0.3, 4.8), 0.0, 0.0, 0, 0, Vector2(1, 4.6), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve3D" id="trail_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -9.406, -0.006, 4.309, -339.783, 2.412, -69.415, 6.33, 0.054, -8.184, -6.751, -0.057, 8.729, -364, 2.25, -50, 1.974, 0.016, -10.857, -2.15, -0.017, 11.825, -378, 2.08, -20, -3.302, -0, -11.556, 3.523, 0, 12.33, -376, 2.05, 16, -7.641, -0, -10.299, 7.865, 0, 10.6, -358, 2.05, 50, -10.437, 0.029, -8.08, 10.397, -0.029, 8.049, -330, 2, 78, -11.824, 0.04, -5.752, 12.913, -0.043, 6.282, -296, 1.68, 98, -13.524, -0, -4.83, 14.495, 0, 5.177, -256, 1.6, 114, -14.29, -0.011, -5.716, 12.457, 0.01, 4.983, -212, 1.62, 128, -11.319, -0.041, -7.203, 10.804, 0.039, 6.875, -176, 1.7, 146, -10.399, -0.116, -7.474, 10.961, 0.122, 7.878, -146, 1.95, 170, -12.206, -0.135, -5.764, 12.011, 0.133, 5.672, -112, 2.55, 192, -12.867, -0, -3.299, 13.171, 0, 3.377, -74, 2.85, 204, -13.231, -0, -3.134, 12.119, 0, 2.87, -34, 2.85, 212, -11.989, 0.256, -3.372, 9.344, -0.199, 2.628, 2, 2.25, 222, -9.632, -0, -1.204, 9.267, 0, 1.158, 30, 1.42, 230, -9.142, -0.191, 1.911, 11.837, 0.247, -2.475, 58, 2.3, 229, -10.646, 0, 5.736, 0, 0, 0, 92.233, 2.85, 216.989),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
+
+[sub_resource type="Curve3D" id="canal_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -73.333, 384, 0.35, 420, -0, -0, 73.333, 0, 0, -66.667, 384, 0.35, 200, -0, -0, 66.667, 0, 0, -66.667, 384, 0.35, 0, -0, -0, 66.667, 0, 0, -73.333, 384, 0.35, -200, -0, -0, 73.333, 0, 0, 0, 384, 0.35, -420),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="slough_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -14.667, 0.033, -0.667, 384, 0.35, 60, 14.665, -0.024, -0.698, -13.467, 0.022, 0.641, 340, 0.45, 58, 13.479, -0.021, 0.321, -14.903, 0.024, -0.355, 300, 0.5, 64, 14.903, -0.045, 0.347, -14.138, 0.043, -0.329, 256, 0.6, 56, 14, -0.067, -2, 0, 0, 0, 214, 0.8, 62),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="LimpkinStrand" type="Node3D"]
 script = ExtResource("43")
 size = Vector2i(1024, 704)
 random_seed = 71
@@ -780,152 +867,153 @@ grass = ExtResource("44")
 terrain_material = ExtResource("45")
 trail_material = ExtResource("46")
 
-[node name="Road" type="Path3D" parent="." unique_id=1410782835]
+[node name="Road" type="Path3D" parent="."]
 curve = SubResource("road_line")
 script = ExtResource("48")
 width = SubResource("road_width")
 ground = ExtResource("47")
 bank = 0.06
-sections = Array[ExtResource("1")]([SubResource("planks_road")])
 blocked = PackedVector2Array(0, 24, 1320, 1454)
+sections = Array[ExtResource("1")]([SubResource("planks_road")])
 
-[node name="TramRoad" type="Path3D" parent="." unique_id=1565712603]
+[node name="TramRoad" type="Path3D" parent="."]
 curve = SubResource("tramroad_line")
 script = ExtResource("48")
 width = SubResource("tramroad_width")
 ground = ExtResource("47")
 bank = 0.06
-sections = Array[ExtResource("1")]([SubResource("planks_tram")])
 blocked = PackedVector2Array(0, 58, 940, 968)
+sections = Array[ExtResource("1")]([SubResource("planks_tram")])
 
-[node name="Trail" type="Path3D" parent="." unique_id=757956709]
+[node name="Trail" type="Path3D" parent="."]
 curve = SubResource("trail_line")
 script = ExtResource("48")
 width = SubResource("trail_width")
 ground = ExtResource("6")
 bank = 0.06
 sections = Array[ExtResource("1")]([SubResource("swamp_track"), SubResource("wet_prairie"), SubResource("buggy_ruts"), SubResource("strand"), SubResource("holes"), SubResource("ties"), SubResource("muck"), SubResource("hammock"), SubResource("windfall"), SubResource("hammock_end"), SubResource("gator_hole")])
-blocked = PackedVector2Array()
 
-[node name="Obstacles" type="Node3D" parent="Trail" unique_id=25123115]
+[node name="Obstacles" type="Node3D" parent="Trail"]
 script = ExtResource("49")
 boulders = Array[Mesh]([ExtResource("50"), ExtResource("35"), ExtResource("51")])
+boulder_looks = Array[Mesh]([ExtResource("rock_boulder_a_look"), ExtResource("rock_boulder_b_look"), ExtResource("rock_boulder_c_look")])
 fallen_tree = ExtResource("52")
 tie = ExtResource("53")
 trail_sign = ExtResource("54")
-material = ExtResource("36")
+material = ExtResource("33")
+rock_material = ExtResource("rock_limestone")
 
-[node name="Water" type="Node3D" parent="." unique_id=557989320]
+[node name="Water" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 script = ExtResource("55")
 bed = ExtResource("44")
 material = ExtResource("56")
 
-[node name="Canal" type="Path3D" parent="." unique_id=1938315286]
+[node name="Canal" type="Path3D" parent="."]
 curve = SubResource("canal_line")
 script = ExtResource("57")
 half_width = Vector2(5.5, 5.5)
 bank = 1.75
 ground = ExtResource("44")
 
-[node name="Slough" type="Path3D" parent="." unique_id=1287000168]
+[node name="Slough" type="Path3D" parent="."]
 curve = SubResource("slough_line")
 script = ExtResource("57")
 half_width = Vector2(4, 8)
 bank = 0.7
 ground = ExtResource("44")
 
-[node name="Dome1" type="Node3D" parent="." unique_id=498625505]
+[node name="Dome1" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0.95, -96)
 script = ExtResource("58")
-level_share = 0.3
 radii = Vector2(52, 44)
-
-[node name="Dome2" type="Node3D" parent="." unique_id=45033119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1, -104)
-script = ExtResource("58")
 level_share = 0.3
-radii = Vector2(44, 40)
 
-[node name="Dome3" type="Node3D" parent="." unique_id=525964518]
+[node name="Dome2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.0, -104)
+script = ExtResource("58")
+radii = Vector2(44, 40)
+level_share = 0.3
+
+[node name="Dome3" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 0.9, 92)
 script = ExtResource("58")
-level_share = 0.3
 radii = Vector2(46, 40)
-
-[node name="Dome4" type="Node3D" parent="." unique_id=948707408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -262, 1, -188)
-script = ExtResource("58")
 level_share = 0.3
-radii = Vector2(56, 44)
 
-[node name="Dome5" type="Node3D" parent="." unique_id=936464898]
+[node name="Dome4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -262, 1.0, -188)
+script = ExtResource("58")
+radii = Vector2(56, 44)
+level_share = 0.3
+
+[node name="Dome5" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0.9, -250)
 script = ExtResource("58")
-level_share = 0.3
 radii = Vector2(58, 46)
-
-[node name="Dome6" type="Node3D" parent="." unique_id=1001322201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -436, 1, 176)
-script = ExtResource("58")
 level_share = 0.3
+
+[node name="Dome6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -436, 1.0, 176)
+script = ExtResource("58")
 radii = Vector2(50, 60)
-
-[node name="Dome7" type="Node3D" parent="." unique_id=678842705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 1, 112)
-script = ExtResource("58")
 level_share = 0.3
+
+[node name="Dome7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 1.0, 112)
+script = ExtResource("58")
 radii = Vector2(42, 38)
-
-[node name="Dome8" type="Node3D" parent="." unique_id=462563784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470, 1, -40)
-script = ExtResource("58")
 level_share = 0.3
+
+[node name="Dome8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470, 1.0, -40)
+script = ExtResource("58")
 radii = Vector2(34, 70)
-
-[node name="Dome9" type="Node3D" parent="." unique_id=2105633545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1, -20)
-script = ExtResource("58")
 level_share = 0.3
-radii = Vector2(40, 26)
 
-[node name="Strand" type="Node3D" parent="." unique_id=78915945]
+[node name="Dome9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1.0, -20)
+script = ExtResource("58")
+radii = Vector2(40, 26)
+level_share = 0.3
+
+[node name="Strand" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244, 1.46, 112)
 script = ExtResource("58")
-level_share = 0.62
 radii = Vector2(126, 48)
+level_share = 0.62
 
-[node name="GatorHole" type="Node3D" parent="." unique_id=1364347955]
+[node name="GatorHole" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.25, 232)
 script = ExtResource("58")
-level_share = 0.3
 radii = Vector2(25, 14)
+level_share = 0.3
 
-[node name="Hammock" type="Node3D" parent="." unique_id=352703671]
+[node name="Hammock" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 2.85, 208)
 script = ExtResource("58")
-level_share = 0.62
 radii = Vector2(72, 40)
+level_share = 0.62
 
-[node name="PineIsland" type="Node3D" parent="." unique_id=1778607780]
+[node name="PineIsland" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 2.55, -226)
 script = ExtResource("58")
-level_share = 0.62
 radii = Vector2(176, 56)
+level_share = 0.62
 
-[node name="PineIslandSouth" type="Node3D" parent="." unique_id=25820228]
+[node name="PineIslandSouth" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 2.5, -12)
 script = ExtResource("58")
-level_share = 0.62
 radii = Vector2(96, 28)
+level_share = 0.62
 
-[node name="HammockWest" type="Node3D" parent="." unique_id=2068480032]
+[node name="HammockWest" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166, 2.8, -4)
 script = ExtResource("58")
-level_share = 0.62
 radii = Vector2(56, 30)
+level_share = 0.62
 
-[node name="CanalBridge" type="Node3D" parent="." unique_id=1097686888]
+[node name="CanalBridge" type="Node3D" parent="."]
 script = ExtResource("59")
 road = NodePath("../Road")
 from = 455.3
@@ -934,7 +1022,7 @@ bay = ExtResource("60")
 wing = ExtResource("61")
 material = ExtResource("33")
 
-[node name="SloughBridge" type="Node3D" parent="." unique_id=1230935515]
+[node name="SloughBridge" type="Node3D" parent="."]
 script = ExtResource("59")
 road = NodePath("../TramRoad")
 from = 370.7
@@ -943,7 +1031,7 @@ bay = ExtResource("60")
 wing = ExtResource("61")
 material = ExtResource("33")
 
-[node name="Surroundings" type="Node3D" parent="." unique_id=227979244]
+[node name="Surroundings" type="Node3D" parent="."]
 script = ExtResource("62")
 table_height = 1.98
 finest = 12.0
@@ -951,7 +1039,7 @@ canyon = Vector2(0, 0)
 arriving = Array[NodePath]([NodePath("../Road")])
 leaving = Array[NodePath]([NodePath("../Road")])
 
-[node name="Route" type="Node3D" parent="." unique_id=1673398940]
+[node name="Route" type="Node3D" parent="."]
 script = ExtResource("63")
 info = ExtResource("64")
 legs = Array[ExtResource("38")]([SubResource("leg_canal"), SubResource("leg_swamp"), SubResource("leg_tram")])
@@ -960,81 +1048,104 @@ post_scene = ExtResource("65")
 arch_scene = ExtResource("66")
 barrier_scene = ExtResource("67")
 
-[node name="Buildings" type="Node3D" parent="." unique_id=1820055359]
-physics_interpolation_mode = 2
+[node name="Buildings" type="Node3D" parent="."]
 
-[node name="Camp" parent="Buildings" unique_id=1529703216 instance=ExtResource("68")]
-transform = Transform3D(0.99813, 0, -0.061049, 0, 1, 0, 0.061049, 0, 0.99813, -61, 2.7262785, 182.4)
+[node name="Camp" parent="Buildings" instance=ExtResource("68")]
+transform = Transform3D(0.99813, 0, -0.061049, 0, 1, 0, 0.061049, 0, 0.99813, -61.0, 0, 182.4)
 
-[node name="Buggy" parent="Buildings" unique_id=66623612 instance=ExtResource("69")]
-transform = Transform3D(0.65869, 0, 0.75241, 0, 1, 0, -0.75241, 0, 0.65869, -85.4, 2.6379912, 186.6)
+[node name="Buggy" parent="Buildings" instance=ExtResource("69")]
+transform = Transform3D(0.65869, 0, 0.75241, 0, 1, 0, -0.75241, 0, 0.65869, -85.4, 0, 186.6)
 
-[node name="Boiler" parent="Buildings" unique_id=1347996455 instance=ExtResource("70")]
-transform = Transform3D(-0.92587, 0, 0.37784, 0, 1, 0, -0.37784, 0, -0.92587, -180.2, 2.2811503, 154.6)
+[node name="Boiler" parent="Buildings" instance=ExtResource("70")]
+transform = Transform3D(-0.92587, 0, 0.37784, 0, 1, 0, -0.37784, 0, -0.92587, -180.2, 0, 154.6)
 metadata/lift = 0.25
 
-[node name="GatorCanal" parent="Buildings" unique_id=1114197773 instance=ExtResource("71")]
-transform = Transform3D(-0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, -0.99027, 402.4, 2.6866002, 214)
+[node name="GatorCanal" parent="Buildings" instance=ExtResource("71")]
+transform = Transform3D(-0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, -0.99027, 402.4, 0, 214)
 
-[node name="GatorCanal2" parent="Buildings" unique_id=22681811 instance=ExtResource("71")]
-transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, 391.9, 1.6752292, 20)
+[node name="GatorCanal2" parent="Buildings" instance=ExtResource("71")]
+transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, 391.9, 0, 20)
 
-[node name="GatorBridge" parent="Buildings" unique_id=902313473 instance=ExtResource("71")]
-transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 376.2, 2.2355301, -86)
+[node name="GatorBridge" parent="Buildings" instance=ExtResource("71")]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 376.2, 0, -86)
 
-[node name="GatorHoleOwner" parent="Buildings" unique_id=1887579435 instance=ExtResource("71")]
-transform = Transform3D(0.17021, 0, 0.98541, 0, 1, 0, -0.98541, 0, 0.17021, 54, 2.1893866, 224.2)
+[node name="GatorHoleOwner" parent="Buildings" instance=ExtResource("71")]
+transform = Transform3D(0.17021, 0, 0.98541, 0, 1, 0, -0.98541, 0, 0.17021, 54.0, 0, 224.2)
 
-[node name="GateRoadEnd" parent="Buildings" unique_id=879666541 instance=ExtResource("72")]
-transform = Transform3D(0.99572, 0, 0.092371, 0, 1, 0, -0.092371, 0, 0.99572, -446.2, 2.415614, -40)
+[node name="GateRoadEnd" parent="Buildings" instance=ExtResource("72")]
+transform = Transform3D(0.99572, 0, 0.092371, 0, 1, 0, -0.092371, 0, 0.99572, -446.2, 0, -40.0)
 
-[node name="GateTramEnd" parent="Buildings" unique_id=375706178 instance=ExtResource("72")]
-transform = Transform3D(0.98823, 0, 0.15299, 0, 1, 0, -0.15299, 0, 0.98823, -208.6, 2.9254193, 5.2)
+[node name="GateTramEnd" parent="Buildings" instance=ExtResource("72")]
+transform = Transform3D(0.98823, 0, 0.15299, 0, 1, 0, -0.15299, 0, 0.98823, -208.6, 0, 5.2)
 
-[node name="GateTramStart" parent="Buildings" unique_id=1426830808 instance=ExtResource("72")]
-transform = Transform3D(-0.82806, 0, -0.56064, 0, 1, 0, 0.56064, 0, -0.82806, 47.2, 2.846169, 247)
+[node name="GateTramStart" parent="Buildings" instance=ExtResource("72")]
+transform = Transform3D(-0.82806, 0, -0.56064, 0, 1, 0, 0.56064, 0, -0.82806, 47.2, 0, 247.0)
 
-[node name="Poles" type="Path3D" parent="." unique_id=751567371]
+[node name="Poles" type="Path3D" parent="."]
 curve = SubResource("poles_line")
 script = ExtResource("41")
 mesh = ExtResource("40")
 gap = 42.0
 solid = Vector2(9, 0)
+post = 0.2
 
-[node name="Scenery" type="Node3D" parent="." unique_id=78843416]
+[node name="Scenery" type="Node3D" parent="."]
 script = ExtResource("73")
 plants = Array[ExtResource("11")]([SubResource("cypress_tall"), SubResource("cypress"), SubResource("dwarf"), SubResource("knees"), SubResource("stumps"), SubResource("flags"), SubResource("lilies"), SubResource("pickerel"), SubResource("sawgrass_road"), SubResource("marsh_grass"), SubResource("pines"), SubResource("pines_south"), SubResource("palmetto"), SubResource("palmetto_south"), SubResource("palms_road"), SubResource("gumbo_0"), SubResource("hammock_palm_0"), SubResource("hammock_shrub_0"), SubResource("gumbo_1"), SubResource("hammock_palm_1"), SubResource("hammock_shrub_1"), SubResource("egrets"), SubResource("herons"), SubResource("cap_stones")])
 prop_material = ExtResource("33")
-rock_mesh = ExtResource("35")
+rock_mesh = ExtResource("rock_boulder_b_look")
+rock_material = ExtResource("rock_limestone")
 rock_count = 0
 farm_count = 0
 hay_bale_mesh = ExtResource("74")
 fence_mesh = ExtResource("75")
 fence_share = 0.0
-building_clearance = 7.0
 corner_sign = ExtResource("76")
 sign_radius = 42.0
+building_clearance = 7.0
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1505652496]
-transform = Transform3D(0.351123, 0.486794, -0.79984, 0, 0.85423, 0.519896, 0.936329, -0.182548, 0.29994, 0, 60, 0)
-light_color = Color(1, 0.92, 0.78, 1)
-light_energy = 1.9
-light_specular = 0.5
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.351123, 0.486794, -0.79984, -0, 0.85423, 0.519896, 0.936329, -0.182548, 0.29994, 0, 60, 0)
+light_color = Color(1.000, 0.935, 0.838, 1)
+light_energy = 2.619
+light_angular_distance = 0.5
+light_volumetric_fog_energy = 1.4
+light_specular = 1.0
 shadow_enabled = true
-shadow_opacity = 0.86
-directional_shadow_mode = 1
-directional_shadow_split_1 = 0.22
-directional_shadow_max_distance = 150.0
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 0.9
+shadow_contact_shadows_allow = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 260.0
+directional_shadow_fade_start = 0.85
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924102325]
+
+
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
 
-[node name="Horizon" type="MeshInstance3D" parent="." unique_id=1062317140]
-material_override = ExtResource("77")
+[node name="Horizon" type="MeshInstance3D" parent="."]
+material_override = ExtResource("far_trees_look_0")
 cast_shadow = 0
-mesh = ExtResource("78")
+mesh = ExtResource("far_trees_0")
 
-[node name="Ambience" type="Node3D" parent="." unique_id=2129179671]
+[node name="FarTrees2" type="MeshInstance3D" parent="."]
+material_override = ExtResource("far_trees_look_1")
+cast_shadow = 0
+mesh = ExtResource("far_trees_1")
+
+[node name="FarTrees3" type="MeshInstance3D" parent="."]
+material_override = ExtResource("far_trees_look_2")
+cast_shadow = 0
+mesh = ExtResource("far_trees_2")
+
+[node name="Ambience" type="Node3D" parent="."]
 script = ExtResource("79")
 breeze = ExtResource("80")
 breeze_db = -9.0
@@ -1045,16 +1156,17 @@ quiet_time = Vector2(1.2, 5)
 thunder = Array[AudioStream]([ExtResource("88"), ExtResource("89")])
 thunder_db = -5.0
 
-[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=841554368]
+[node name="Breeze" type="AudioStreamPlayer" parent="Ambience"]
 bus = &"Nature"
 
-[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=162676579]
+[node name="Insects" type="AudioStreamPlayer" parent="Ambience"]
 bus = &"Nature"
 
-[node name="Bird" type="Node3D" parent="Ambience" unique_id=1404416950]
+[node name="Bird" type="Node3D" parent="Ambience"]
 script = ExtResource("90")
 bus = &"Bird"
 voices = 3
 unit_size = 16.0
 max_db = 3.0
 width = 0.8
+

@@ -15,14 +15,21 @@ signal map_picked
 signal sound_picked
 signal quit_picked
 
-const GOOD := Color(0.42, 0.90, 0.40)
-const BAD := Color(1.0, 0.42, 0.30)
-const PLAIN := Color(1.0, 0.78, 0.22)
-const EDGE := Color(0.93, 0.62, 0.13)  ## Of a panel that has nothing special to say.
+const GOOD := UiColours.GOOD
+const BAD := UiColours.BAD
+const PLAIN := UiColours.ACCENT_LETTERS
+const EDGE := Color(1.0, 1.0, 1.0, 0.08)  ## Of a panel that has nothing special to say.
+const FASTEST := 160.0  ## Full bars on the truck card: km/h,
+const STRONGEST := 9.0  ## m/s² when pulling away in first gear,
+const FIRMEST := 13.0  ## and m/s² when braking.
+const KMH_TO_MPH := 0.621371
+const METRES_TO_INCHES := 39.37
 
 @onready var _start: Control = %Start
 @onready var _pause: Control = %Pause
 @onready var _results: Control = %Results
+@onready var _backdrop: CanvasLayer = %Backdrop
+@onready var _truck_card: Control = %TruckCard
 @onready var _restart_button: Button = %PauseRestart
 @onready var _challenge_button: Button = %ChallengeButton
 @onready var _map_button: Button = %ResultsMapButton
@@ -46,8 +53,9 @@ func _ready() -> void:
 
 
 func close() -> void:
-	for panel: Control in [_start, _pause, _results]:
+	for panel: Control in [_start, _pause, _results, _truck_card]:
 		panel.hide()
+	_backdrop.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN  # No pointer in the picture while driving.
 
 
@@ -68,9 +76,30 @@ func open_start(info: StageInfo, records: StageRecords, truck: VehicleSpecs, tru
 	var was_open := _start.visible
 	%TruckButton.text = "TRUCK:  %s" % truck.display_name.to_upper()
 	var is_open_task := _show_challenge(truck, region, progress)
+	_show_truck(truck)
 	if was_open:
 		PanelMotion.pop(%ChallengeCard, 0.03)
 	_open(_start, null if was_open else (_challenge_button if is_open_task else %StartButton))
+
+
+## The card of the truck that waits at the start line.
+func _show_truck(truck: VehicleSpecs) -> void:
+	var pull := truck.acceleration * truck.gear_pull[0]
+	%TruckName.text = truck.display_name.to_upper()
+	%TopSpeed.text = "%d mph" % roundi(truck.top_speed_kmh * KMH_TO_MPH)
+	%TopSpeedBar.value = truck.top_speed_kmh / FASTEST
+	%Pull.text = "%.1f m/s²" % pull
+	%PullBar.value = pull / STRONGEST
+	%Brakes.text = "%.1f m/s²" % truck.braking
+	%BrakesBar.value = truck.braking / FIRMEST
+	%Tyres.text = "%d in" % roundi(truck.wheel_radius * 2.0 * METRES_TO_INCHES)
+	%Drive.text = "2WD / 4WD" if truck.has_four_wheel_drive else "2WD"
+	var locks := PackedStringArray()
+	if truck.has_front_lock:
+		locks.append("FRONT")
+	if truck.has_rear_lock:
+		locks.append("REAR")
+	%Locks.text = " + ".join(locks) if locks else "NONE"
 
 
 ## What the special challenge asks of this truck. Returns whether it is still to be won.
@@ -159,7 +188,11 @@ func _count(one: String, many: String, number: int) -> String:
 func _open(panel: Control, focus: Button) -> void:
 	for other: Control in [_start, _pause, _results]:
 		other.visible = other == panel  # An open one is not hidden first: that would drop its focus.
+	_backdrop.visible = panel != _start
+	_truck_card.visible = panel == _start
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if focus:  # It was not open yet.
 		PanelMotion.enter(panel, Vector2(0.0, 0.5) if panel == _start else Vector2(0.5, 0.5))
+		if panel == _start:
+			PanelMotion.enter(_truck_card, Vector2.ONE)
 		focus.grab_focus()

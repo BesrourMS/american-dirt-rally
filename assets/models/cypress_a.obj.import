@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/cypress_a.obj-33a595e4e2e3427e523d6aa54ef8f33
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

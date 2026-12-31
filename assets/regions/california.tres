@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://bla4abie1yxho"]
+[gd_resource type="Resource" script_class="RallyRegion" load_steps=5 format=3]
 
-[ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
-[ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/rally/rally_region.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/rally/stage_info.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/borrasca_wash.tres" id="3"]
-[ext_resource type="Resource" uid="uid://bc5ww4j7bolrr" path="res://assets/challenges/california.tres" id="4"]
+[ext_resource type="Resource" path="res://assets/challenges/california.tres" id="4"]
 
 [resource]
 script = ExtResource("1")

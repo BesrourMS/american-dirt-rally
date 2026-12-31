@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/aspen_june.obj-75289b6019a564a9a71e232abaaaa1
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

@@ -7,11 +7,15 @@ extends Node3D
 const SIGN_GAP := 11.0  ## How far before a section its sign stands, metres.
 
 @export var boulders: Array[Mesh]
+## What these rocks look like, one for each: finer versions of the same shapes. Empty = as they are.
+@export var boulder_looks: Array[Mesh] = []
 @export var fallen_tree: Mesh
 ## A squared timber along X, with its top at height 0. Only needed for sections of the shape TIES.
 @export var tie: Mesh
 @export var trail_sign: PackedScene
 @export var material: Material
+## Empty = the same as for the rest.
+@export var rock_material: Material
 
 var _stage: RallyStage
 var _trail: TrackPath
@@ -83,7 +87,7 @@ func _add_rock(spot: Vector3, radius: float, tall: float) -> void:
 	_rocks[kind].append(Transform3D(turn.scaled(Vector3.ONE * radius), spot + Vector3.UP * (tall - top)))
 
 
-## Every rock's collision shape is the rock itself, so wheels climb what the player sees.
+## Every rock's collision shape is the rock itself, so wheels climb what the player sees (`boulder_looks` keep to it).
 func _build_rocks() -> void:
 	var body := SolidBody.create("Boulders", null, [], 0.4, SolidBody.LAYER_PROPS)
 	for kind in boulders.size():
@@ -95,11 +99,11 @@ func _build_rocks() -> void:
 			var shape := ConvexPolygonShape3D.new()
 			shape.points = Transform3D(place.basis) * faces
 			SolidBody.add_shape(body, shape, Transform3D(Basis.IDENTITY, place.origin))
-		_draw(boulders[kind], places)
+		_draw(boulder_looks[kind] if kind < boulder_looks.size() else boulders[kind], places, "Boulders", rock_material if rock_material else material)
 	_parent.add_child(body)
 
 
-func _draw(mesh: Mesh, places: Array, label := "Boulders") -> void:
+func _draw(mesh: Mesh, places: Array, label: String, look: Material) -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
@@ -109,7 +113,7 @@ func _draw(mesh: Mesh, places: Array, label := "Boulders") -> void:
 	var instance := MultiMeshInstance3D.new()
 	instance.name = label
 	instance.multimesh = multimesh
-	instance.material_override = material
+	instance.material_override = look
 	_parent.add_child(instance, true)
 
 
@@ -131,7 +135,7 @@ func _lay_ties(section: TrackSection) -> void:
 			places.append(place)
 			bodies.append(place.translated_local(Vector3.DOWN * size.y * 0.5))
 		offset += section.spacing
-	_draw(tie, places, "Ties")
+	_draw(tie, places, "Ties", material)
 	var box := BoxShape3D.new()
 	box.size = size
 	_parent.add_child(SolidBody.create("Ties", box, bodies, 0.7, SolidBody.LAYER_PROPS), true)

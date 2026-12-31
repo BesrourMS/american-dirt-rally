@@ -1,19 +1,24 @@
-[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://c1lit6vsnkwha"]
+[gd_resource type="Resource" script_class="Ground" load_steps=5 format=3]
 
-[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
-[ext_resource type="AudioStream" uid="uid://dx7xss0qddjsj" path="res://assets/audio/tyres/roll_rock.wav" id="2"]
-[ext_resource type="AudioStream" uid="uid://wxo2s5ocqwwn" path="res://assets/audio/tyres/crunch_rock.wav" id="3"]
-[ext_resource type="AudioStream" uid="uid://c76rq16xtbav6" path="res://assets/audio/tyres/slide_rock.wav" id="4"]
+[ext_resource type="Script" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/roll_rock.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/crunch_rock.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/slide_rock.wav" id="4"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Rock"
 grip = 0.95
 drag = 0.02
+give = 0.0
+depth = 0.0
+digging = 0.0
+stickiness = 1.0
 dust = 0.3
 dust_tint = Color(0.95, 0.95, 0.95, 1)
 clod_colour = Color(0.36, 0.33, 0.29, 1)
 stones = 0.6
+splatter = 0.0
 roll_sound = ExtResource("2")
 crunch_sound = ExtResource("3")
 slide_sound = ExtResource("4")

@@ -3,15 +3,15 @@ extends Control
 ## Draws the United States: relief, state borders, the rally regions' states, a scale and a
 ## compass rose. It keeps its proportions and fills the space it gets.
 
-const BORDER := Color(0.20, 0.15, 0.09, 0.55)
-const REGION_BORDER := Color(0.36, 0.17, 0.03, 0.95)
-const REGION_TINT := Color(0.80, 0.36, 0.08, 0.20)
-const LOCKED_TINT := Color(0.22, 0.22, 0.21, 0.42)
-const LOCKED_BORDER := Color(0.12, 0.12, 0.11, 0.9)
-const CHOSEN_LOCKED_TINT := Color(0.30, 0.29, 0.27, 0.62)
-const CHOSEN_TINT := Color(1.0, 0.62, 0.12, 0.42)
-const CHOSEN_BORDER := Color(1.0, 0.86, 0.48)
-const INK := Color(0.86, 0.80, 0.68)
+const BORDER := Color(1.0, 1.0, 1.0, 0.13)
+const REGION_BORDER := Color(0.96, 0.52, 0.16, 0.75)
+const REGION_TINT := Color(0.96, 0.49, 0.12, 0.13)
+const LOCKED_TINT := Color(0.0, 0.0, 0.0, 0.30)
+const LOCKED_BORDER := Color(1.0, 1.0, 1.0, 0.34)
+const CHOSEN_LOCKED_TINT := Color(1.0, 1.0, 1.0, 0.10)
+const CHOSEN_TINT := Color(0.96, 0.49, 0.12, 0.40)
+const CHOSEN_BORDER := Color(1.0, 0.72, 0.42)
+const INK := Color(0.62, 0.655, 0.69, 0.9)
 const SCALE_MILES := 500.0
 
 @export var relief: Texture2D
@@ -53,7 +53,7 @@ func _draw() -> void:
 	var to_screen := placement()
 	draw_texture_rect(relief, to_screen * Rect2(Vector2.ZERO, StateShapes.SIZE), false)
 	for ring in shapes.rings:
-		_outline(to_screen * ring, BORDER, 1.0)
+		_outline(to_screen * ring, BORDER, 1.2)
 	for region in regions:
 		if region != chosen:
 			var is_locked := region in locked
@@ -80,11 +80,11 @@ func _outline(ring: PackedVector2Array, colour: Color, width: float) -> void:
 func _draw_scale(to_screen: Transform2D) -> void:
 	var length := SCALE_MILES / StateShapes.MILES_PER_RADIAN * StateShapes.UNITS_PER_RADIAN * to_screen.get_scale().x
 	var left := to_screen * Vector2(556.0, 588.0)
-	draw_line(left, left + Vector2(length, 0.0), INK, 2.0)
+	draw_line(left, left + Vector2(length, 0.0), INK, 1.5)
 	for share: float in [0.0, 0.5, 1.0]:
 		var tick := left + Vector2(length * share, 0.0)
-		draw_line(tick + Vector2(0.0, -6.0), tick, INK, 2.0)
-	draw_string(get_theme_default_font(), left + Vector2(0.0, -12.0), "%d miles" % roundi(SCALE_MILES), HORIZONTAL_ALIGNMENT_CENTER, length, 14, INK)
+		draw_line(tick + Vector2(0.0, -5.0), tick, INK, 1.5)
+	draw_string(get_theme_font(&"font", &"Caption"), left + Vector2(0.0, -12.0), "%d miles" % roundi(SCALE_MILES), HORIZONTAL_ALIGNMENT_CENTER, length, 14, INK)
 
 
 func _draw_compass(middle: Vector2, reach: float) -> void:
@@ -92,5 +92,5 @@ func _draw_compass(middle: Vector2, reach: float) -> void:
 		var point := Vector2.UP.rotated(i * PI / 4.0) * reach * (1.0 if i % 2 == 0 else 0.5)
 		var side := point.normalized().orthogonal() * reach * 0.14
 		draw_colored_polygon(PackedVector2Array([middle, middle + side + point * 0.2, middle + point]), INK)
-		draw_colored_polygon(PackedVector2Array([middle, middle - side + point * 0.2, middle + point]), INK.darkened(0.55))
-	draw_string(get_theme_default_font(), middle + Vector2(-20.0, -reach - 5.0), "N", HORIZONTAL_ALIGNMENT_CENTER, 40.0, 16, INK)
+		draw_colored_polygon(PackedVector2Array([middle, middle - side + point * 0.2, middle + point]), INK.darkened(0.6))
+	draw_string(get_theme_font(&"font", &"Caption"), middle + Vector2(-20.0, -reach - 5.0), "N", HORIZONTAL_ALIGNMENT_CENTER, 40.0, 16, INK)

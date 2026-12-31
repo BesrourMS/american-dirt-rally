@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="RegionChallenge" format=3 uid="uid://nbeo5koj08pg"]
+[gd_resource type="Resource" script_class="RegionChallenge" load_steps=8 format=3]
 
-[ext_resource type="Script" uid="uid://cy3xr5sytkm0b" path="res://scripts/rally/region_challenge.gd" id="1"]
-[ext_resource type="Script" uid="uid://bjh7om3b7usdj" path="res://scripts/rally/truck_limit.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/rally/region_challenge.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/rally/truck_limit.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/sagehen_rim.tres" id="3"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_rancher.tres" id="4"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_classic.tres" id="5"]
@@ -14,6 +14,7 @@ seconds = 190.0
 [sub_resource type="Resource" id="the_classic"]
 script = ExtResource("2")
 truck = ExtResource("5")
+seconds = 180.0
 
 [resource]
 script = ExtResource("1")

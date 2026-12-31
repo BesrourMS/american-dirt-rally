@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://dd6xqk7oswqwr"]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://ctpb8xj0ug5xn" path="res://scripts/gameplay/knock_over.gd" id="1"]
-[ext_resource type="ArrayMesh" uid="uid://ydinw2edqhcl" path="res://assets/models/barrier.obj" id="2"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/gameplay/knock_over.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrier.obj" id="2"]
+[ext_resource type="Material" path="res://assets/materials/props/prop.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="board"]
 size = Vector3(2.2, 1.1, 0.4)
@@ -10,26 +10,27 @@ size = Vector3(2.2, 1.1, 0.4)
 [sub_resource type="BoxShape3D" id="reach"]
 size = Vector3(2.3, 1.4, 1)
 
-[node name="Barrier" type="RigidBody3D" unique_id=634972765]
+[node name="Barrier" type="RigidBody3D"]
 collision_layer = 0
+collision_mask = 1
 mass = 15.0
 freeze = true
 script = ExtResource("1")
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=891696340]
+[node name="Board" type="MeshInstance3D" parent="."]
 material_override = ExtResource("3")
 mesh = ExtResource("2")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1095930400]
+[node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("board")
 
-[node name="Trigger" type="Area3D" parent="." unique_id=1641217048]
+[node name="Trigger" type="Area3D" parent="."]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Shape" type="CollisionShape3D" parent="Trigger" unique_id=1485247273]
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("reach")
 

@@ -1,64 +1,94 @@
-[gd_scene format=3 uid="uid://csl81khrj63vg"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://d2sqe6buw5ihe" path="res://scripts/ui/stage_menus.gd" id="1"]
-[ext_resource type="Theme" uid="uid://cbgdw3qd613q0" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/stage_menus.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Material" path="res://assets/ui/backdrop.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/stopwatch.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/flag.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/truck.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/road.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/map.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/restart.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/menu.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="14"]
 
-[sub_resource type="StyleBoxFlat" id="start"]
-content_margin_left = 36.0
-content_margin_top = 18.0
-content_margin_right = 36.0
-content_margin_bottom = 20.0
-bg_color = Color(0.09, 0.075, 0.06, 0.88)
-border_width_left = 8
-border_color = Color(0.93, 0.62, 0.13, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-corner_detail = 6
+[sub_resource type="Gradient" id="rail_stops"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.047, 0.059, 0.071, 0.93, 0.047, 0.059, 0.071, 0.74, 0.047, 0.059, 0.071, 0)
 
-[sub_resource type="FontVariation" id="number"]
-variation_embolden = 1.1
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+[sub_resource type="GradientTexture2D" id="rail"]
+gradient = SubResource("rail_stops")
+width = 128
+height = 8
+fill = 0
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
 
-[sub_resource type="FontVariation" id="bold"]
-variation_embolden = 0.6
-
-[sub_resource type="StyleBoxFlat" id="results"]
-resource_local_to_scene = true
-content_margin_left = 40.0
-content_margin_top = 26.0
-content_margin_right = 40.0
-content_margin_bottom = 30.0
-bg_color = Color(0.09, 0.075, 0.06, 0.92)
-border_width_left = 8
-border_color = Color(0.93, 0.62, 0.13, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-corner_detail = 6
+[sub_resource type="StyleBoxTexture" id="start"]
+texture = SubResource("rail")
+content_margin_left = 48.0
+content_margin_top = 22.0
+content_margin_right = 190.0
+content_margin_bottom = 22.0
 
 [sub_resource type="StyleBoxFlat" id="verdict"]
 resource_local_to_scene = true
-content_margin_left = 18.0
-content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 0.045)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.82, 0.54, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 16.0
+content_margin_top = 11.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-bg_color = Color(1, 1, 1, 0.055)
-border_width_left = 4
-border_color = Color(0.42, 0.9, 0.4, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 
-[node name="StageMenus" type="CanvasLayer" unique_id=1859226955]
+[sub_resource type="StyleBoxFlat" id="results"]
+resource_local_to_scene = true
+bg_color = Color(0.047, 0.059, 0.071, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 38.0
+content_margin_top = 24.0
+content_margin_right = 38.0
+content_margin_bottom = 30.0
+
+[node name="StageMenus" type="CanvasLayer"]
 process_mode = 3
 layer = 3
 script = ExtResource("1")
 
-[node name="Root" type="Control" parent="." unique_id=363137111]
+[node name="Backdrop" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+layer = 0
+
+[node name="Blur" type="ColorRect" parent="Backdrop"]
+material = ExtResource("3")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Root" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,405 +98,598 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2")
 
-[node name="Start" type="PanelContainer" parent="Root" unique_id=2092088913]
+[node name="Start" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 36.0
-offset_top = -230.0
-offset_right = 516.0
-offset_bottom = 230.0
+visible = false
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 668.0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("start")
 
-[node name="Rows" type="VBoxContainer" parent="Root/Start" unique_id=291155127]
+[node name="Rows" type="VBoxContainer" parent="Root/Start"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
+alignment = 1
 
-[node name="StartTitle" type="Label" parent="Root/Start/Rows" unique_id=912188909]
+[node name="StartTitle" type="Label" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 58
 text = "PINE HOLLOW"
 
-[node name="StartLength" type="Label" parent="Root/Start/Rows" unique_id=134606044]
+[node name="StartLength" type="Label" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 18
 text = "3.3 km   14 checkpoints"
 
-[node name="StartDescription" type="Label" parent="Root/Start/Rows" unique_id=1020440386]
+[node name="StartDescription" type="Label" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 17
-text = "One lap of the road."
+theme_type_variation = &"Body"
 autowrap_mode = 2
+text = "One lap of the road."
 
-[node name="Gap1" type="Control" parent="Root/Start/Rows" unique_id=956860848]
-custom_minimum_size = Vector2(0, 2)
+[node name="Gap1" type="Control" parent="Root/Start/Rows"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
 mouse_filter = 2
 
-[node name="ChallengeCard" type="PanelContainer" parent="Root/Start/Rows" unique_id=145755447]
+[node name="ChallengeCard" type="PanelContainer" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Card"
 
-[node name="Rows" type="VBoxContainer" parent="Root/Start/Rows/ChallengeCard" unique_id=931145811]
+[node name="Rows" type="VBoxContainer" parent="Root/Start/Rows/ChallengeCard"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
-[node name="Line" type="HBoxContainer" parent="Root/Start/Rows/ChallengeCard/Rows" unique_id=1335498585]
+[node name="Line" type="HBoxContainer" parent="Root/Start/Rows/ChallengeCard/Rows"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows/Line" unique_id=978710177]
+[node name="Title" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows/Line"]
 layout_mode = 2
+theme_type_variation = &"AccentCaption"
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 18
 text = "SPECIAL CHALLENGE"
 
-[node name="ChallengeState" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows/Line" unique_id=1816202482]
+[node name="ChallengeState" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows/Line"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"Caption"
 text = "TO WIN"
 
-[node name="ChallengeLimit" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows" unique_id=91208849]
+[node name="ChallengeLimit" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 26
 text = "3:05.00 with The Rancher"
 
-[node name="ChallengeGoal" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows" unique_id=225435069]
+[node name="ChallengeGoal" type="Label" parent="Root/Start/Rows/ChallengeCard/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 17
-text = "Finish before the time runs out to open Wyoming."
+theme_type_variation = &"Body"
 autowrap_mode = 2
+text = "Finish before the time runs out to open Wyoming."
 
-[node name="RecordsTitle" type="Label" parent="Root/Start/Rows" unique_id=708236309]
+[node name="RecordsTitle" type="Label" parent="Root/Start/Rows"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 17
+theme_type_variation = &"Caption"
 text = "BEST TIMES"
 
-[node name="StartRecords" type="Label" parent="Root/Start/Rows" unique_id=201183257]
+[node name="StartRecords" type="Label" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/line_spacing = 0
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 19
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_constants/line_spacing = 1
 text = "-:--.--   The Rancher"
 
-[node name="Gap2" type="Control" parent="Root/Start/Rows" unique_id=473046863]
-custom_minimum_size = Vector2(0, 4)
+[node name="Gap2" type="Control" parent="Root/Start/Rows"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
 mouse_filter = 2
 
-[node name="ChallengeButton" type="Button" parent="Root/Start/Rows" unique_id=99222144]
+[node name="ChallengeButton" type="Button" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Primary"
 text = "SPECIAL CHALLENGE"
+icon = ExtResource("4")
 alignment = 0
 
-[node name="StartButton" type="Button" parent="Root/Start/Rows" unique_id=680596858]
+[node name="StartButton" type="Button" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "START STAGE"
+icon = ExtResource("5")
 alignment = 0
 
-[node name="TruckButton" type="Button" parent="Root/Start/Rows" unique_id=51112548]
+[node name="TruckButton" type="Button" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "TRUCK:  THE RANCHER"
+icon = ExtResource("6")
 alignment = 0
 
-[node name="Bottom" type="HBoxContainer" parent="Root/Start/Rows" unique_id=174125378]
+[node name="Bottom" type="HBoxContainer" parent="Root/Start/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="FreeButton" type="Button" parent="Root/Start/Rows/Bottom" unique_id=1777746268]
+[node name="FreeButton" type="Button" parent="Root/Start/Rows/Bottom"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "FREE DRIVE"
+icon = ExtResource("7")
 alignment = 0
 
-[node name="StartMapButton" type="Button" parent="Root/Start/Rows/Bottom" unique_id=1279994871]
+[node name="StartMapButton" type="Button" parent="Root/Start/Rows/Bottom"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "US MAP"
+icon = ExtResource("8")
 alignment = 0
 
-[node name="Gap3" type="Control" parent="Root/Start/Rows" unique_id=1318542945]
+[node name="Note" type="Label" parent="Root/Start/Rows"]
+layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.5, 0.535, 0.57, 1)
+theme_override_font_sizes/font_size = 14
+text = "Stages are fictional. They are not real roads or trails."
+
+[node name="TruckCard" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+visible = false
+custom_minimum_size = Vector2(304, 0)
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -334.0
+offset_top = -246.0
+offset_right = -30.0
+offset_bottom = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"Plate"
+
+[node name="Rows" type="VBoxContainer" parent="Root/TruckCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="TruckName" type="Label" parent="Root/TruckCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "THE RANCHER"
+
+[node name="TopSpeedLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Note" type="Label" parent="Root/Start/Rows" unique_id=1770465343]
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/TopSpeedLine"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.57, 0.5, 1)
-theme_override_font_sizes/font_size = 15
-text = "Stages are fictional. They are not real roads or trails."
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "TOP SPEED"
 
-[node name="Pause" type="PanelContainer" parent="Root" unique_id=2026913109]
+[node name="TopSpeed" type="Label" parent="Root/TruckCard/Rows/TopSpeedLine"]
 unique_name_in_owner = true
-visible = false
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "90 mph"
+
+[node name="TopSpeedBar" type="ProgressBar" parent="Root/TruckCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 3)
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 0.7
+show_percentage = false
+
+[node name="PullLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/PullLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "PULLING AWAY"
+
+[node name="Pull" type="Label" parent="Root/TruckCard/Rows/PullLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "7.3 m/s²"
+
+[node name="PullBar" type="ProgressBar" parent="Root/TruckCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 3)
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 0.7
+show_percentage = false
+
+[node name="BrakesLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/BrakesLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "BRAKES"
+
+[node name="Brakes" type="Label" parent="Root/TruckCard/Rows/BrakesLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "10.5 m/s²"
+
+[node name="BrakesBar" type="ProgressBar" parent="Root/TruckCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 3)
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 0.7
+show_percentage = false
+
+[node name="Gap" type="Control" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+mouse_filter = 2
+
+[node name="TyresLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/TyresLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "TYRES"
+
+[node name="Tyres" type="Label" parent="Root/TruckCard/Rows/TyresLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "37 in"
+
+[node name="DriveLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/DriveLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "DRIVE"
+
+[node name="Drive" type="Label" parent="Root/TruckCard/Rows/DriveLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "2WD / 4WD"
+
+[node name="LocksLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/LocksLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "DIFF LOCKS"
+
+[node name="Locks" type="Label" parent="Root/TruckCard/Rows/LocksLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "FRONT + REAR"
+
+[node name="Pause" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
+visible = false
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -200.0
-offset_right = 250.0
-offset_bottom = 200.0
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Rows" type="VBoxContainer" parent="Root/Pause" unique_id=1894594408]
+[node name="Rows" type="VBoxContainer" parent="Root/Pause"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PauseTitle" type="Label" parent="Root/Pause/Rows" unique_id=1508408890]
+[node name="PauseTitle" type="Label" parent="Root/Pause/Rows"]
 layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 58
+theme_type_variation = &"Display"
 text = "PAUSED"
 
-[node name="Gap" type="Control" parent="Root/Pause/Rows" unique_id=1646534005]
-custom_minimum_size = Vector2(0, 6)
+[node name="Gap" type="Control" parent="Root/Pause/Rows"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 6)
 mouse_filter = 2
 
-[node name="ResumeButton" type="Button" parent="Root/Pause/Rows" unique_id=463281517]
+[node name="ResumeButton" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "CONTINUE"
+icon = ExtResource("9")
 alignment = 0
 
-[node name="PauseRestart" type="Button" parent="Root/Pause/Rows" unique_id=1241078438]
+[node name="PauseRestart" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "RESTART STAGE"
+icon = ExtResource("10")
 alignment = 0
 
-[node name="PauseSound" type="Button" parent="Root/Pause/Rows" unique_id=1187294696]
+[node name="PauseSound" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SOUND"
+icon = ExtResource("11")
 alignment = 0
 
-[node name="PauseMenuButton" type="Button" parent="Root/Pause/Rows" unique_id=430716980]
+[node name="PausePicture" type="Button" parent="Root/Pause/Rows" groups=["picture_quality"]]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GRAPHICS:  AUTO"
+icon = ExtResource("12")
+alignment = 0
+
+[node name="PauseMenuButton" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "STAGE MENU"
+icon = ExtResource("13")
 alignment = 0
 
-[node name="PauseQuit" type="Button" parent="Root/Pause/Rows" unique_id=1341557393]
+[node name="PauseQuit" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT"
+icon = ExtResource("14")
 alignment = 0
 
-[node name="Results" type="PanelContainer" parent="Root" unique_id=845636357]
+[node name="Results" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 8
+visible = false
+theme_override_styles/panel = SubResource("results")
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -200.0
-offset_right = 250.0
-offset_bottom = 200.0
+offset_left = -260.0
+offset_top = -100.0
+offset_right = 260.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("results")
 
-[node name="Rows" type="VBoxContainer" parent="Root/Results" unique_id=536459177]
+[node name="Rows" type="VBoxContainer" parent="Root/Results"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ResultsTitle" type="Label" parent="Root/Results/Rows" unique_id=411506384]
+[node name="ResultsTitle" type="Label" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"Display"
+theme_override_colors/font_color = Color(1, 0.6, 0.24, 1)
+theme_override_font_sizes/font_size = 52
 text = "STAGE COMPLETE"
 
-[node name="ResultsTruck" type="Label" parent="Root/Results/Rows" unique_id=2128953581]
+[node name="ResultsTruck" type="Label" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 17
 text = "The Rancher"
 
-[node name="Gap" type="Control" parent="Root/Results/Rows" unique_id=2024658269]
-custom_minimum_size = Vector2(0, 4)
+[node name="Line" type="HSeparator" parent="Root/Results/Rows"]
 layout_mode = 2
-mouse_filter = 2
 
-[node name="Table" type="GridContainer" parent="Root/Results/Rows" unique_id=403136007]
+[node name="Table" type="GridContainer" parent="Root/Results/Rows"]
 layout_mode = 2
 theme_override_constants/h_separation = 60
-theme_override_constants/v_separation = 2
+theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="DrivingName" type="Label" parent="Root/Results/Rows/Table" unique_id=1013181982]
+[node name="DrivingName" type="Label" parent="Root/Results/Rows/Table"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 text = "Driving time"
 
-[node name="DrivingTime" type="Label" parent="Root/Results/Rows/Table" unique_id=577009164]
+[node name="DrivingTime" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "3:05.12"
 horizontal_alignment = 2
+text = "3:05.12"
 
-[node name="MissedName" type="Label" parent="Root/Results/Rows/Table" unique_id=914568980]
+[node name="MissedName" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 text = "Missed checkpoints:  0"
 
-[node name="MissedTime" type="Label" parent="Root/Results/Rows/Table" unique_id=1312420666]
+[node name="MissedTime" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "+0 s"
 horizontal_alignment = 2
+text = "+0 s"
 
-[node name="ResetsName" type="Label" parent="Root/Results/Rows/Table" unique_id=87744927]
+[node name="ResetsName" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 text = "Resets:  0"
 
-[node name="ResetsTime" type="Label" parent="Root/Results/Rows/Table" unique_id=1752188355]
+[node name="ResetsTime" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "+0 s"
 horizontal_alignment = 2
+text = "+0 s"
 
-[node name="TotalName" type="Label" parent="Root/Results/Rows/Table" unique_id=1228435876]
+[node name="TotalName" type="Label" parent="Root/Results/Rows/Table"]
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 34
+theme_type_variation = &"Figure"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 46
 text = "TOTAL"
 
-[node name="TotalTime" type="Label" parent="Root/Results/Rows/Table" unique_id=1192355381]
+[node name="TotalTime" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Figure"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 46
 size_flags_horizontal = 3
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 34
-text = "3:05.12"
 horizontal_alignment = 2
+text = "3:05.12"
 
-[node name="BeforeName" type="Label" parent="Root/Results/Rows/Table" unique_id=152103518]
+[node name="BeforeName" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.62, 0.655, 0.69, 1)
+theme_override_font_sizes/font_size = 18
 text = "Best before"
 
-[node name="BeforeTime" type="Label" parent="Root/Results/Rows/Table" unique_id=1957678642]
+[node name="BeforeTime" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.62, 0.655, 0.69, 1)
+theme_override_font_sizes/font_size = 18
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
 text = "none"
-horizontal_alignment = 2
 
-[node name="DifferenceName" type="Label" parent="Root/Results/Rows/Table" unique_id=1773112384]
+[node name="DifferenceName" type="Label" parent="Root/Results/Rows/Table"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.62, 0.655, 0.69, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
 
-[node name="Difference" type="Label" parent="Root/Results/Rows/Table" unique_id=1848976033]
+[node name="Difference" type="Label" parent="Root/Results/Rows/Table"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.62, 0.655, 0.69, 1)
+theme_override_font_sizes/font_size = 18
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 22
 horizontal_alignment = 2
+text = ""
 
-[node name="Verdict" type="PanelContainer" parent="Root/Results/Rows" unique_id=177595643]
+[node name="Verdict" type="PanelContainer" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("verdict")
 
-[node name="Rows" type="VBoxContainer" parent="Root/Results/Rows/Verdict" unique_id=581177554]
+[node name="Rows" type="VBoxContainer" parent="Root/Results/Rows/Verdict"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
-[node name="Line" type="HBoxContainer" parent="Root/Results/Rows/Verdict/Rows" unique_id=570582031]
+[node name="Line" type="HBoxContainer" parent="Root/Results/Rows/Verdict/Rows"]
 layout_mode = 2
 
-[node name="LimitName" type="Label" parent="Root/Results/Rows/Verdict/Rows/Line" unique_id=819695405]
+[node name="LimitName" type="Label" parent="Root/Results/Rows/Verdict/Rows/Line"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Caption"
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 17
 text = "Time limit   3:05.00"
 
-[node name="LimitLeft" type="Label" parent="Root/Results/Rows/Verdict/Rows/Line" unique_id=881403112]
+[node name="LimitLeft" type="Label" parent="Root/Results/Rows/Verdict/Rows/Line"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 17
 text = "0:12.30 left"
 
-[node name="VerdictText" type="Label" parent="Root/Results/Rows/Verdict/Rows" unique_id=483545971]
+[node name="VerdictText" type="Label" parent="Root/Results/Rows/Verdict/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 18
-text = "Wyoming is open now."
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
 autowrap_mode = 2
+text = "Wyoming is open now."
 
-[node name="Gap2" type="Control" parent="Root/Results/Rows" unique_id=586232286]
-custom_minimum_size = Vector2(0, 8)
+[node name="Gap2" type="Control" parent="Root/Results/Rows"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 4)
 mouse_filter = 2
 
-[node name="ResultsMapButton" type="Button" parent="Root/Results/Rows" unique_id=26596578]
+[node name="ResultsMapButton" type="Button" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "US MAP"
+icon = ExtResource("8")
 alignment = 0
 
-[node name="AgainButton" type="Button" parent="Root/Results/Rows" unique_id=1693947864]
+[node name="AgainButton" type="Button" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "DRIVE AGAIN"
+icon = ExtResource("10")
 alignment = 0
 
-[node name="ResultsMenuButton" type="Button" parent="Root/Results/Rows" unique_id=982511433]
+[node name="ResultsMenuButton" type="Button" parent="Root/Results/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "STAGE MENU"
+icon = ExtResource("13")
 alignment = 0

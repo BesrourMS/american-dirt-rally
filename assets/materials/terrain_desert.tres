@@ -1,39 +1,15 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://b5bs28o5t68ao"]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
 
-[ext_resource type="Shader" uid="uid://bbq26ldwtxco6" path="res://assets/materials/terrain_desert.gdshader" id="1"]
-[ext_resource type="Texture2D" uid="uid://k1cxtq50f3ao" path="res://assets/textures/grass.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dmpflr7pailfy" path="res://assets/textures/dirt.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://bdfjjt6l7qke5" path="res://assets/textures/dirt_normal.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://hitq28vrgq2h" path="res://assets/textures/grass_normal.png" id="5"]
-[ext_resource type="Texture2D" uid="uid://b6smtao7i7tcp" path="res://assets/textures/ground_patterns.png" id="6"]
-[ext_resource type="Texture2D" uid="uid://br6e8571skqok" path="res://assets/textures/land_california.png" id="7"]
+[ext_resource type="Shader" path="res://assets/materials/terrain_desert.gdshader" id="1"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_colour.webp" id="2"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_normal.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground/macro.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/land_california.png" id="5"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1")
-shader_parameter/grass_texture = ExtResource("2")
-shader_parameter/dirt_texture = ExtResource("3")
-shader_parameter/dirt_normal = ExtResource("4")
-shader_parameter/grass_normal = ExtResource("5")
-shader_parameter/grass_tint = Color(0.92, 0.92, 0.92, 1)
-shader_parameter/dry_tint = Color(1.08, 1.04, 1, 1)
-shader_parameter/dirt_tint = Color(0.88, 0.88, 0.88, 1)
-shader_parameter/damp_tint = Color(0.82, 0.76, 0.69, 1)
-shader_parameter/patterns = ExtResource("6")
-shader_parameter/asphalt_tint = Color(0.36, 0.35, 0.34, 1)
-shader_parameter/line_tint = Color(0.78, 0.6, 0.18, 1)
-shader_parameter/cliff_slope = Vector2(0.62, 0.95)
-shader_parameter/land_map = ExtResource("7")
-shader_parameter/land_size = Vector2(1024, 704)
-shader_parameter/gravel_tint = Color(0.72, 0.585, 0.43, 1)
-shader_parameter/varnish_tint = Color(0.56, 0.425, 0.315, 1)
-shader_parameter/brush_tint = Color(0.4, 0.385, 0.215, 1)
-shader_parameter/lake_tint = Color(0.775, 0.685, 0.575, 1)
-shader_parameter/buff_tint = Color(0.78, 0.655, 0.5, 1)
-shader_parameter/pink_tint = Color(0.7, 0.5, 0.4, 1)
-shader_parameter/green_tint = Color(0.6, 0.565, 0.44, 1)
-shader_parameter/brown_tint = Color(0.565, 0.375, 0.285, 1)
-shader_parameter/granite_tint = Color(0.47, 0.355, 0.275, 1)
-shader_parameter/verbena_tint = Color(0.72, 0.46, 0.62, 1)
-shader_parameter/sunflower_tint = Color(0.86, 0.68, 0.22, 1)
-shader_parameter/layer_tilt = Vector2(0.1, -0.07)
+shader_parameter/ground_colour = ExtResource("2")
+shader_parameter/ground_normal = ExtResource("3")
+shader_parameter/macro = ExtResource("4")
+shader_parameter/land_map = ExtResource("5")

@@ -1,19 +1,25 @@
-[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://b8we8gi16qaos"]
+[gd_resource type="Resource" script_class="Ground" load_steps=5 format=3]
 
-[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
-[ext_resource type="AudioStream" uid="uid://bo2nipwu70hus" path="res://assets/audio/tyres/roll_grass.wav" id="2"]
-[ext_resource type="AudioStream" uid="uid://bsudju2mis873" path="res://assets/audio/tyres/slide_grass.wav" id="3"]
-[ext_resource type="AudioStream" uid="uid://7k0jyf5o3dk7" path="res://assets/audio/tyres/spin.wav" id="4"]
+[ext_resource type="Script" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/roll_grass.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/slide_grass.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/spin.wav" id="4"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Sagebrush"
 grip = 0.77
 drag = 0.21
+give = 0.0
+depth = 0.0
+digging = 0.0
+stickiness = 1.0
 dust = 0.55
 dust_tint = Color(1.02, 0.97, 0.88, 1)
 clod_colour = Color(0.36, 0.3, 0.22, 1)
 stones = 0.5
+splatter = 0.0
 roll_sound = ExtResource("2")
 slide_sound = ExtResource("3")
 spin_sound = ExtResource("4")
+paint = Color(0, 0, 0, 0)

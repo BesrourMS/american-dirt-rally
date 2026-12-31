@@ -28,7 +28,7 @@ void fragment() {
 	vec3 a = texture(ripples, along * vec2(0.22, 0.13) - vec2(0.0, TIME * flow * 0.13)).rgb;
 	vec3 b = texture(ripples, along * vec2(0.37, 0.24) + vec2(0.31, -TIME * flow * 0.20)).rgb;
 	NORMAL_MAP = (a + b) * 0.5;
-	NORMAL_MAP_DEPTH = 0.7 / (1.0 + length(VERTEX) * 0.05);
+	NORMAL_MAP_DEPTH = 0.42 / (1.0 + length(VERTEX) * 0.09);
 	float streaks = texture(foam_pattern, along * vec2(0.30, 0.085) - vec2(0.0, TIME * flow * 0.085)).r;
 	float lace = texture(foam_pattern, along * vec2(0.55, 0.21) - vec2(0.2, TIME * flow * 0.21)).r;
 	// White water where it is steep, and a little along stones and banks.

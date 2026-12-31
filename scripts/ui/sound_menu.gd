@@ -8,7 +8,7 @@ signal closed
 
 const SAVE_AFTER := 0.5  ## Seconds without a change before the settings are written to disk.
 const SAMPLE_GAP := 0.28  ## Shortest time between two samples while a slider is dragged.
-const LIT := Color(1.0, 0.78, 0.22)
+const LIT := UiColours.ACCENT_LETTERS
 
 ## One short sample per group, in the order of SoundSettings.BUSES. Music needs none: it plays.
 @export var samples: Array[AudioStream]

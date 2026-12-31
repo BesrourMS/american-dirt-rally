@@ -1,22 +1,40 @@
-[gd_scene format=3 uid="uid://cy3glrplqhunj"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://bd2p27u1vx0yq" path="res://scripts/vehicles/pickup_truck.gd" id="1"]
+[ext_resource type="Material" path="res://assets/materials/trucks/classic_paint.tres" id="look_classic_paint"]
+[ext_resource type="Material" path="res://assets/materials/trucks/classic_stripe.tres" id="look_classic_stripe"]
+[ext_resource type="Material" path="res://assets/materials/trucks/trim.tres" id="look_trim"]
+[ext_resource type="Material" path="res://assets/materials/trucks/classic_chrome.tres" id="look_classic_chrome"]
+[ext_resource type="Material" path="res://assets/materials/trucks/plate.tres" id="look_plate"]
+[ext_resource type="Material" path="res://assets/materials/trucks/classic_glass.tres" id="look_classic_glass"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rubber.tres" id="look_rubber"]
+[ext_resource type="Material" path="res://assets/materials/trucks/bed.tres" id="look_bed"]
+[ext_resource type="Material" path="res://assets/materials/trucks/chassis.tres" id="look_chassis"]
+[ext_resource type="Material" path="res://assets/materials/trucks/interior.tres" id="look_interior"]
+[ext_resource type="Material" path="res://assets/materials/trucks/classic_seat.tres" id="look_classic_seat"]
+[ext_resource type="Material" path="res://assets/materials/trucks/reflector.tres" id="look_reflector"]
+[ext_resource type="Material" path="res://assets/materials/trucks/lamp_glass.tres" id="look_lamp_glass"]
+[ext_resource type="Material" path="res://assets/materials/trucks/dial.tres" id="look_dial"]
+[ext_resource type="Material" path="res://assets/materials/trucks/mirror.tres" id="look_mirror"]
+[ext_resource type="Material" path="res://assets/materials/trucks/tyre_classic.tres" id="look_tyre_classic"]
+[ext_resource type="Material" path="res://assets/materials/trucks/wheel_steel.tres" id="look_wheel_steel"]
+[ext_resource type="Material" path="res://assets/materials/trucks/wheel_chrome.tres" id="look_wheel_chrome"]
+[ext_resource type="Material" path="res://assets/materials/trucks/hole.tres" id="look_hole"]
+[ext_resource type="Material" path="res://assets/materials/trucks/tread_classic.tres" id="look_tread_classic"]
+[ext_resource type="Script" path="res://scripts/vehicles/pickup_truck.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_classic.tres" id="2"]
-[ext_resource type="ArrayMesh" uid="uid://cf6vh2o6iywx8" path="res://assets/models/truck_boxy.obj" id="3"]
-[ext_resource type="ArrayMesh" uid="uid://dlf8xokyyhqpq" path="res://assets/models/wheel_classic.obj" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://13vc1n3ghgn3" path="res://assets/models/rear_axle.obj" id="5"]
-[ext_resource type="Material" path="res://assets/materials/truck_paint.tres" id="6"]
-[ext_resource type="Material" path="res://assets/materials/truck_stripe.tres" id="7"]
-[ext_resource type="Material" path="res://assets/materials/truck_chrome.tres" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/truck_boxy.obj" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wheel_classic.obj" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rear_axle.obj" id="5"]
 [ext_resource type="Material" path="res://assets/materials/brake_lamp.tres" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/WheelDust.tscn" id="10"]
 [ext_resource type="Material" path="res://assets/materials/headlamp.tres" id="11"]
 [ext_resource type="Material" path="res://assets/materials/marker_lamp.tres" id="12"]
 [ext_resource type="Material" path="res://assets/materials/reverse_lamp.tres" id="13"]
-[ext_resource type="Script" uid="uid://brxtthph8ktni" path="res://scripts/vehicles/skid_marks.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/vehicles/skid_marks.gd" id="14"]
 [ext_resource type="Material" path="res://assets/materials/skid_mark.tres" id="15"]
+
 [ext_resource type="PackedScene" path="res://scenes/vehicles/VehicleAudio.tscn" id="16"]
-[ext_resource type="Script" uid="uid://be0q26l3q474q" path="res://scripts/vehicles/truck_mud.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/vehicles/truck_mud.gd" id="17"]
 
 [sub_resource type="PhysicsMaterial" id="slippery"]
 friction = 0.25
@@ -28,7 +46,7 @@ size = Vector3(1.96, 0.76, 5.3)
 [sub_resource type="BoxShape3D" id="cab"]
 size = Vector3(1.7, 0.7, 1.4)
 
-[node name="PickupTruck" type="RigidBody3D" unique_id=1023062992]
+[node name="PickupTruck" type="RigidBody3D"]
 collision_layer = 2
 collision_mask = 5
 mass = 1700.0
@@ -47,82 +65,137 @@ specs = ExtResource("2")
 brake_lamp = ExtResource("9")
 reverse_lamp = ExtResource("13")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=2020592870]
+[node name="Body" type="MeshInstance3D" parent="."]
 mesh = ExtResource("3")
-surface_material_override/0 = ExtResource("6")
-surface_material_override/1 = ExtResource("7")
-surface_material_override/3 = ExtResource("8")
+surface_material_override/0 = ExtResource("look_classic_paint")
+surface_material_override/1 = ExtResource("look_classic_stripe")
+surface_material_override/2 = ExtResource("look_trim")
+surface_material_override/3 = ExtResource("look_classic_chrome")
+surface_material_override/6 = ExtResource("look_plate")
+surface_material_override/7 = ExtResource("look_classic_glass")
+surface_material_override/8 = ExtResource("look_rubber")
+surface_material_override/9 = ExtResource("look_bed")
+surface_material_override/12 = ExtResource("look_chassis")
+surface_material_override/13 = ExtResource("look_interior")
+surface_material_override/14 = ExtResource("look_classic_seat")
+surface_material_override/15 = ExtResource("look_reflector")
+surface_material_override/16 = ExtResource("look_lamp_glass")
+surface_material_override/17 = ExtResource("look_dial")
+surface_material_override/18 = ExtResource("look_mirror")
 surface_material_override/4 = ExtResource("11")
 surface_material_override/5 = ExtResource("12")
 surface_material_override/10 = ExtResource("9")
 surface_material_override/11 = ExtResource("13")
 script = ExtResource("17")
 
-[node name="RearAxle" type="MeshInstance3D" parent="." unique_id=394105988]
+[node name="LampLeft" type="SpotLight3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, -0.7, 0.99, -2.66)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 5.0
+light_specular = 0.6
+light_volumetric_fog_energy = 0.6
+spot_range = 34.0
+spot_attenuation = 1.1
+spot_angle = 27.0
+spot_angle_attenuation = 1.6
+
+[node name="LampRight" type="SpotLight3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, 0.7, 0.99, -2.66)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 5.0
+light_specular = 0.6
+light_volumetric_fog_energy = 0.6
+spot_range = 34.0
+spot_attenuation = 1.1
+spot_angle = 27.0
+spot_angle_attenuation = 1.6
+
+[node name="RearAxle" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.62)
 mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("look_chassis")
 
-[node name="SkidMarks" type="MultiMeshInstance3D" parent="." unique_id=1505635361]
+[node name="SkidMarks" type="MultiMeshInstance3D" parent="."]
 material_override = ExtResource("15")
 cast_shadow = 0
 script = ExtResource("14")
 
-[node name="ChassisShape" type="CollisionShape3D" parent="." unique_id=461073630]
+[node name="ChassisShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
 shape = SubResource("chassis")
 
-[node name="CabShape" type="CollisionShape3D" parent="." unique_id=403972635]
+[node name="CabShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67, -0.15)
 shape = SubResource("cab")
 
-[node name="Wheels" type="Node3D" parent="." unique_id=1826304312]
+[node name="Wheels" type="Node3D" parent="."]
 
-[node name="FrontLeft" type="RayCast3D" parent="Wheels" unique_id=389024250]
+[node name="FrontLeft" type="RayCast3D" parent="Wheels"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.691, -1.66)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/FrontLeft" unique_id=1444691380 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/FrontLeft" instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontLeft" unique_id=846210638]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontLeft"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.271, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_classic")
+surface_material_override/1 = ExtResource("look_wheel_steel")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_classic")
 
-[node name="FrontRight" type="RayCast3D" parent="Wheels" unique_id=1941808953]
+[node name="FrontRight" type="RayCast3D" parent="Wheels"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.691, -1.66)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/FrontRight" unique_id=85755063 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/FrontRight" instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontRight" unique_id=806707636]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontRight"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.271, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_classic")
+surface_material_override/1 = ExtResource("look_wheel_steel")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_classic")
 
-[node name="RearLeft" type="RayCast3D" parent="Wheels" unique_id=52025901]
+[node name="RearLeft" type="RayCast3D" parent="Wheels"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.691, 1.62)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/RearLeft" unique_id=1345691439 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/RearLeft" instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearLeft" unique_id=1805496192]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearLeft"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.271, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_classic")
+surface_material_override/1 = ExtResource("look_wheel_steel")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_classic")
 
-[node name="RearRight" type="RayCast3D" parent="Wheels" unique_id=1211004142]
+[node name="RearRight" type="RayCast3D" parent="Wheels"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.691, 1.62)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/RearRight" unique_id=661579912 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/RearRight" instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearRight" unique_id=145996013]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearRight"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.271, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_classic")
+surface_material_override/1 = ExtResource("look_wheel_steel")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_classic")
 
-[node name="Audio" parent="." unique_id=2004281051 instance=ExtResource("16")]
+[node name="Audio" parent="." instance=ExtResource("16")]

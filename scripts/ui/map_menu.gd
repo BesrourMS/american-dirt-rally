@@ -8,10 +8,13 @@ signal stage_picked(info: StageInfo)
 signal sound_picked
 signal quit_picked
 
-const NOT_DRIVEN := Color(0.80, 0.75, 0.67)
-const DONE := Color(0.42, 0.90, 0.40)
-const AMBER := Color(1.0, 0.78, 0.22)
+const NOT_DRIVEN := UiColours.MUTED
+const DONE := UiColours.GOOD
+const AMBER := UiColours.ACCENT_LETTERS
+const CLOSED := Color(0.30, 0.32, 0.34)  ## Dims the picture of a region that is not open yet.
 const UNLOCK_AFTER := 0.7  ## Seconds before a newly opened region unlocks, so that it is seen.
+
+@export var pictures: StagePictures
 
 var _regions: Array[RallyRegion]
 var _practice: StageInfo
@@ -158,6 +161,7 @@ func _show_region(region: RallyRegion) -> void:
 		%KeyButton.text = "SHOW %s" % _key_region.title
 	else:
 		%LockedText.text = "You have won the way in."  # It unlocks in a moment.
+	_show_picture(region.stages[0] if region.stages else null, is_locked)
 	_show_stage(region.stages[0] if region.stages and not is_locked else null)
 	_show_challenge(region)
 	for marker in _markers:
@@ -175,10 +179,16 @@ func _show_practice() -> void:
 	%Landscape.text = _practice.description
 	%Later.hide()
 	%Locked.hide()
+	_show_picture(_practice, false)
 	_show_stage(_practice)
 	_show_challenge(null)
 	_drive.focus_neighbor_left = _drive.get_path_to(_practice_button)
 	_drive.focus_neighbor_top = NodePath()
+
+
+func _show_picture(info: StageInfo, is_locked: bool) -> void:
+	%Picture.texture = pictures.of(info)
+	%Picture.modulate = CLOSED if is_locked else Color.WHITE
 
 
 func _show_stage(info: StageInfo) -> void:
@@ -211,11 +221,11 @@ func _show_challenge(region: RallyRegion) -> void:
 	if not _shown:
 		return
 	_times.columns = 3 if challenge else 2
-	_add_times("", "LIMIT" if challenge else "-", "BEST", NOT_DRIVEN, 15)
+	_add_times("", "LIMIT" if challenge else "-", "BEST", NOT_DRIVEN, 14)
 	for truck in _trucks:
 		var limit := challenge.limit_for(truck) if challenge else 0.0
 		var best := _records.best(_shown, truck.display_name)
-		_add_times(truck.display_name, StageResult.clock(limit) if challenge and limit > 0.0 else "-", StageResult.clock(best.total()) if best else "-:--.--", Color.WHITE, 19)
+		_add_times(truck.display_name, StageResult.clock(limit) if challenge and limit > 0.0 else "-", StageResult.clock(best.total()) if best else "-:--.--", Color.WHITE, 18)
 
 
 func _add_times(truck: String, limit: String, best: String, colour: Color, letters: int) -> void:
@@ -223,6 +233,7 @@ func _add_times(truck: String, limit: String, best: String, colour: Color, lette
 		var cell := Label.new()
 		cell.text = text
 		cell.modulate = colour
+		cell.theme_type_variation = &"Times"
 		cell.add_theme_font_size_override("font_size", letters)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if text != truck:

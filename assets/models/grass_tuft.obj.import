@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/grass_tuft.obj-9835a1fb1b9e87289e9e3c0c4a2334
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

@@ -8,7 +8,7 @@ extends Node3D
 
 const FENCE_BAY := 3.0
 const FENCE_GAP := 3.8  ## Metres between the road's edge and the fence.
-const DETAIL_SQUARE := 38.0  ## Size of the squares in which close-up detail comes and goes.
+const DETAIL_SQUARE := 38.0  ## Size of the squares in which full plants stand, close to the camera.
 const TAKEN_CELL := 2.0  ## Size of the squares used to keep props from overlapping.
 
 @export var plants: Array[PlantKind] = []
@@ -16,6 +16,8 @@ const TAKEN_CELL := 2.0  ## Size of the squares used to keep props from overlapp
 
 @export_group("Rocks")
 @export var rock_mesh: Mesh
+## Empty = the same as for the props.
+@export var rock_material: Material
 @export var rock_count := 170
 
 @export_group("Farms and fences")
@@ -109,7 +111,7 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 	# Small squares cut off neatly at the view distance; big ones save draw calls.
 	var square := 76.0 if kind.view_distance == 0.0 else clampf(kind.view_distance * 0.6, 40.0, 76.0)
 	var squares := {}
-	var details := {}  # The same plants in smaller squares, for detail that is only drawn up close.
+	var details := {}  # The same plants in smaller squares: the full ones, only drawn up close.
 	var trunks: Array[Transform3D] = []
 	var first := Vector2i.ZERO
 	var last := Vector2i(Vector2(_stage.size) / kind.spacing)
@@ -150,7 +152,7 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 				squares[key] = [[], []]
 			squares[key][0].append(place)
 			squares[key][1].append(kind.tint_a.lerp(kind.tint_b, rng.randf()))
-			if kind.keeps_far_mesh:
+			if kind.far_mesh:
 				var detail_key := Vector2i(floori(x / DETAIL_SQUARE), floori(z / DETAIL_SQUARE))
 				if not details.has(detail_key):
 					details[detail_key] = [[], []]
@@ -162,24 +164,17 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 
 	var shadows := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind.casts_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for key: Vector2i in squares:
-		var places: Array = squares[key][0]
-		var tints: Array = squares[key][1]
-		if kind.keeps_far_mesh:
-			_add_instances(kind.far_mesh, places, kind.material, tints).cast_shadow = shadows
-			continue
-		var near := _add_instances(kind.mesh, places, kind.material, tints)
-		near.cast_shadow = shadows
-		near.visibility_range_end = kind.view_distance
-		if kind.far_mesh:
-			near.visibility_range_end = kind.detail_distance
-			var far := _add_instances(kind.far_mesh, places, kind.material, tints)
-			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			far.visibility_range_begin = kind.detail_distance
-			far.visibility_range_end = kind.view_distance
+		var group := _add_instances(kind.far_mesh if kind.far_mesh else kind.mesh, squares[key][0], kind.material, squares[key][1])
+		group.cast_shadow = shadows
+		group.visibility_range_end = kind.view_distance
+		if kind.far_mesh and not kind.keeps_far_mesh:
+			group.set_instance_shader_parameter(&"far_from", kind.detail_distance)
 	for key: Vector2i in details:
 		var detail := _add_instances(kind.mesh, details[key][0], kind.material, details[key][1])
-		detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		detail.visibility_range_end = kind.detail_distance
+		detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if kind.keeps_far_mesh else shadows
+		# The shader swaps plant by plant, at `detail_distance`. A square is left out once it is all beyond that.
+		detail.visibility_range_end = kind.detail_distance + DETAIL_SQUARE * 0.75 + 10.0
+		detail.set_instance_shader_parameter(&"near_until", kind.detail_distance)
 	if not trunks.is_empty():
 		var trunk := CylinderShape3D.new()
 		trunk.radius = kind.trunk_radius
@@ -225,7 +220,7 @@ func _scatter_rocks() -> void:
 		placements.append(Transform3D(turn.scaled(Vector3.ONE * rock_scale), spot))
 		if rock_scale > 0.5:
 			solid.append(Transform3D(Basis.from_scale(Vector3.ONE * rock_scale), spot - Vector3.UP * rock_scale * 0.1))
-	_add_instances(rock_mesh, placements, prop_material).visibility_range_end = 0.0
+	_add_instances(rock_mesh, placements, rock_material if rock_material else prop_material).visibility_range_end = 0.0
 	var ball := SphereShape3D.new()
 	ball.radius = 0.78
 	_parent.add_child(SolidBody.create("Rocks", ball, solid, 0.3, SolidBody.LAYER_PROPS), true)

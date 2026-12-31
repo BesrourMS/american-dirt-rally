@@ -1,8 +1,14 @@
-[gd_resource type="AudioBusLayout" format=3 uid="uid://c4cbhvne1kpnk"]
+[gd_resource type="AudioBusLayout" load_steps=11 format=3]
 
 [sub_resource type="AudioEffectHardLimiter" id="limiter"]
 resource_name = "HardLimiter"
 ceiling_db = -0.5
+
+[sub_resource type="AudioEffectPanner" id="pan_Exhaust"]
+resource_name = "Panner"
+
+[sub_resource type="AudioEffectPanner" id="pan_Hood"]
+resource_name = "Panner"
 
 [sub_resource type="AudioEffectPanner" id="pan_FrontTyres"]
 resource_name = "Panner"
@@ -22,16 +28,16 @@ resource_name = "Panner"
 [sub_resource type="AudioEffectPanner" id="pan_Water"]
 resource_name = "Panner"
 
-[sub_resource type="AudioEffectPanner" id="pan_Exhaust"]
-resource_name = "Panner"
-
-[sub_resource type="AudioEffectPanner" id="pan_Hood"]
-resource_name = "Panner"
-
 [sub_resource type="AudioEffectPanner" id="pan_Gearbox"]
 resource_name = "Panner"
 
 [resource]
+bus/0/name = &"Master"
+bus/0/solo = false
+bus/0/mute = false
+bus/0/bypass_fx = false
+bus/0/volume_db = 0.0
+bus/0/send = &""
 bus/0/effect/0/effect = SubResource("limiter")
 bus/0/effect/0/enabled = true
 bus/1/name = &"Engine"

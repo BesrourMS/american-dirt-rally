@@ -3,10 +3,10 @@ extends CanvasLayer
 ## Display of a timed run: clock, checkpoints, penalties, the countdown, and the difference to
 ## the best time at every checkpoint. In a special challenge also the time that is left.
 
-const FASTER := Color(0.42, 0.90, 0.40)
-const SLOWER := Color(1.0, 0.42, 0.30)
-const AMBER := Color(1.0, 0.78, 0.22)
-const CALM := Color(0.96, 0.92, 0.85)
+const FASTER := UiColours.GOOD
+const SLOWER := UiColours.BAD
+const AMBER := UiColours.WARN
+const CALM := UiColours.TEXT
 const HURRY_FROM := 30.0  ## Seconds left from where the time turns amber,
 const ALARM_FROM := 10.0  ## and red, with a beat every second.
 
@@ -21,6 +21,7 @@ var _limit_colour := CALM
 @onready var _clock: Label = %Clock
 @onready var _penalty: Label = %Penalty
 @onready var _checkpoint: Label = %Checkpoint
+@onready var _gate_bar: ProgressBar = %GateBar
 @onready var _distance: Label = %Distance
 @onready var _best_time: Label = %BestTime
 @onready var _split_plate: Control = %SplitPlate
@@ -93,6 +94,7 @@ func _process(_delta: float) -> void:
 	_penalty.visible = result.penalty() > 0.0
 	_penalty.text = "+%d s PENALTY" % roundi(result.penalty())
 	_checkpoint.text = "CHECKPOINT  %d / %d" % [mini(_run.next_gate, _gate_count), _gate_count]
+	_gate_bar.value = _run.next_gate / float(maxi(_gate_count, 1))
 	var is_last := _run.next_gate >= _gate_count
 	_distance.text = "%s  %d m" % ["FINISH" if is_last else "NEXT", ceili(_run.metres_to_checkpoint() / 10.0) * 10]
 	_warning.visible = not _run.is_finished and (_run.is_lost or _run.is_wrong_way)

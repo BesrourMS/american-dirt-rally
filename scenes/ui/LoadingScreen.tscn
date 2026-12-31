@@ -1,39 +1,28 @@
-[gd_scene format=3 uid="uid://bahh3rabj11yk"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://c63ylio0rp1vf" path="res://scripts/ui/loading_screen.gd" id="1"]
-[ext_resource type="Theme" uid="uid://cbgdw3qd613q0" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Resource" path="res://assets/ui/stage_pictures.tres" id="3"]
 
-[sub_resource type="FontVariation" id="number"]
-variation_embolden = 1.1
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+[sub_resource type="Gradient" id="from_below_stops"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.047, 0.059, 0.071, 0, 0.047, 0.059, 0.071, 0.3, 0.047, 0.059, 0.071, 0.95)
 
-[sub_resource type="FontVariation" id="bold"]
-variation_embolden = 0.6
+[sub_resource type="GradientTexture2D" id="from_below"]
+gradient = SubResource("from_below_stops")
+width = 8
+height = 128
+fill = 0
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
 
-[sub_resource type="StyleBoxFlat" id="track"]
-bg_color = Color(1, 1, 1, 0.12)
-skew = Vector2(0.5, 0)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-corner_detail = 6
-
-[sub_resource type="StyleBoxFlat" id="fill"]
-bg_color = Color(0.95, 0.65, 0.16, 1)
-skew = Vector2(0.5, 0)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-corner_detail = 6
-
-[node name="LoadingScreen" type="CanvasLayer" unique_id=1961464042]
+[node name="LoadingScreen" type="CanvasLayer"]
 process_mode = 3
 layer = 5
 script = ExtResource("1")
+pictures = ExtResource("3")
 
-[node name="Root" type="Control" parent="." unique_id=903753195]
+[node name="Root" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,63 +31,86 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2")
 
-[node name="Back" type="ColorRect" parent="Root" unique_id=1282080263]
+[node name="Back" type="ColorRect" parent="Root"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.09, 0.075, 0.06, 1)
+color = Color(0.047, 0.059, 0.071, 1)
 
-[node name="Rows" type="VBoxContainer" parent="Root" unique_id=1317885157]
+[node name="Picture" type="TextureRect" parent="Root"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 110.0
-offset_top = -130.0
-offset_right = -110.0
-offset_bottom = 130.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Title" type="Label" parent="Root/Rows" unique_id=1810317359]
+[node name="Shade" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("from_below")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -240.0
+offset_right = -60.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Title" type="Label" parent="Root/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 68
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 92
 text = "LOST LODE PASS"
 
-[node name="Summary" type="Label" parent="Root/Rows" unique_id=1224797723]
+[node name="Summary" type="Label" parent="Root/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 22
 text = "2.4 km"
 
-[node name="Description" type="Label" parent="Root/Rows" unique_id=943803937]
+[node name="Description" type="Label" parent="Root/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 20
-text = "Over the pass."
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 19
 autowrap_mode = 2
+text = "Over the pass."
 
-[node name="Gap1" type="Control" parent="Root/Rows" unique_id=198396880]
-custom_minimum_size = Vector2(0, 14)
+[node name="Gap1" type="Control" parent="Root/Rows"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 16)
 mouse_filter = 2
 
-[node name="Bar" type="ProgressBar" parent="Root/Rows" unique_id=814413781]
+[node name="Bar" type="ProgressBar" parent="Root/Rows"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
-theme_override_styles/background = SubResource("track")
-theme_override_styles/fill = SubResource("fill")
+custom_minimum_size = Vector2(0, 4)
+mouse_filter = 2
 max_value = 1.0
 step = 0.001
 show_percentage = false

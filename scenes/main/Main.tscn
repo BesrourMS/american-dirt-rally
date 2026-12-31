@@ -1,67 +1,137 @@
-[gd_scene format=3 uid="uid://c03h2bd58hiom"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://clr0ushl8nnyb" path="res://scripts/gameplay/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/gameplay/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/Rancher.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="3"]
-[ext_resource type="Script" uid="uid://dsa0wnwccobhn" path="res://scripts/vehicles/chase_camera.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/vehicles/chase_camera.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/RacingHUD.tscn" id="5"]
-[ext_resource type="Script" uid="uid://druqsua5q7jmn" path="res://scripts/gameplay/trail_guide.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/gameplay/trail_guide.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/rally/RallyDirector.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/StageHUD.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/ui/StageMenus.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MapMenu.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LoadingScreen.tscn" id="11"]
-[ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/rally/rally_region.gd" id="12"]
 [ext_resource type="Resource" path="res://assets/regions/colorado.tres" id="13"]
 [ext_resource type="Resource" path="res://assets/regions/wyoming.tres" id="14"]
 [ext_resource type="Resource" path="res://assets/regions/texas.tres" id="15"]
 [ext_resource type="Resource" path="res://assets/regions/california.tres" id="16"]
 [ext_resource type="Resource" path="res://assets/regions/florida.tres" id="17"]
 [ext_resource type="Resource" path="res://assets/stages/pine_hollow.tres" id="18"]
-[ext_resource type="PackedScene" path="res://scenes/ui/SoundMenu.tscn" id="19"]
-[ext_resource type="Script" uid="uid://20fdjrf5rxoy" path="res://scripts/audio/music.gd" id="20"]
-[ext_resource type="AudioStream" uid="uid://dr02awxnrdf65" path="res://assets/audio/music/dirt_road_riff.ogg" id="21"]
-[ext_resource type="AudioStream" uid="uid://djnbq5umdrnnc" path="res://assets/audio/music/tailgate.ogg" id="22"]
-[ext_resource type="PackedScene" uid="uid://bvrgvs4lkdpcw" path="res://scenes/intro/Intro.tscn" id="23"]
 
-[node name="Main" type="Node3D" unique_id=438551038]
+[ext_resource type="PackedScene" path="res://scenes/ui/SoundMenu.tscn" id="19"]
+[ext_resource type="Script" path="res://scripts/audio/music.gd" id="20"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/dirt_road_riff.ogg" id="21"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/tailgate.ogg" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/intro/Intro.tscn" id="23"]
+
+[ext_resource type="Script" path="res://scripts/ui/picture_quality.gd" id="picture"]
+
+[sub_resource type="Gradient" id="drift"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="drift_texture"]
+gradient = SubResource("drift")
+
+[sub_resource type="ParticleProcessMaterial" id="mote_motion"]
+emission_shape = 3
+emission_box_extents = Vector3(16, 5, 16)
+direction = Vector3(1, 0.1, 0.2)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.9
+gravity = Vector3(0, -0.05, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.15
+scale_min = 0.5
+scale_max = 1.6
+color = Color(0.86, 0.8, 0.68, 0.55)
+color_ramp = SubResource("drift_texture")
+
+[sub_resource type="StandardMaterial3D" id="mote_look"]
+transparency = 1
+shading_mode = 1
+diffuse_mode = 1
+vertex_color_use_as_albedo = true
+roughness = 1.0
+metallic_specular = 0.0
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+distance_fade_mode = 1
+distance_fade_min_distance = 0.6
+distance_fade_max_distance = 2.5
+
+[sub_resource type="SphereMesh" id="mote"]
+material = SubResource("mote_look")
+radius = 0.005
+height = 0.01
+radial_segments = 4
+rings = 2
+
+[node name="Main" type="Node3D"]
 process_mode = 3
 script = ExtResource("1")
 trucks = Array[PackedScene]([ExtResource("2"), ExtResource("3")])
-intro = ExtResource("23")
 regions = Array[ExtResource("12")]([ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17")])
 practice = ExtResource("18")
+intro = ExtResource("23")
 
-[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1487740828]
+[node name="ChaseCamera" type="Camera3D" parent="."]
 process_mode = 1
 current = true
-fov = 62.0
+fov = 54.0
 near = 0.1
-far = 1800.0
+far = 4600.0
 script = ExtResource("4")
+distance = 7.3
+height = 2.3
+look_height = 1.42
+speed_distance = 1.1
+base_fov = 54.0
+top_speed_fov = 74.0
 
-[node name="RacingHUD" parent="." unique_id=1803923227 instance=ExtResource("5")]
+[node name="Motes" type="GPUParticles3D" parent="ChaseCamera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+cast_shadow = 0
+amount = 260
+lifetime = 7.0
+preprocess = 5.0
+visibility_aabb = AABB(-40, -20, -40, 80, 40, 80)
+process_material = SubResource("mote_motion")
+draw_pass_1 = SubResource("mote")
+
+[node name="RacingHUD" parent="." instance=ExtResource("5")]
 visible = false
 
-[node name="TrailGuide" type="Node" parent="." unique_id=923475217]
+[node name="TrailGuide" type="Node" parent="."]
 process_mode = 1
 script = ExtResource("6")
 
-[node name="RallyDirector" parent="." unique_id=1290585480 instance=ExtResource("7")]
+[node name="RallyDirector" parent="." instance=ExtResource("7")]
 process_mode = 1
 
-[node name="StageHUD" parent="." unique_id=272582216 instance=ExtResource("8")]
+[node name="StageHUD" parent="." instance=ExtResource("8")]
 process_mode = 1
 
-[node name="StageMenus" parent="." unique_id=855555963 instance=ExtResource("9")]
+[node name="StageMenus" parent="." instance=ExtResource("9")]
 
-[node name="MapMenu" parent="." unique_id=1731811278 instance=ExtResource("10")]
+[node name="MapMenu" parent="." instance=ExtResource("10")]
 
-[node name="LoadingScreen" parent="." unique_id=1064682774 instance=ExtResource("11")]
+[node name="LoadingScreen" parent="." instance=ExtResource("11")]
 
-[node name="SoundMenu" parent="." unique_id=1971247977 instance=ExtResource("19")]
+[node name="SoundMenu" parent="." instance=ExtResource("19")]
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=874117954]
+[node name="PictureQuality" type="Node" parent="."]
+script = ExtResource("picture")
+process_mode = 3
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
 bus = &"Music"
 script = ExtResource("20")
 opening = ExtResource("21")

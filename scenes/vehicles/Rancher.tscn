@@ -1,16 +1,29 @@
-[gd_scene format=3 uid="uid://dueivu7wfyy57"]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://cy3glrplqhunj" path="res://scenes/vehicles/PickupTruck.tscn" id="1"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_paint.tres" id="look_rancher_paint"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_steel.tres" id="look_rancher_steel"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_trim.tres" id="look_rancher_trim"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_bright.tres" id="look_rancher_bright"]
+[ext_resource type="Material" path="res://assets/materials/trucks/plate.tres" id="look_plate"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_glass.tres" id="look_rancher_glass"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rubber.tres" id="look_rubber"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_bed.tres" id="look_rancher_bed"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_chassis.tres" id="look_rancher_chassis"]
+[ext_resource type="Material" path="res://assets/materials/trucks/interior.tres" id="look_interior"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rancher_seat.tres" id="look_rancher_seat"]
+[ext_resource type="Material" path="res://assets/materials/trucks/reflector.tres" id="look_reflector"]
+[ext_resource type="Material" path="res://assets/materials/trucks/lamp_glass.tres" id="look_lamp_glass"]
+[ext_resource type="Material" path="res://assets/materials/trucks/dial.tres" id="look_dial"]
+[ext_resource type="Material" path="res://assets/materials/trucks/mirror.tres" id="look_mirror"]
+[ext_resource type="Material" path="res://assets/materials/trucks/tyre_rancher.tres" id="look_tyre_rancher"]
+[ext_resource type="Material" path="res://assets/materials/trucks/wheel_dark.tres" id="look_wheel_dark"]
+[ext_resource type="Material" path="res://assets/materials/trucks/wheel_chrome.tres" id="look_wheel_chrome"]
+[ext_resource type="Material" path="res://assets/materials/trucks/hole.tres" id="look_hole"]
+[ext_resource type="Material" path="res://assets/materials/trucks/tread_rancher.tres" id="look_tread_rancher"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="1"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_rancher.tres" id="2"]
-[ext_resource type="ArrayMesh" uid="uid://dbmetqn5djdnv" path="res://assets/models/truck_rancher.obj" id="3"]
-[ext_resource type="ArrayMesh" uid="uid://c8njsp4fp5kt2" path="res://assets/models/wheel_rancher.obj" id="4"]
-[ext_resource type="Material" path="res://assets/materials/rancher_paint.tres" id="5"]
-[ext_resource type="Material" path="res://assets/materials/rancher_steel.tres" id="6"]
-[ext_resource type="Material" path="res://assets/materials/rancher_trim.tres" id="7"]
-[ext_resource type="Material" path="res://assets/materials/rancher_glass.tres" id="8"]
-[ext_resource type="Material" path="res://assets/materials/rancher_rubber.tres" id="9"]
-[ext_resource type="Material" path="res://assets/materials/rancher_bright.tres" id="10"]
-[ext_resource type="Material" path="res://assets/materials/rancher_seat.tres" id="11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/truck_rancher.obj" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wheel_rancher.obj" id="4"]
 
 [sub_resource type="BoxShape3D" id="chassis"]
 size = Vector3(1.94, 0.88, 4.86)
@@ -18,61 +31,95 @@ size = Vector3(1.94, 0.88, 4.86)
 [sub_resource type="BoxShape3D" id="cab"]
 size = Vector3(1.66, 0.68, 1.2)
 
-[node name="PickupTruck" unique_id=1603297083 instance=ExtResource("1")]
+[node name="PickupTruck" instance=ExtResource("1")]
 mass = 1650.0
 center_of_mass = Vector3(0, 0.6, -0.05)
 inertia = Vector3(3250, 3450, 820)
 specs = ExtResource("2")
 
-[node name="Body" parent="." index="0" unique_id=2020592870]
+[node name="Body" parent="." index="0"]
 mesh = ExtResource("3")
-surface_material_override/0 = ExtResource("5")
-surface_material_override/1 = ExtResource("6")
-surface_material_override/2 = ExtResource("7")
-surface_material_override/3 = ExtResource("10")
-surface_material_override/7 = ExtResource("8")
-surface_material_override/8 = ExtResource("9")
-surface_material_override/9 = ExtResource("11")
+surface_material_override/0 = ExtResource("look_rancher_paint")
+surface_material_override/1 = ExtResource("look_rancher_steel")
+surface_material_override/2 = ExtResource("look_rancher_trim")
+surface_material_override/3 = ExtResource("look_rancher_bright")
+surface_material_override/6 = ExtResource("look_plate")
+surface_material_override/7 = ExtResource("look_rancher_glass")
+surface_material_override/8 = ExtResource("look_rubber")
+surface_material_override/9 = ExtResource("look_rancher_bed")
+surface_material_override/12 = ExtResource("look_rancher_chassis")
+surface_material_override/13 = ExtResource("look_interior")
+surface_material_override/14 = ExtResource("look_rancher_seat")
+surface_material_override/15 = ExtResource("look_reflector")
+surface_material_override/16 = ExtResource("look_lamp_glass")
+surface_material_override/17 = ExtResource("look_dial")
+surface_material_override/18 = ExtResource("look_mirror")
 
-[node name="RearAxle" parent="." index="1" unique_id=394105988]
+[node name="LampLeft" parent="Body" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, -0.674, 1.19, -2.28)
+
+[node name="LampRight" parent="Body" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, 0.674, 1.19, -2.28)
+
+[node name="RearAxle" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 1.425)
 
-[node name="ChassisShape" parent="." index="3" unique_id=461073630]
+[node name="ChassisShape" parent="." index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0.02)
 shape = SubResource("chassis")
 
-[node name="CabShape" parent="." index="4" unique_id=403972635]
+[node name="CabShape" parent="." index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, -0.16)
 shape = SubResource("cab")
 
-[node name="FrontLeft" parent="Wheels" parent_id_path=PackedInt32Array(1826304312) index="0" unique_id=389024250]
+[node name="FrontLeft" parent="Wheels" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.761, -1.425)
 target_position = Vector3(0, -0.89, 0)
 
-[node name="Mesh" parent="Wheels/FrontLeft" index="1" unique_id=846210638]
+[node name="Mesh" parent="Wheels/FrontLeft" index="1"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.291, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_rancher")
+surface_material_override/1 = ExtResource("look_wheel_dark")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_rancher")
 
-[node name="FrontRight" parent="Wheels" parent_id_path=PackedInt32Array(1826304312) index="1" unique_id=1941808953]
+[node name="FrontRight" parent="Wheels" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.761, -1.425)
 target_position = Vector3(0, -0.89, 0)
 
-[node name="Mesh" parent="Wheels/FrontRight" index="1" unique_id=806707636]
+[node name="Mesh" parent="Wheels/FrontRight" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.291, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_rancher")
+surface_material_override/1 = ExtResource("look_wheel_dark")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_rancher")
 
-[node name="RearLeft" parent="Wheels" parent_id_path=PackedInt32Array(1826304312) index="2" unique_id=52025901]
+[node name="RearLeft" parent="Wheels" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.761, 1.425)
 target_position = Vector3(0, -0.89, 0)
 
-[node name="Mesh" parent="Wheels/RearLeft" index="1" unique_id=1805496192]
+[node name="Mesh" parent="Wheels/RearLeft" index="1"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.291, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_rancher")
+surface_material_override/1 = ExtResource("look_wheel_dark")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_rancher")
 
-[node name="RearRight" parent="Wheels" parent_id_path=PackedInt32Array(1826304312) index="3" unique_id=1211004142]
+[node name="RearRight" parent="Wheels" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.761, 1.425)
 target_position = Vector3(0, -0.89, 0)
 
-[node name="Mesh" parent="Wheels/RearRight" index="1" unique_id=145996013]
+[node name="Mesh" parent="Wheels/RearRight" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.291, 0)
 mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("look_tyre_rancher")
+surface_material_override/1 = ExtResource("look_wheel_dark")
+surface_material_override/2 = ExtResource("look_wheel_chrome")
+surface_material_override/3 = ExtResource("look_hole")
+surface_material_override/4 = ExtResource("look_tread_rancher")

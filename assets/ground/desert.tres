@@ -1,21 +1,27 @@
-[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://da5prcd04d7ss"]
+[gd_resource type="Resource" script_class="Ground" load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
-[ext_resource type="AudioStream" uid="uid://pqd021xwx5vn" path="res://assets/audio/tyres/roll_gravel.wav" id="2"]
-[ext_resource type="AudioStream" uid="uid://vlqinkb7wyoc" path="res://assets/audio/tyres/crunch_gravel.wav" id="3"]
-[ext_resource type="AudioStream" uid="uid://cbdxcfvvfuqex" path="res://assets/audio/tyres/slide_gravel.wav" id="4"]
-[ext_resource type="AudioStream" uid="uid://7k0jyf5o3dk7" path="res://assets/audio/tyres/spin.wav" id="5"]
+[ext_resource type="Script" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/roll_gravel.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/crunch_gravel.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/slide_gravel.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/spin.wav" id="5"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Desert floor"
 grip = 0.8
 drag = 0.15
+give = 0.0
+depth = 0.0
+digging = 0.0
+stickiness = 1.0
 dust = 0.9
 dust_tint = Color(1.1, 0.95, 0.78, 1)
 clod_colour = Color(0.58, 0.46, 0.33, 1)
 stones = 0.7
+splatter = 0.0
 roll_sound = ExtResource("2")
 crunch_sound = ExtResource("3")
 slide_sound = ExtResource("4")
 spin_sound = ExtResource("5")
+paint = Color(0, 0, 0, 0)

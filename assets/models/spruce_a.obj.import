@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/spruce_a.obj-8ed821c854bd51269947f55e0396baea
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

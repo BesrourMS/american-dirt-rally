@@ -1,17 +1,17 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://cppegq7iy33st"]
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
 
-[ext_resource type="Shader" uid="uid://btfhyytny6orw" path="res://assets/materials/stream.gdshader" id="1"]
-[ext_resource type="Texture2D" uid="uid://br33k3sq6uewi" path="res://assets/textures/water_normal.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://b6smtao7i7tcp" path="res://assets/textures/ground_patterns.png" id="3"]
+[ext_resource type="Shader" path="res://assets/materials/stream.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/water_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground_patterns.png" id="3"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1")
 shader_parameter/ripples = ExtResource("2")
 shader_parameter/foam_pattern = ExtResource("3")
-shader_parameter/shallow = Color(0.47, 0.27, 0.175, 1)
-shader_parameter/deep = Color(0.36, 0.19, 0.12, 1)
+shader_parameter/shallow = Color(0.37, 0.215, 0.145, 1)
+shader_parameter/deep = Color(0.25, 0.135, 0.09, 1)
 shader_parameter/speed = 0.8
 shader_parameter/white_water = 0.12
 shader_parameter/clearness = 0.5
-shader_parameter/dullness = 0.42
+shader_parameter/dullness = 0.1

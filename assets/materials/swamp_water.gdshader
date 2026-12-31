@@ -7,7 +7,8 @@ shader_type spatial;
 render_mode unshaded, shadows_disabled, fog_disabled, depth_draw_never;
 
 uniform sampler2D ripples : hint_normal, repeat_enable, filter_linear_mipmap;
-uniform sampler2D sky : source_color, repeat_enable, filter_linear;
+uniform sampler2D air : repeat_enable, filter_linear; // The two pictures of the sky, see sky.gdshader.
+uniform sampler2D clouds : repeat_enable, filter_linear;
 uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D depths : hint_depth_texture, repeat_disable, filter_nearest;
 uniform vec3 tea : source_color = vec3(0.088, 0.066, 0.036); // Coloured by the leaves that rot in it.
@@ -15,12 +16,13 @@ uniform float clearness = 0.55; // Metres one can look into it.
 uniform float roughness = 0.05; // How much the ripples tilt it.
 uniform float overgrown = 0.34; // Seen from afar, sedges hide water that is shallower than this.
 uniform float screen_scale = 1.0; // Set by Floodwater: older versions of Godot store the picture darker.
-uniform float sky_energy = 1.0;
+uniform float sky_energy = 3.0;
 uniform vec3 sun_way = vec3(0.5, 0.5, 0.5);
 uniform vec3 sun_colour : source_color = vec3(1.0, 0.85, 0.65);
 
 const int STEPS = 16;
 const float LONGEST = 160.0; // Metres a ray is followed.
+const float SKY = 4000.0; // What is farther away than this is the sky.
 
 varying vec2 place;
 
@@ -36,6 +38,13 @@ vec3 seen_at(vec2 uv, float depth, mat4 from_screen) {
 	vec4 spot = from_screen * vec4(uv * 2.0 - 1.0, depth, 1.0);
 #endif
 	return spot.xyz / spot.w;
+}
+
+vec3 sky_at(vec3 way) {
+	float around = atan(way.x, -way.z) / TAU;
+	float rise = asin(clamp(abs(way.y), 0.0, 1.0)) / (PI * 0.5);
+	vec4 cloud = textureLod(clouds, vec2(around, clamp(1.0 - pow(rise, 0.6), 0.001, 0.999)), 0.0);
+	return (textureLod(air, vec2(around, 0.5 - 0.5 * sqrt(rise)), 0.0).rgb * (1.0 - cloud.a) + cloud.rgb * cloud.rgb * 4.0) * sky_energy;
 }
 
 vec2 on_screen(vec3 spot, mat4 to_screen) {
@@ -61,8 +70,8 @@ void fragment() {
 
 	// The mirror image.
 	vec3 world_way = (INV_VIEW_MATRIX * vec4(way, 0.0)).xyz;
-	vec3 mirror = textureLod(sky, vec2(atan(world_way.x, -world_way.z) / TAU, acos(clamp(abs(world_way.y), 0.0, 1.0)) / PI), 0.0).rgb * sky_energy;
-	mirror += sun_colour * 6.0 * pow(max(dot(world_way, normalize(sun_way)), 0.0), 900.0);
+	vec3 mirror = sky_at(world_way);
+	mirror += sun_colour * 14.0 * pow(max(dot(world_way, normalize(sun_way)), 0.0), 900.0);
 	float before = 0.0;
 	float reach = 0.35 + away * 0.012;
 	vec2 found = vec2(-1.0);
@@ -106,7 +115,8 @@ void fragment() {
 			found = uv;
 		}
 	}
-	if (found.x >= 0.0) {
+	// The sky itself is not on this picture yet: it is looked up in its own.
+	if (found.x >= 0.0 && -seen_at(found, textureLod(depths, found, 0.0).r, INV_PROJECTION_MATRIX).z < SKY) {
 		vec2 rim = smoothstep(vec2(0.0), vec2(0.07), found) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - found);
 		mirror = mix(mirror, textureLod(screen, found, 0.0).rgb * screen_scale, rim.x * rim.y);
 	}

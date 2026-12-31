@@ -1,40 +1,58 @@
-[gd_scene format=3 uid="uid://i6c28ooxw6i7"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://b5q4nr74e2yx3" path="res://scripts/ui/map_menu.gd" id="1"]
-[ext_resource type="Theme" uid="uid://cbgdw3qd613q0" path="res://assets/ui/menu_theme.tres" id="2"]
-[ext_resource type="Script" uid="uid://sp8digaynx74" path="res://scripts/ui/us_map.gd" id="3"]
-[ext_resource type="Texture2D" uid="uid://ce5wa8g6lj7kg" path="res://assets/maps/us_relief.png" id="4"]
-[ext_resource type="Resource" path="res://assets/maps/us_states.tres" id="5"]
-[ext_resource type="Script" uid="uid://3de14ylk5ovl" path="res://scripts/audio/interface_audio.gd" id="6"]
-[ext_resource type="AudioStream" uid="uid://bg83x6gvjucok" path="res://assets/audio/interface/unlock.wav" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/map_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Resource" path="res://assets/ui/stage_pictures.tres" id="3"]
+[ext_resource type="Material" path="res://assets/ui/map_water.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameLogo.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/us_map.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/maps/us_relief.png" id="7"]
+[ext_resource type="Resource" path="res://assets/maps/us_states.tres" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/lock.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/map.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/cone.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="15"]
+[ext_resource type="Script" path="res://scripts/audio/interface_audio.gd" id="16"]
+[ext_resource type="AudioStream" path="res://assets/audio/interface/unlock.wav" id="17"]
 
-[sub_resource type="FontVariation" id="number"]
-variation_embolden = 1.1
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+[sub_resource type="Gradient" id="over_picture_stops"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.047, 0.059, 0.071, 0.05, 0.047, 0.059, 0.071, 0.28, 0.047, 0.059, 0.071, 0.96)
 
-[sub_resource type="StyleBoxFlat" id="card_edge"]
-content_margin_left = 32.0
-content_margin_top = 20.0
-content_margin_right = 32.0
-content_margin_bottom = 24.0
-bg_color = Color(0.09, 0.075, 0.06, 0.92)
-border_width_left = 8
-border_color = Color(0.93, 0.62, 0.13, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-corner_detail = 6
+[sub_resource type="GradientTexture2D" id="over_picture"]
+gradient = SubResource("over_picture_stops")
+width = 8
+height = 64
+fill = 0
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
 
-[sub_resource type="FontVariation" id="bold"]
-variation_embolden = 0.6
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.047, 0.059, 0.071, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
 
-[node name="MapMenu" type="CanvasLayer" unique_id=888686539]
+[node name="MapMenu" type="CanvasLayer"]
 process_mode = 3
 layer = 4
 script = ExtResource("1")
+pictures = ExtResource("3")
 
-[node name="Root" type="Control" parent="." unique_id=317801094]
+[node name="Root" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,57 +61,61 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2")
 
-[node name="Water" type="ColorRect" parent="Root" unique_id=59481145]
+[node name="Water" type="ColorRect" parent="Root"]
 layout_mode = 1
+material = ExtResource("4")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.115, 0.165, 0.175, 1)
+color = Color(0.063, 0.078, 0.094, 1)
 
-[node name="Game" type="Label" parent="Root" unique_id=1114921801]
+[node name="Game" parent="Root" instance=ExtResource("5")]
 layout_mode = 0
-offset_left = 34.0
-offset_top = 18.0
-offset_right = 634.0
-offset_bottom = 70.0
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 40
-text = "AMERICAN DIRT RALLY"
+offset_left = -232.0
+offset_top = -104.0
+offset_right = 668.0
+offset_bottom = 216.0
+scale = Vector2(0.35, 0.35)
+pivot_offset = Vector2(450, 160)
+mouse_filter = 2
+is_plain = true
 
-[node name="UsMap" type="Control" parent="Root" unique_id=967228816]
+[node name="UsMap" type="Control" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = 84.0
-offset_right = -444.0
-offset_bottom = -52.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3")
-relief = ExtResource("4")
-shapes = ExtResource("5")
+offset_left = 22.0
+offset_top = 92.0
+offset_right = -444.0
+offset_bottom = -50.0
+script = ExtResource("6")
+relief = ExtResource("7")
+shapes = ExtResource("8")
 
-[node name="Note" type="Label" parent="Root" unique_id=1424684458]
+[node name="Note" type="Label" parent="Root"]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
+theme_type_variation = &"Body"
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
 offset_left = 34.0
-offset_top = -38.0
+offset_top = -36.0
 offset_right = 834.0
 offset_bottom = -14.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.66, 0.68, 0.62, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.5, 0.535, 0.57, 1)
+theme_override_font_sizes/font_size = 14
 text = "Stages are fictional. They are not real roads or trails.   State borders: US Census Bureau."
 
-[node name="Panel" type="PanelContainer" parent="Root" unique_id=1318775048]
+[node name="Panel" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 11
@@ -101,204 +123,286 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -424.0
-offset_top = 14.0
+offset_top = 16.0
 offset_right = -20.0
-offset_bottom = -14.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("card_edge")
+theme_override_styles/panel = SubResource("panel")
 
-[node name="Rows" type="VBoxContainer" parent="Root/Panel" unique_id=781169445]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="RegionTitle" type="Label" parent="Root/Panel/Rows" unique_id=499851230]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/line_spacing = 0
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 42
-text = "COLORADO"
-
-[node name="Area" type="Label" parent="Root/Panel/Rows" unique_id=1885615720]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 20
-text = "San Juan Mountains"
-autowrap_mode = 2
-
-[node name="Landscape" type="Label" parent="Root/Panel/Rows" unique_id=1610815102]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 17
-text = "High mountains."
-autowrap_mode = 2
-
-[node name="Gap1" type="Control" parent="Root/Panel/Rows" unique_id=1625049749]
-custom_minimum_size = Vector2(0, 6)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Later" type="Label" parent="Root/Panel/Rows" unique_id=1207151813]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.57, 0.5, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 20
-text = "STAGES IN THIS REGION
-ARE STILL TO COME"
-
-[node name="Locked" type="PanelContainer" parent="Root/Panel/Rows" unique_id=780269966]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_type_variation = &"Card"
-
-[node name="Rows" type="VBoxContainer" parent="Root/Panel/Rows/Locked" unique_id=1904251040]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="LockedTitle" type="Label" parent="Root/Panel/Rows/Locked/Rows" unique_id=2082333887]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.68, 0.62, 1)
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 30
-text = "LOCKED"
-
-[node name="LockedText" type="Label" parent="Root/Panel/Rows/Locked/Rows" unique_id=1136909052]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 19
-text = "Win the special challenge in Colorado first."
-autowrap_mode = 2
-
-[node name="KeyButton" type="Button" parent="Root/Panel/Rows/Locked/Rows" unique_id=1023464601]
-unique_name_in_owner = true
-layout_mode = 2
-text = "SHOW COLORADO"
-alignment = 0
-
-[node name="Card" type="VBoxContainer" parent="Root/Panel/Rows" unique_id=1243570150]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="Line" type="HSeparator" parent="Root/Panel/Rows/Card" unique_id=1364532027]
-layout_mode = 2
-
-[node name="StageName" type="Label" parent="Root/Panel/Rows/Card" unique_id=938457874]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = SubResource("number")
-theme_override_font_sizes/font_size = 30
-text = "LOST LODE PASS"
-
-[node name="StageSummary" type="Label" parent="Root/Panel/Rows/Card" unique_id=114119529]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 20
-text = "2.4 km   14 checkpoints"
-
-[node name="Ground" type="Label" parent="Root/Panel/Rows/Card" unique_id=354075936]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.75, 0.67, 1)
-theme_override_font_sizes/font_size = 17
-text = "Mountain road"
-autowrap_mode = 2
-
-[node name="Gap2" type="Control" parent="Root/Panel/Rows/Card" unique_id=1050711640]
-custom_minimum_size = Vector2(0, 2)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="ChallengeCard" type="PanelContainer" parent="Root/Panel/Rows/Card" unique_id=1893224341]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Card"
-
-[node name="Rows" type="VBoxContainer" parent="Root/Panel/Rows/Card/ChallengeCard" unique_id=1198421134]
+[node name="All" type="VBoxContainer" parent="Root/Panel"]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Line" type="HBoxContainer" parent="Root/Panel/Rows/Card/ChallengeCard/Rows" unique_id=186061572]
+[node name="Head" type="Control" parent="Root/Panel/All"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 128)
+clip_contents = true
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Root/Panel/All/Head"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="TextureRect" parent="Root/Panel/All/Head"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("over_picture")
+expand_mode = 1
+
+[node name="RegionTitle" type="Label" parent="Root/Panel/All/Head"]
+unique_name_in_owner = true
+layout_mode = 1
+theme_type_variation = &"Display"
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -84.0
+offset_right = -20.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 54
+text = "COLORADO"
+
+[node name="Area" type="Label" parent="Root/Panel/All/Head"]
+unique_name_in_owner = true
+layout_mode = 1
+theme_type_variation = &"AccentCaption"
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -30.0
+offset_right = -20.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 17
+text = "San Juan Mountains"
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/All"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel/All/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Landscape" type="Label" parent="Root/Panel/All/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+autowrap_mode = 2
+text = "High mountains."
+
+[node name="Gap1" type="Control" parent="Root/Panel/All/Margin/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+mouse_filter = 2
+
+[node name="Later" type="Label" parent="Root/Panel/All/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "STAGES IN THIS REGION
+ARE STILL TO COME"
+
+[node name="Locked" type="PanelContainer" parent="Root/Panel/All/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel/All/Margin/Rows/Locked"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Line" type="HBoxContainer" parent="Root/Panel/All/Margin/Rows/Locked/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Root/Panel/All/Margin/Rows/Locked/Rows/Line"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.62, 0.655, 0.69, 1)
+size_flags_vertical = 4
+
+[node name="LockedTitle" type="Label" parent="Root/Panel/All/Margin/Rows/Locked/Rows/Line"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(0.62, 0.655, 0.69, 1)
+theme_override_font_sizes/font_size = 26
+text = "LOCKED"
+
+[node name="LockedText" type="Label" parent="Root/Panel/All/Margin/Rows/Locked/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+autowrap_mode = 2
+text = "Win the special challenge in Colorado first."
+
+[node name="KeyButton" type="Button" parent="Root/Panel/All/Margin/Rows/Locked/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SHOW COLORADO"
+icon = ExtResource("10")
+alignment = 0
+
+[node name="Card" type="VBoxContainer" parent="Root/Panel/All/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Line" type="HSeparator" parent="Root/Panel/All/Margin/Rows/Card"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StageName" type="Label" parent="Root/Panel/All/Margin/Rows/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 28
+text = "LOST LODE PASS"
+
+[node name="StageSummary" type="Label" parent="Root/Panel/All/Margin/Rows/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "2.4 km   14 checkpoints"
+
+[node name="Ground" type="Label" parent="Root/Panel/All/Margin/Rows/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Mountain road"
+
+[node name="Gap2" type="Control" parent="Root/Panel/All/Margin/Rows/Card"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 1)
+mouse_filter = 2
+
+[node name="ChallengeCard" type="PanelContainer" parent="Root/Panel/All/Margin/Rows/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel/All/Margin/Rows/Card/ChallengeCard"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Line" type="HBoxContainer" parent="Root/Panel/All/Margin/Rows/Card/ChallengeCard/Rows"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Root/Panel/Rows/Card/ChallengeCard/Rows/Line" unique_id=127952381]
+[node name="Title" type="Label" parent="Root/Panel/All/Margin/Rows/Card/ChallengeCard/Rows/Line"]
 layout_mode = 2
+theme_type_variation = &"AccentCaption"
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 18
 text = "SPECIAL CHALLENGE"
 
-[node name="ChallengeState" type="Label" parent="Root/Panel/Rows/Card/ChallengeCard/Rows/Line" unique_id=1381000077]
+[node name="ChallengeState" type="Label" parent="Root/Panel/All/Margin/Rows/Card/ChallengeCard/Rows/Line"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = SubResource("bold")
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"Caption"
 text = "TO WIN"
 
-[node name="ChallengeGoal" type="Label" parent="Root/Panel/Rows/Card/ChallengeCard/Rows" unique_id=186747865]
+[node name="ChallengeGoal" type="Label" parent="Root/Panel/All/Margin/Rows/Card/ChallengeCard/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Beat the limit to open Wyoming."
+theme_type_variation = &"Body"
+theme_override_font_sizes/font_size = 15
 autowrap_mode = 2
+text = "Beat the limit to open Wyoming."
 
-[node name="Times" type="GridContainer" parent="Root/Panel/Rows/Card" unique_id=458786009]
+[node name="Times" type="GridContainer" parent="Root/Panel/All/Margin/Rows/Card"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 14
-theme_override_constants/v_separation = -1
+theme_override_constants/v_separation = 1
 columns = 3
 
-[node name="Gap3" type="Control" parent="Root/Panel/Rows/Card" unique_id=1517818847]
-custom_minimum_size = Vector2(0, 4)
+[node name="Gap3" type="Control" parent="Root/Panel/All/Margin/Rows/Card"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
 mouse_filter = 2
 
-[node name="DriveButton" type="Button" parent="Root/Panel/Rows/Card" unique_id=979266833]
+[node name="DriveButton" type="Button" parent="Root/Panel/All/Margin/Rows/Card"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"Primary"
 text = "DRIVE THIS STAGE"
+icon = ExtResource("11")
 alignment = 0
 
-[node name="Space" type="Control" parent="Root/Panel/Rows" unique_id=937512350]
+[node name="Space" type="Control" parent="Root/Panel/All/Margin/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="PracticeButton" type="Button" parent="Root/Panel/Rows" unique_id=754188332]
+[node name="PracticeButton" type="Button" parent="Root/Panel/All/Margin/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "PRACTICE:  PINE HOLLOW"
+icon = ExtResource("12")
 alignment = 0
 
-[node name="Bottom" type="HBoxContainer" parent="Root/Panel/Rows" unique_id=341326254]
+[node name="PictureButton" type="Button" parent="Root/Panel/All/Margin/Rows" groups=["picture_quality"]]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 8
+text = "GRAPHICS:  AUTO"
+icon = ExtResource("13")
+alignment = 0
 
-[node name="SoundButton" type="Button" parent="Root/Panel/Rows/Bottom" unique_id=845331807]
+[node name="Bottom" type="HBoxContainer" parent="Root/Panel/All/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SoundButton" type="Button" parent="Root/Panel/All/Margin/Rows/Bottom"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SOUND"
+icon = ExtResource("14")
 alignment = 0
 
-[node name="QuitButton" type="Button" parent="Root/Panel/Rows/Bottom" unique_id=67205148]
+[node name="QuitButton" type="Button" parent="Root/Panel/All/Margin/Rows/Bottom"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "QUIT"
+icon = ExtResource("15")
 alignment = 0
 
-[node name="Sounds" type="AudioStreamPlayer" parent="." unique_id=1938830289]
+[node name="Sounds" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 bus = &"Interface"
-script = ExtResource("6")
-unlock = ExtResource("7")
+script = ExtResource("16")
+unlock = ExtResource("17")

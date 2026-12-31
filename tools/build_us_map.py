@@ -104,12 +104,13 @@ def noise(rng, h, w, cell):
 
 
 def paint(states):
+    """The country as if seen from space, in dark and quiet colours, so that pins and borders stand out."""
     w, h = SIZE[0] * SHARP, SIZE[1] * SHARP
     rng = np.random.default_rng(76)
     y, x = np.mgrid[0:h, 0:w] / SHARP
-    rough = sum(noise(rng, h, w, c) * g for c, g in ((44, .34), (22, .28), (11, .22), (6, .16)))
-    ridges = 1 - np.abs(2 * sum(noise(rng, h, w, c) * g for c, g in ((18, .5), (9, .32), (5, .18))) - 1) * 1.6
-    height, peaks = 2.6 * rough, np.zeros((h, w))
+    rough = sum(noise(rng, h, w, c) * g for c, g in ((44, .30), (22, .25), (11, .20), (6, .14), (3, .11)))
+    ridges = 1 - np.abs(2 * sum(noise(rng, h, w, c) * g for c, g in ((22, .42), (11, .28), (6, .18), (3, .12))) - 1) * 1.7
+    height, peaks = 4.2 * rough + 1.5 * np.clip(ridges, 0, 1), np.zeros((h, w))
     for up, wide, line in RANGES:
         px, py = project(*np.array(line).T)
         away = np.full((h, w), 1e9)
@@ -117,34 +118,37 @@ def paint(states):
             dx, dy = px[a + 1] - px[a], py[a + 1] - py[a]
             t = np.clip(((x - px[a]) * dx + (y - py[a]) * dy) / (dx * dx + dy * dy), 0, 1)
             away = np.minimum(away, np.hypot(x - px[a] - t * dx, y - py[a] - t * dy))
-        away = away * (0.55 + 0.9 * rough) / (wide * 1.55)
-        peaks = np.maximum(peaks, up * 15.0 * np.exp(-away ** 1.5) * np.clip(0.45 + ridges, 0, 1.4))
+        away = away * (0.5 + 1.0 * rough) / (wide * 1.7)
+        peaks = np.maximum(peaks, up * 17.0 * np.exp(-away ** 1.4) * np.clip(0.30 + ridges, 0, 1.4))
     height += peaks
-    for axis in (0, 1, 0, 1):
+    for axis in (0, 1):
         height = (np.roll(height, 1, axis) + 2 * height + np.roll(height, -1, axis)) / 4
     gy, gx = np.gradient(height)
-    light = np.clip(1.0 - 0.13 * gx - 0.155 * gy, 0.45, 1.45)
+    light = np.clip(1.0 - 0.17 * gx - 0.20 * gy, 0.35, 1.75)
     colour, total = np.zeros((h, w, 3)), np.zeros((h, w))
+    shift = (rough - .5) * 60  # The landscapes run into each other along ragged lines.
     for lon, lat, c in LANDS:
         px, py = project(lon, lat)
-        g = 1 / ((x - px) ** 2 + (y - py) ** 2 + 260) ** 2
+        g = 1 / ((x + shift - px) ** 2 + (y - shift - py) ** 2 + 260) ** 2
         colour += g[..., None] * np.array(c)
         total += g
     colour /= total[..., None]
     colour[(y > 462) & (x < np.where(y > 535, 345, 280))] = (128, 142, 104)  # Alaska and Hawaii.
-    snow = np.clip((height - 14.0) / 6.0, 0, 1)[..., None]
-    colour = colour * (0.90 + 0.22 * rough[..., None])
-    colour = (colour * (1 - 0.65 * snow) + np.array((226, 222, 212)) * 0.65 * snow) * light[..., None]
-    colour = colour * 0.90 + np.array((214, 190, 146)) * 0.10  # Old paper.
+    grey = colour.mean(-1, keepdims=True)
+    colour = (grey * .42 + colour * .58) * np.array((.56, .55, .53))
+    colour *= 0.66 + 0.68 * rough[..., None]
+    snow = np.clip((height - 15.0) / 7.0, 0, 1)[..., None]
+    colour = (colour * (1 - 0.62 * snow) + np.array((190, 194, 198)) * 0.62 * snow) * light[..., None]
     land = Image.new("L", (w * 2, h * 2))
     draw = ImageDraw.Draw(land)
     for _, ring in states:
         draw.polygon([tuple(p) for p in ring * SHARP * 2], fill=255)
     land = land.resize((w, h), Image.LANCZOS)
     alpha = np.asarray(land, float) / 255
-    # A pale line of surf and a soft shadow, so that the coasts stand out from the water.
-    glow = np.asarray(land.filter(ImageFilter.GaussianBlur(7)), float) / 255
-    out = np.concatenate([colour * alpha[..., None] + np.array((150, 170, 160)) * (1 - alpha[..., None]), (np.maximum(alpha, glow * 0.55) * 255)[..., None]], -1)
+    # Light on the inner edge of the coast and a soft glow in the water around it.
+    glow = np.asarray(land.filter(ImageFilter.GaussianBlur(16)), float) / 255
+    colour *= 1 + .35 * np.clip(1 - glow, 0, 1)[..., None]
+    out = np.concatenate([colour * alpha[..., None] + np.array((74, 92, 104)) * (1 - alpha[..., None]), (np.maximum(alpha, glow * 0.42) * 255)[..., None]], -1)
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA").save(OUT / "us_relief.png", optimize=True)
 
 

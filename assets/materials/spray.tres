@@ -1,14 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://l334cm5pxr3n"]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Texture2D" uid="uid://dfo80thjsvrt4" path="res://assets/textures/water_spray.png" id="1"]
+[ext_resource type="Shader" path="res://assets/materials/dust.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/spray.webp" id="2"]
 
 [resource]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("1")
-billboard_mode = 3
-billboard_keep_scale = true
-distance_fade_mode = 1
-distance_fade_min_distance = 0.8
-distance_fade_max_distance = 3.0
+shader = ExtResource("1")
+shader_parameter/puffs = ExtResource("2")
+shader_parameter/softness = 0.15
+shader_parameter/near_fade = Vector2(0.8, 3.0)
+shader_parameter/strength = 0.5
+shader_parameter/through = 0.35
+shader_parameter/glitter = 0.9

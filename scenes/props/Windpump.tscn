@@ -1,36 +1,36 @@
-[gd_scene format=3 uid="uid://lg81ue0kcvgx"]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="ArrayMesh" uid="uid://ptwwy0ounr50" path="res://assets/models/windpump.obj" id="1"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="2"]
-[ext_resource type="ArrayMesh" uid="uid://caqqdbhqy6nx1" path="res://assets/models/windpump_wheel.obj" id="3"]
-[ext_resource type="Script" uid="uid://bgid5mrrg8ee8" path="res://scripts/gameplay/spinner.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/windpump.obj" id="1"]
+[ext_resource type="Material" path="res://assets/materials/props/prop_red_earth.tres" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/windpump_wheel.obj" id="3"]
+[ext_resource type="Script" path="res://scripts/gameplay/spinner.gd" id="4"]
 
 [sub_resource type="BoxShape3D" id="box0"]
-size = Vector3(2, 10, 2)
+size = Vector3(2.0, 10.0, 2.0)
 
 [sub_resource type="BoxShape3D" id="box1"]
 size = Vector3(3.6, 1.6, 3.6)
 
-[node name="Windpump" type="StaticBody3D" unique_id=2060416192]
+[node name="Windpump" type="StaticBody3D"]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1921422392]
+[node name="Mesh" type="MeshInstance3D" parent="."]
 material_override = ExtResource("2")
 mesh = ExtResource("1")
 
-[node name="Shape0" type="CollisionShape3D" parent="." unique_id=2102352273]
+[node name="Shape0" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
 shape = SubResource("box0")
 
-[node name="Shape1" type="CollisionShape3D" parent="." unique_id=346725458]
+[node name="Shape1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, -0.1, 0)
 shape = SubResource("box1")
 
-[node name="Wheel" type="Node3D" parent="." unique_id=1041319911]
+[node name="Wheel" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.2, 0.45)
 script = ExtResource("4")
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheel" unique_id=2029089993]
+[node name="Mesh" type="MeshInstance3D" parent="Wheel"]
 material_override = ExtResource("2")
 mesh = ExtResource("3")

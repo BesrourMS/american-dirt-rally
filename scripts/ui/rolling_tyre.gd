@@ -5,7 +5,7 @@ extends Control
 const LUGS := 12
 const SPEED := 5.0  ## Radians per second.
 
-@export var colour := Color(0.93, 0.62, 0.13)
+@export var colour := UiColours.ACCENT
 
 var _angle := 0.0
 

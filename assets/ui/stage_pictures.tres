@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StagePictures" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/stage_pictures.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/pictures/pine_hollow.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/lost_lode_pass.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/pictures/sagehen_rim.webp" id="4"]
+[ext_resource type="Texture2D" path="res://assets/pictures/quitasol_breaks.webp" id="5"]
+[ext_resource type="Texture2D" path="res://assets/pictures/borrasca_wash.webp" id="6"]
+[ext_resource type="Texture2D" path="res://assets/pictures/limpkin_strand.webp" id="7"]
+
+[resource]
+script = ExtResource("1")
+pictures = Dictionary[String, Texture2D]({
+"pine_hollow": ExtResource("2"),
+"lost_lode_pass": ExtResource("3"),
+"sagehen_rim": ExtResource("4"),
+"quitasol_breaks": ExtResource("5"),
+"borrasca_wash": ExtResource("6"),
+"limpkin_strand": ExtResource("7")
+})

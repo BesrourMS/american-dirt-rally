@@ -19,8 +19,8 @@ const BLIP := Vector2(1.0, 1.5)  ## When the throttle is pressed meanwhile, seco
 const CURTAIN_UP := 0.7
 const CURTAIN_DOWN := 0.6
 const CURTAIN_DOWN_SKIPPED := 0.25
-const LOGO_HOME := Vector2(262.0, 45.0)  ## The middle of the title on the map.
-const LOGO_HOME_SCALE := 0.44
+const LOGO_HOME := Vector2(218.0, 56.0)  ## The middle of the title on the map.
+const LOGO_HOME_SCALE := 0.35
 const BOW := 1.7  ## From the middle of a truck to where it throws up the water, metres.
 const MIN_CLEARANCE := 0.35  ## Lowest place for the camera above the ground, metres.
 
@@ -29,7 +29,7 @@ const MIN_CLEARANCE := 0.35  ## Lowest place for the camera above the ground, me
 @export var trucks: Array[PackedScene]
 @export var shots: Array[IntroShot]
 ## The colour of the map, on which the curtain goes up.
-@export var map_colour := Color(0.114, 0.165, 0.176)
+@export var map_colour := Color(0.063, 0.078, 0.094)
 
 ## Played from the first picture on. Set it before the intro enters the tree.
 var music: Music

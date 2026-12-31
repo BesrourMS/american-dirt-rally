@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://cy1uhpst7s2s2"]
+[gd_resource type="Resource" script_class="Ground" load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
-[ext_resource type="AudioStream" uid="uid://cyjpjutopnxti" path="res://assets/audio/tyres/roll_dirt.wav" id="2"]
-[ext_resource type="AudioStream" uid="uid://crbvssgri0dq3" path="res://assets/audio/tyres/crunch_dirt.wav" id="3"]
-[ext_resource type="AudioStream" uid="uid://ypdkhbfxil0g" path="res://assets/audio/tyres/slide_dirt.wav" id="4"]
-[ext_resource type="AudioStream" uid="uid://7k0jyf5o3dk7" path="res://assets/audio/tyres/spin.wav" id="5"]
+[ext_resource type="Script" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/roll_dirt.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/crunch_dirt.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/slide_dirt.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/tyres/spin.wav" id="5"]
 
 [resource]
 script = ExtResource("1")

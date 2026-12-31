@@ -1,74 +1,459 @@
-[gd_scene format=3 uid="uid://clpsifwotxta6"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cs64nveplhtbw" path="res://scripts/terrain/track_section.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/materials/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/sky/colorado_air.hdr" id="sky_air"]
+[ext_resource type="Texture2D" path="res://assets/sky/colorado_clouds.webp" id="sky_clouds"]
+[ext_resource type="Material" path="res://assets/materials/distance/colorado_land.tres" id="far_land_look"]
+[ext_resource type="ArrayMesh" path="res://assets/models/horizon_colorado.obj" id="far_land"]
+[ext_resource type="Material" path="res://assets/materials/distance/colorado_trees.tres" id="far_trees_look_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/horizon_colorado_trees.obj" id="far_trees_0"]
+[ext_resource type="Material" path="res://assets/materials/rocks/granite.tres" id="rock_granite"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_b_look.obj" id="rock_boulder_b_look"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_a_look.obj" id="rock_boulder_a_look"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_c_look.obj" id="rock_boulder_c_look"]
+[ext_resource type="Material" path="res://assets/materials/plants/spruce.tres" id="plant_spruce"]
+[ext_resource type="Material" path="res://assets/materials/plants/aspen.tres" id="plant_aspen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/krummholz_far.obj" id="plant_krummholz_far"]
+[ext_resource type="Material" path="res://assets/materials/plants/bush.tres" id="plant_bush"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush_far.obj" id="plant_bush_far"]
+[ext_resource type="Material" path="res://assets/materials/plants/grass.tres" id="plant_grass"]
+[ext_resource type="Material" path="res://assets/materials/plants/tall_grass.tres" id="plant_tall_grass"]
+[ext_resource type="Script" path="res://scripts/terrain/track_section.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/ground/gravel.tres" id="2"]
 [ext_resource type="Resource" path="res://assets/ground/deep_mud.tres" id="3"]
 [ext_resource type="Resource" path="res://assets/ground/rock.tres" id="4"]
 [ext_resource type="Resource" path="res://assets/ground/loose_soil.tres" id="5"]
 [ext_resource type="Resource" path="res://assets/ground/dirt.tres" id="6"]
 [ext_resource type="Resource" path="res://assets/ground/mountain_road.tres" id="7"]
-[ext_resource type="ArrayMesh" uid="uid://bitk8eoomusx5" path="res://assets/models/spruce_a.obj" id="8"]
-[ext_resource type="ArrayMesh" uid="uid://cgwf7yqrn01ny" path="res://assets/models/spruce_far.obj" id="9"]
-[ext_resource type="Material" path="res://assets/materials/foliage.tres" id="10"]
-[ext_resource type="Script" uid="uid://bn00qjciujjd3" path="res://scripts/gameplay/plant_kind.gd" id="11"]
-[ext_resource type="ArrayMesh" uid="uid://djvbjh32e77fw" path="res://assets/models/spruce_b.obj" id="12"]
-[ext_resource type="ArrayMesh" uid="uid://dajdrguu7lw2d" path="res://assets/models/aspen_a.obj" id="13"]
-[ext_resource type="ArrayMesh" uid="uid://derpic5gv4lo2" path="res://assets/models/aspen_far.obj" id="14"]
-[ext_resource type="ArrayMesh" uid="uid://cb4dmh1ytx0iu" path="res://assets/models/aspen_b.obj" id="15"]
-[ext_resource type="ArrayMesh" uid="uid://chpkypmrt6pjy" path="res://assets/models/snag.obj" id="16"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="17"]
-[ext_resource type="ArrayMesh" uid="uid://d4hdweqji7lul" path="res://assets/models/krummholz.obj" id="18"]
-[ext_resource type="ArrayMesh" uid="uid://cvnrk1ixm4c7s" path="res://assets/models/bush.obj" id="19"]
-[ext_resource type="ArrayMesh" uid="uid://crvcqpo2ixw31" path="res://assets/models/boulder_b.obj" id="20"]
-[ext_resource type="ArrayMesh" uid="uid://do4gdkyahc87w" path="res://assets/models/boulder_a.obj" id="21"]
-[ext_resource type="ArrayMesh" uid="uid://dpveyxe2565gx" path="res://assets/models/grass_tuft.obj" id="22"]
-[ext_resource type="Material" path="res://assets/materials/grass.tres" id="23"]
-[ext_resource type="ArrayMesh" uid="uid://cr7pb3k0hv2cl" path="res://assets/models/tall_grass.obj" id="24"]
-[ext_resource type="Material" path="res://assets/materials/tall_grass.tres" id="25"]
-[ext_resource type="ArrayMesh" uid="uid://coalo6ul7mcnm" path="res://assets/models/wildflowers.obj" id="26"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spruce_a.obj" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spruce_far.obj" id="9"]
+[ext_resource type="Script" path="res://scripts/gameplay/plant_kind.gd" id="11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spruce_b.obj" id="12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/aspen_a.obj" id="13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/aspen_far.obj" id="14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/aspen_b.obj" id="15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/snag.obj" id="16"]
+[ext_resource type="Material" path="res://assets/materials/props/prop_mountain.tres" id="17"]
+[ext_resource type="ArrayMesh" path="res://assets/models/krummholz.obj" id="18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush.obj" id="19"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_b.obj" id="20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_a.obj" id="21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grass_tuft.obj" id="22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tall_grass.obj" id="24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wildflowers.obj" id="26"]
 [ext_resource type="Resource" path="res://assets/ground/scree.tres" id="27"]
-[ext_resource type="Script" uid="uid://ciq3p476x2lnt" path="res://scripts/terrain/land_style.gd" id="28"]
-[ext_resource type="Script" uid="uid://88j4r6v5mghh" path="res://scripts/rally/route_leg.gd" id="29"]
-[ext_resource type="Script" uid="uid://bq0f4jrkcdl1l" path="res://scripts/rally/route_closure.gd" id="30"]
-[ext_resource type="Texture2D" uid="uid://c8141apwrboc" path="res://assets/textures/sky_colorado.png" id="31"]
-[ext_resource type="Script" uid="uid://fqlir753h75q" path="res://scripts/terrain/track_path.gd" id="32"]
-[ext_resource type="Script" uid="uid://b1s15l7okgt0f" path="res://scripts/gameplay/rally_stage.gd" id="33"]
+[ext_resource type="Script" path="res://scripts/terrain/land_style.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/rally/route_leg.gd" id="29"]
+[ext_resource type="Script" path="res://scripts/rally/route_closure.gd" id="30"]
+[ext_resource type="Script" path="res://scripts/terrain/track_path.gd" id="32"]
+[ext_resource type="Script" path="res://scripts/gameplay/rally_stage.gd" id="33"]
 [ext_resource type="Resource" path="res://assets/ground/tundra.tres" id="34"]
 [ext_resource type="Material" path="res://assets/materials/terrain_mountain.tres" id="35"]
 [ext_resource type="Material" path="res://assets/materials/trail_mountain.tres" id="36"]
-[ext_resource type="Script" uid="uid://c5k07ai7lmao0" path="res://scripts/terrain/trail_obstacles.gd" id="37"]
-[ext_resource type="ArrayMesh" uid="uid://sew6f8rvcf7y" path="res://assets/models/boulder_c.obj" id="38"]
-[ext_resource type="ArrayMesh" uid="uid://deovbiexsb14c" path="res://assets/models/fallen_tree.obj" id="39"]
+[ext_resource type="Script" path="res://scripts/terrain/trail_obstacles.gd" id="37"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_c.obj" id="38"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fallen_tree.obj" id="39"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/TrailSign.tscn" id="40"]
-[ext_resource type="Script" uid="uid://dgq6bm0sqke0" path="res://scripts/terrain/stream.gd" id="41"]
+[ext_resource type="Script" path="res://scripts/terrain/stream.gd" id="41"]
 [ext_resource type="Material" path="res://assets/materials/stream.tres" id="42"]
-[ext_resource type="Script" uid="uid://btj2lgnc2b5ty" path="res://scripts/terrain/pond.gd" id="43"]
+[ext_resource type="Script" path="res://scripts/terrain/pond.gd" id="43"]
 [ext_resource type="Material" path="res://assets/materials/lake.tres" id="44"]
-[ext_resource type="Script" uid="uid://wkxcs7oi4psl" path="res://scripts/rally/stage_route.gd" id="45"]
+[ext_resource type="Script" path="res://scripts/rally/stage_route.gd" id="45"]
 [ext_resource type="Resource" path="res://assets/stages/lost_lode_pass.tres" id="46"]
-[ext_resource type="PackedScene" uid="uid://vqr44jf44xc7" path="res://scenes/rally/GatePost.tscn" id="47"]
-[ext_resource type="PackedScene" uid="uid://cp0h2fmo676gg" path="res://scenes/rally/StageArch.tscn" id="48"]
-[ext_resource type="PackedScene" uid="uid://dd6xqk7oswqwr" path="res://scenes/rally/Barrier.tscn" id="49"]
-[ext_resource type="PackedScene" uid="uid://dy2x523df1j2p" path="res://scenes/props/MineMill.tscn" id="50"]
-[ext_resource type="PackedScene" uid="uid://c0tyqtltvsnui" path="res://scenes/props/Headframe.tscn" id="51"]
-[ext_resource type="PackedScene" uid="uid://vl77kr73of6e" path="res://scenes/props/Cabin.tscn" id="52"]
-[ext_resource type="PackedScene" uid="uid://o5shfroy7u32" path="res://scenes/props/Rockslide.tscn" id="53"]
-[ext_resource type="Script" uid="uid://di28o3x3q2sma" path="res://scripts/gameplay/stage_scenery.gd" id="54"]
-[ext_resource type="ArrayMesh" uid="uid://dmteo7jlbicv3" path="res://assets/models/hay_bale.obj" id="55"]
-[ext_resource type="ArrayMesh" uid="uid://ckgafw4difs7v" path="res://assets/models/fence.obj" id="56"]
-[ext_resource type="PackedScene" uid="uid://bve3ebgr73dmx" path="res://scenes/tracks/CornerSign.tscn" id="57"]
-[ext_resource type="Material" path="res://assets/materials/backdrop.tres" id="58"]
-[ext_resource type="ArrayMesh" uid="uid://bhvrlb6o6u4kr" path="res://assets/models/mountains_colorado.obj" id="59"]
-[ext_resource type="Script" uid="uid://bi84qcjl5dy5l" path="res://scripts/audio/stage_ambience.gd" id="60"]
-[ext_resource type="AudioStream" uid="uid://ckftwq2260q7" path="res://assets/audio/nature/breeze.wav" id="61"]
-[ext_resource type="AudioStream" uid="uid://dgmonr7d70twe" path="res://assets/audio/nature/bird_3.wav" id="62"]
-[ext_resource type="AudioStream" uid="uid://cqdf7xq7xsr06" path="res://assets/audio/nature/bird_4.wav" id="63"]
-[ext_resource type="AudioStream" uid="uid://b0yg1iwqx8mm7" path="res://assets/audio/nature/bird_5.wav" id="64"]
-[ext_resource type="AudioStream" uid="uid://bhi1ghpapdmde" path="res://assets/audio/nature/bird_6.wav" id="65"]
-[ext_resource type="AudioStream" uid="uid://0b7lnmfbp58h" path="res://assets/audio/nature/marmot_1.wav" id="66"]
-[ext_resource type="AudioStream" uid="uid://bnryp17tjjjyu" path="res://assets/audio/nature/marmot_2.wav" id="67"]
-[ext_resource type="AudioStream" uid="uid://bu3pgeotw3020" path="res://assets/audio/nature/creek.wav" id="68"]
-[ext_resource type="Script" uid="uid://03lcs4nr027d" path="res://scripts/audio/sound_source.gd" id="69"]
+[ext_resource type="PackedScene" path="res://scenes/rally/GatePost.tscn" id="47"]
+[ext_resource type="PackedScene" path="res://scenes/rally/StageArch.tscn" id="48"]
+[ext_resource type="PackedScene" path="res://scenes/rally/Barrier.tscn" id="49"]
+[ext_resource type="PackedScene" path="res://scenes/props/MineMill.tscn" id="50"]
+[ext_resource type="PackedScene" path="res://scenes/props/Headframe.tscn" id="51"]
+[ext_resource type="PackedScene" path="res://scenes/props/Cabin.tscn" id="52"]
+[ext_resource type="PackedScene" path="res://scenes/props/Rockslide.tscn" id="53"]
+[ext_resource type="Script" path="res://scripts/gameplay/stage_scenery.gd" id="54"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hay_bale.obj" id="55"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fence.obj" id="56"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/CornerSign.tscn" id="57"]
+[ext_resource type="Script" path="res://scripts/audio/stage_ambience.gd" id="60"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/breeze.wav" id="61"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/bird_3.wav" id="62"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/bird_4.wav" id="63"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/bird_5.wav" id="64"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/bird_6.wav" id="65"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/marmot_1.wav" id="66"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/marmot_2.wav" id="67"]
+[ext_resource type="AudioStream" path="res://assets/audio/nature/creek.wav" id="68"]
+[ext_resource type="Script" path="res://scripts/audio/sound_source.gd" id="69"]
+
+[sub_resource type="Resource" id="trailhead"]
+script = ExtResource("1")
+title = "OLD WAGON ROAD"
+advice = "Turn right.  {four_wheel}: 4WD   {diff_lock}: diff lock"
+from = 3.0
+to = 26.0
+shape = 0
+height = 0.0
+spacing = 6.0
+bank = 0.35
+
+[sub_resource type="Resource" id="creek"]
+script = ExtResource("1")
+title = "CREEK"
+advice = "Stony bottom, strong current. Take it slowly."
+from = 50.0
+to = 72.0
+ground = ExtResource("2")
+shape = 3
+height = 0.12
+spacing = 6.0
+bank = 0.0
+
+[sub_resource type="Resource" id="bog"]
+script = ExtResource("1")
+title = "BEAVER BOG"
+advice = "4WD, and keep moving."
+from = 90.0
+to = 118.0
+ground = ExtResource("3")
+shape = 1
+height = 0.14
+spacing = 6.0
+bank = 0.8
+
+[sub_resource type="Resource" id="spruce"]
+script = ExtResource("1")
+title = "FALLEN SPRUCE"
+advice = "Climb over it slowly, or squeeze past on the right."
+from = 140.0
+to = 148.0
+shape = 5
+height = 0.5
+spacing = 6.0
+bank = 0.25
+
+[sub_resource type="Resource" id="rocky_ford"]
+script = ExtResource("1")
+title = "ROCKY FORD"
+advice = "Rocks under water. Take it slowly."
+from = 211.0
+to = 235.0
+ground = ExtResource("4")
+shape = 4
+height = 0.24
+spacing = 6.0
+bank = 0.0
+
+[sub_resource type="Resource" id="rockslide"]
+script = ExtResource("1")
+title = "ROCKSLIDE"
+advice = "Slowly, in 4WD with the diff lock on."
+from = 290.0
+to = 314.0
+ground = ExtResource("4")
+shape = 4
+height = 0.33
+spacing = 6.0
+bank = 0.4
+
+[sub_resource type="Resource" id="climb"]
+script = ExtResource("1")
+title = "STEEP CLIMB"
+advice = "4WD, and steady power."
+from = 316.0
+to = 344.0
+ground = ExtResource("5")
+shape = 0
+height = 0
+spacing = 6.0
+bank = 0.8
+
+[sub_resource type="Resource" id="washout"]
+script = ExtResource("1")
+title = "WASHOUT"
+advice = "Wheels will lift. The diff lock keeps the others pulling."
+from = 356.0
+to = 382.0
+shape = 2
+height = 0.34
+spacing = 6.0
+bank = 0.6
+
+[sub_resource type="Resource" id="dirt_shelf"]
+script = ExtResource("1")
+from = 560.0
+to = 1010.0
+ground = ExtResource("6")
+shape = 0
+height = 0.0
+spacing = 6.0
+bank = 0.35
+
+[sub_resource type="Resource" id="rocky_shelf"]
+script = ExtResource("1")
+from = 1010.0
+to = 1130.0
+ground = ExtResource("7")
+shape = 0
+height = 0.0
+spacing = 6.0
+bank = 0.35
+
+[sub_resource type="Resource" id="spruce_tall"]
+script = ExtResource("11")
+mesh = ExtResource("8")
+far_mesh = ExtResource("9")
+material = ExtResource("plant_spruce")
+detail_distance = 54.0
+spacing = 7.0
+road_gap = 5.0
+density_in_groves = 0.8
+density_outside = 0.14
+grove_seed = 0
+smallest = 0.75
+largest = 1.35
+highest = 96.0
+steepest = 0.95
+tint_a = Color(0.942, 0.932, 1.01, 1)
+tint_b = Color(1.05, 1.01, 1.04, 1)
+trunk_radius = 0.26
+
+[sub_resource type="Resource" id="spruce_short"]
+script = ExtResource("11")
+mesh = ExtResource("12")
+far_mesh = ExtResource("9")
+material = ExtResource("plant_spruce")
+detail_distance = 48.0
+spacing = 8.5
+road_gap = 4.6
+density_in_groves = 0.66
+density_outside = 0.1
+grove_seed = 0
+smallest = 0.55
+largest = 1.15
+highest = 104.0
+steepest = 0.95
+tint_a = Color(0.925, 0.925, 1.02, 1)
+tint_b = Color(1.08, 1.03, 1.03, 1)
+trunk_radius = 0.22
+
+[sub_resource type="Resource" id="aspen"]
+script = ExtResource("11")
+mesh = ExtResource("13")
+far_mesh = ExtResource("14")
+material = ExtResource("plant_aspen")
+detail_distance = 54.0
+spacing = 6.5
+road_gap = 4.6
+density_in_groves = 0.74
+density_outside = 0.015
+grove_seed = 9
+smallest = 0.8
+largest = 1.25
+highest = 72.0
+steepest = 0.7
+tint_a = Color(1.02, 1.06, 0.928, 1)
+tint_b = Color(1.18, 1.06, 0.753, 1)
+trunk_radius = 0.16
+
+[sub_resource type="Resource" id="aspen_young"]
+script = ExtResource("11")
+mesh = ExtResource("15")
+far_mesh = ExtResource("14")
+material = ExtResource("plant_aspen")
+detail_distance = 48.0
+spacing = 6.0
+road_gap = 4.2
+density_in_groves = 0.45
+density_outside = 0.01
+grove_seed = 9
+smallest = 0.6
+largest = 1.05
+highest = 74.0
+steepest = 0.7
+tint_a = Color(1.07, 1.07, 0.868, 1)
+tint_b = Color(1.22, 1.04, 0.729, 1)
+trunk_radius = 0.12
+
+[sub_resource type="Resource" id="trail_spruce"]
+script = ExtResource("11")
+mesh = ExtResource("12")
+far_mesh = ExtResource("9")
+material = ExtResource("plant_spruce")
+detail_distance = 48.0
+spacing = 3.6
+along_trail = true
+road_gap = 4.2
+road_reach = 11.0
+density_in_groves = 0.62
+density_outside = 0.34
+grove_seed = 4
+smallest = 0.7
+largest = 1.3
+steepest = 0.95
+tint_a = Color(0.942, 0.932, 1.01, 1)
+tint_b = Color(1.05, 1.01, 1.04, 1)
+trunk_radius = 0.22
+
+[sub_resource type="Resource" id="snag"]
+script = ExtResource("11")
+mesh = ExtResource("16")
+material = ExtResource("plant_spruce")
+view_distance = 260.0
+spacing = 17.0
+road_gap = 5.5
+density_in_groves = 0.35
+density_outside = 0.1
+grove_seed = 0
+smallest = 0.7
+largest = 1.2
+highest = 108.0
+steepest = 0.95
+trunk_radius = 0.14
+
+[sub_resource type="Resource" id="krummholz"]
+script = ExtResource("11")
+mesh = ExtResource("18")
+detail_distance = 40.0
+far_mesh = ExtResource("plant_krummholz_far")
+material = ExtResource("plant_spruce")
+view_distance = 260.0
+spacing = 6.5
+road_gap = 3.2
+density_in_groves = 0.62
+density_outside = 0.16
+grove_seed = 2
+smallest = 0.55
+largest = 1.25
+lowest = 84.0
+highest = 117.0
+steepest = 0.8
+tint_a = Color(0.959, 0.905, 0.959, 1)
+tint_b = Color(1.2, 1.01, 0.959, 1)
+
+[sub_resource type="Resource" id="willow"]
+script = ExtResource("11")
+mesh = ExtResource("19")
+detail_distance = 36.0
+far_mesh = ExtResource("plant_bush_far")
+material = ExtResource("plant_bush")
+view_distance = 240.0
+spacing = 2.6
+road_gap = 2.6
+density_in_groves = 0.85
+density_outside = 0.55
+grove_seed = 6
+smallest = 0.55
+largest = 1.45
+near_water = 7.5
+tint_a = Color(0.988, 1.01, 0.85, 1)
+tint_b = Color(1.36, 1.05, 0.741, 1)
+
+[sub_resource type="Resource" id="talus"]
+script = ExtResource("11")
+mesh = ExtResource("rock_boulder_b_look")
+material = ExtResource("rock_granite")
+view_distance = 190.0
+spacing = 2.7
+road_gap = 1.6
+road_reach = 23.5
+density_in_groves = 0.8
+density_outside = 0.45
+grove_seed = 12
+smallest = 0.18
+largest = 0.85
+flattest = 0.42
+steepest = 0.88
+tint_a = Color(0.84, 0.82, 0.8, 1)
+tint_b = Color(1.12, 1.1, 1.07, 1)
+
+[sub_resource type="Resource" id="talus_big"]
+script = ExtResource("11")
+mesh = ExtResource("rock_boulder_a_look")
+material = ExtResource("rock_granite")
+view_distance = 340.0
+spacing = 9.0
+road_gap = 6.0
+density_in_groves = 0.6
+density_outside = 0.25
+grove_seed = 12
+smallest = 0.8
+largest = 2.3
+flattest = 0.42
+steepest = 0.8
+tint_a = Color(0.84, 0.82, 0.8, 1)
+tint_b = Color(1.12, 1.1, 1.07, 1)
+
+[sub_resource type="Resource" id="grass_tuft"]
+script = ExtResource("11")
+mesh = ExtResource("22")
+material = ExtResource("plant_grass")
+view_distance = 70.0
+casts_shadow = false
+spacing = 1.3
+road_gap = 0.35
+road_reach = 7.5
+density_in_groves = 0.8
+density_outside = 0.45
+grove_seed = 20
+smallest = 0.6
+largest = 1.3
+highest = 104.0
+steepest = 0.6
+tint_a = Color(0.985, 1.04, 0.908, 1)
+tint_b = Color(1.19, 1.05, 0.83, 1)
+
+[sub_resource type="Resource" id="tall_grass"]
+script = ExtResource("11")
+mesh = ExtResource("24")
+material = ExtResource("plant_tall_grass")
+view_distance = 80.0
+casts_shadow = false
+spacing = 1.9
+road_gap = 1.2
+road_reach = 17.0
+density_in_groves = 0.75
+density_outside = 0.1
+grove_seed = 9
+smallest = 0.55
+largest = 1.1
+highest = 92.0
+steepest = 0.55
+tint_a = Color(1.02, 1, 0.885, 1)
+tint_b = Color(1.15, 1.04, 0.911, 1)
+
+[sub_resource type="Resource" id="tundra_tuft"]
+script = ExtResource("11")
+mesh = ExtResource("24")
+material = ExtResource("plant_tall_grass")
+view_distance = 80.0
+casts_shadow = false
+spacing = 1.7
+road_gap = 0.8
+road_reach = 12.0
+density_in_groves = 0.7
+density_outside = 0.35
+grove_seed = 31
+smallest = 0.28
+largest = 0.5
+lowest = 88.0
+steepest = 0.6
+tint_a = Color(1.11, 0.976, 0.814, 1)
+tint_b = Color(1.27, 1.01, 0.814, 1)
+
+[sub_resource type="Resource" id="wildflowers"]
+script = ExtResource("11")
+mesh = ExtResource("26")
+material = ExtResource("plant_grass")
+view_distance = 70.0
+casts_shadow = false
+spacing = 2.2
+road_gap = 0.8
+road_reach = 9.0
+density_in_groves = 0.6
+density_outside = 0.04
+grove_seed = 33
+smallest = 0.6
+largest = 1.1
+steepest = 0.5
+tint_a = Color(0.89, 0.932, 1.16, 1)
+tint_b = Color(1.11, 0.89, 1.01, 1)
 
 [sub_resource type="Resource" id="land"]
 script = ExtResource("28")
@@ -86,152 +471,9 @@ rim_width = 70.0
 steep_ground = ExtResource("27")
 steep_from = 0.66
 
-[sub_resource type="Curve3D" id="road_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, 14.667, 0.267, -2.667, -436, 2.2, 214, -14.704, -0.245, 2.451, 17.299, 0.288, -2.883, -392, 3, 206, -17.534, -0.301, -0.313, 20.273, 0.348, 0.362, -340, 3.8, 198, -20.135, -0.409, -2.389, 19.244, 0.391, 2.283, -280, 5, 208, -19.237, -0.425, 2.342, 19.779, 0.437, -2.408, -222, 6.2, 212, -19.132, -0.487, 5.566, 17.545, 0.446, -5.104, -165, 7.6, 194, -18.227, -0.444, 1.29, 20.05, 0.489, -1.419, -112, 9, 180, -19.709, -0.489, -3.942, 20.475, 0.508, 4.095, -52, 10.4, 186, -20.597, -0.576, -3.433, 19.739, 0.552, 3.29, 8, 12, 204, -19.958, -0.649, 1.452, 16.952, 0.551, -1.233, 68, 13.8, 206, -16.653, -0.643, 3.399, 16.013, 0.619, -3.268, 118, 15.6, 196, -15.874, -0.759, 3.888, 16.811, 0.804, -4.117, 166, 17.6, 186, -16.844, -0.974, 3.981, 19.849, 1.148, -4.692, 216, 20.4, 172, -20.039, -1.244, 3.8, 18.63, 1.156, -3.533, 276, 24, 160, -18.713, -1.19, 3.062, 17.958, 1.142, -2.939, 332, 27.6, 150, -17.869, -1.184, 3.436, 16.832, 1.115, -3.237, 386, 31, 142, -16.667, -1.167, 4, 0, 0, 0, 436, 34.5, 130),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 17
-
-[sub_resource type="Curve" id="road_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 8.4), 0.0, 0.0, 0, 0, Vector2(1, 7.6), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Curve3D" id="shelfroad_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, -17.333, 0.5, 4.667, 436, 46.5, 30, 17.355, -0.563, -4.584, -17.978, 0.583, 4.749, 384, 48, 44, 18.152, -0.732, -4.034, -17.87, 0.721, 3.971, 330, 50, 58, 18.256, -0.921, -1.352, -17.963, 0.906, 1.331, 276, 52.4, 68, 17.857, -1.286, 2.359, -17.636, 1.27, -2.329, 222, 55.6, 66, 17.469, -1.611, 3.359, -17.222, 1.589, -3.312, 170, 60.4, 54, 17.534, -1.668, 0.331, -18.108, 1.723, -0.342, 118, 65.2, 46, 18.111, -1.963, 0, -16.786, 1.819, 0, 64, 70.6, 52, 15.886, -1.972, 5.424, -12.25, 1.521, -4.183, 14, 76.6, 46, 3.406, -1.699, 12.488, -2.608, 1.301, -9.561, -18, 81.1, 24, -9.124, -1.218, 3.871, 14.235, 1.901, -6.039, 2, 85.6, 2, -15.463, -1.682, 0, 17.448, 1.898, 0, 48, 90.4, -4, -17.445, -2.099, -0.335, 17.381, 2.091, 0.334, 100, 96.4, 2, -16.945, -2.197, 3.883, 15.446, 2.003, -3.54, 152, 103, -2, -12.097, -2.269, 10.236, 6.922, 1.298, -5.857, 196, 109, -20, 4.499, -1.343, 7.873, -5.917, 1.767, -10.354, 204, 113.5, -46, 11.372, -1.2, 3.591, -14.215, 1.5, -4.489, 172, 118.3, -62, 14.039, -0.472, 5.014, -14.33, 0.482, -5.118, 128, 121.9, -70, 13.271, 0, 7.445, -14.063, 0, -7.889, 88, 122.8, -92, 15.098, 1.782, 5.662, -17.265, -2.038, -6.474, 46, 118, -116, 18.247, 2.332, 2.654, -18.519, -2.367, -2.694, -8, 111.1, -128, 18.321, 2.437, 3.817, -14.059, -1.87, -2.929, -64, 103.9, -132, 10.154, 2.135, 10.154, -6.667, -1.402, -6.667, -104, 98.2, -148, -5.23, 1.253, 7.845, 7.615, -1.825, -11.422, -108, 93.4, -176, -13.188, 1.189, 3.81, 17.399, -1.569, -5.026, -72, 88.9, -196, -18.036, 1.043, 1.64, 18.637, -1.078, -1.694, -18, 85, -202, -18.401, 0.861, 3.408, 17.832, -0.835, -3.302, 38, 82.3, -206, -15.215, 0.881, 9.869, 10.86, -0.629, -7.044, 90, 79.9, -222, 0.417, 0.513, 12.938, -0.413, -0.507, -12.8, 112, 77.8, -254, 11.137, 0.126, 6.321, -14.906, -0.169, -8.46, 88, 76.6, -284, 17.008, 0.091, 2.126, -20.518, -0.109, -2.565, 38, 76.3, -296, 20.677, 0, 0, -21.344, 0, 0, -24, 76, -298, 21.213, -0.301, -2.357, -20.921, 0.297, 2.325, -88, 76.6, -296, 20.517, -0.804, -4.709, -20.174, 0.791, 4.63, -150, 78.4, -284, 20.36, -1.441, -3.733, -19.77, 1.399, 3.625, -210, 82, -268, 20, -1.75, -2, 0, 0, 0, -270, 87.25, -262),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 36
-
-[sub_resource type="Curve" id="shelfroad_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 6.6), 0.0, 0.0, 0, 0, Vector2(0.4, 6.4), 0.0, 0.0, 0, 0, Vector2(0.55, 7.2), 0.0, 0.0, 0, 0, Vector2(0.7, 6.6), 0.0, 0.0, 0, 0, Vector2(1, 7.6), 0.0, 0.0, 0, 0]
-point_count = 5
-
-[sub_resource type="Resource" id="dirt_shelf"]
-script = ExtResource("1")
-from = 560.0
-to = 1010.0
-ground = ExtResource("6")
-
-[sub_resource type="Resource" id="rocky_shelf"]
-script = ExtResource("1")
-from = 1010.0
-to = 1130.0
-ground = ExtResource("7")
-
-[sub_resource type="Curve3D" id="trail_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, 9.505, 0.363, -2.173, 111.765, 15.361, 197.355, -9.027, 0, -3.686, 9.187, 0, 3.751, 140, 15.4, 205, -8.434, 0, -5.229, 8.251, 0, 5.116, 166, 14.4, 219.5, -8.775, -0.293, -4.153, 10.101, 0.338, 4.78, 190, 15.6, 236, -11.073, -0.227, -1.51, 11.234, 0.23, 1.532, 222, 16.4, 246, -11.076, -0.283, 2.423, 10.647, 0.272, -2.329, 256, 17, 245, -8.594, -0.543, 6.703, 8.622, 0.544, -6.725, 286, 18.4, 232, -5.425, -0.852, 9.493, 5.344, 0.839, -9.351, 306, 20.35, 206, -3.969, -1.309, 10.012, 3.364, 1.109, -8.488, 318, 24, 176, -2.374, -1.548, 8.816, 2.322, 1.515, -8.626, 328, 27.6, 150.5, 1.054, -2.402, 8.871, -1.023, 2.331, -8.606, 332, 34, 124, 5.252, -2.371, 6.894, -5.742, 2.592, -7.537, 322, 42, 100, 8.196, -1.468, 4.754, -8.674, 1.554, -5.031, 300, 49, 82, 9.764, -0.804, 2.287, -10.6, 0.873, -2.483, 272, 52.4, 71, 10.856, -0.678, 0.82, 0, 0, 0, 239.494, 54.428, 67.829),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 15
-
-[sub_resource type="Curve" id="trail_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 4.4), 0.0, 0.0, 0, 0, Vector2(1, 4.4), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Resource" id="trailhead"]
-script = ExtResource("1")
-title = "OLD WAGON ROAD"
-advice = "Turn right.  {four_wheel}: 4WD   {diff_lock}: diff lock"
-from = 3.0
-to = 26.0
-
-[sub_resource type="Resource" id="creek"]
-script = ExtResource("1")
-title = "CREEK"
-advice = "Stony bottom, strong current. Take it slowly."
-from = 50.0
-to = 72.0
-ground = ExtResource("2")
-shape = 3
-height = 0.12
-bank = 0.0
-
-[sub_resource type="Resource" id="bog"]
-script = ExtResource("1")
-title = "BEAVER BOG"
-advice = "4WD, and keep moving."
-from = 90.0
-to = 118.0
-ground = ExtResource("3")
-shape = 1
-height = 0.14
-bank = 0.8
-
-[sub_resource type="Resource" id="spruce"]
-script = ExtResource("1")
-title = "FALLEN SPRUCE"
-advice = "Climb over it slowly, or squeeze past on the right."
-from = 140.0
-to = 148.0
-shape = 5
-height = 0.5
-bank = 0.25
-
-[sub_resource type="Resource" id="rocky_ford"]
-script = ExtResource("1")
-title = "ROCKY FORD"
-advice = "Rocks under water. Take it slowly."
-from = 211.0
-to = 235.0
-ground = ExtResource("4")
-shape = 4
-height = 0.24
-bank = 0.0
-
-[sub_resource type="Resource" id="rockslide"]
-script = ExtResource("1")
-title = "ROCKSLIDE"
-advice = "Slowly, in 4WD with the diff lock on."
-from = 290.0
-to = 314.0
-ground = ExtResource("4")
-shape = 4
-height = 0.33
-bank = 0.4
-
-[sub_resource type="Resource" id="climb"]
-script = ExtResource("1")
-title = "STEEP CLIMB"
-advice = "4WD, and steady power."
-from = 316.0
-to = 344.0
-ground = ExtResource("5")
-bank = 0.8
-
-[sub_resource type="Resource" id="washout"]
-script = ExtResource("1")
-title = "WASHOUT"
-advice = "Wheels will lift. The diff lock keeps the others pulling."
-from = 356.0
-to = 382.0
-shape = 2
-height = 0.34
-bank = 0.6
-
-[sub_resource type="Curve3D" id="creek_line"]
-bake_interval = 0.5
-_data = {
-"points": PackedVector3Array(0, 0, 0, -12.667, -0.967, 2.667, 448, 32.5, 168, 12.705, 1.003, -2.479, -14.631, -1.155, 2.855, 410, 29.6, 176, 14.462, 1.203, -3.616, -13.601, -1.131, 3.4, 366, 26, 184, 13.467, 1.133, -3.898, -11.882, -1, 3.439, 326, 22.6, 197, 12.02, 0.829, -2.919, -11.314, -0.781, 2.748, 290, 19.6, 206, 11.476, 0.488, -1.963, -13.897, -0.591, 2.377, 256, 17.6, 214, 14.054, 0.447, -1.118, -15.299, -0.486, 1.217, 214, 16.2, 219, 15.265, 0.476, -1.59, -16.788, -0.523, 1.749, 168, 14.8, 221, 16.649, 0.522, -2.775, -17.352, -0.544, 2.892, 118, 13.2, 229, 17.556, 0.539, -1.117, -19.306, -0.593, 1.229, 66, 11.6, 238, 19.242, 0.596, 1.991, -19.514, -0.604, -2.019, 8, 9.8, 236, 19.541, 0.551, 1.745, -17.929, -0.505, -1.601, -50, 8, 226, 17.894, 0.484, -1.952, -18.978, -0.513, 2.07, -104, 6.6, 226, 18.822, 0.51, -3.19, -20.545, -0.557, 3.482, -160, 5, 238, 20.828, 0.475, -0.641, -22.695, -0.518, 0.698, -222, 3.4, 246, 22.639, 0.452, 1.741, -20.702, -0.413, -1.592, -290, 2, 242, 20.757, 0.37, -0.525, -32.163, -0.573, 0.814, -352, 0.8, 236, 32, 0.533, -3.333, 0, 0, 0, -448, -0.8, 246),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 18
-
-[sub_resource type="Curve" id="creek_width"]
-_limits = [0.0, 14.0, 0.0, 1.0]
-_data = [Vector2(0, 4.6), 0.0, 0.0, 0, 0, Vector2(0.5, 6), 0.0, 0.0, 0, 0, Vector2(1, 7.4), 0.0, 0.0, 0, 0]
-point_count = 3
-
 [sub_resource type="Resource" id="leg_valley"]
 script = ExtResource("29")
+path = "Road"
 from = 40.0
 to = 556.0
 checkpoints = PackedFloat32Array(190, 385)
@@ -239,6 +481,7 @@ checkpoints = PackedFloat32Array(190, 385)
 [sub_resource type="Resource" id="leg_trail"]
 script = ExtResource("29")
 path = "Trail"
+from = 0.0
 to = 428.0
 checkpoints = PackedFloat32Array(80, 160, 262, 350)
 
@@ -251,305 +494,149 @@ checkpoints = PackedFloat32Array(330, 500, 640, 772, 905, 1122, 1240, 1430)
 
 [sub_resource type="Resource" id="valley_closed"]
 script = ExtResource("30")
+path = "Road"
 offset = 604.0
+closed_from = 0.0
 closed_until = 99999.0
 
 [sub_resource type="Resource" id="crossing_west"]
 script = ExtResource("30")
+path = "Road"
 offset = 766.0
+closed_from = 0.0
 closed_until = 99999.0
 
 [sub_resource type="Resource" id="crossing_east"]
 script = ExtResource("30")
+path = "Road"
 offset = 800.0
+closed_from = 0.0
 closed_until = 99999.0
 
 [sub_resource type="Resource" id="shelf_closed"]
 script = ExtResource("30")
 path = "ShelfRoad"
 offset = 186.0
+closed_from = 0.0
 closed_until = 99999.0
 
-[sub_resource type="Resource" id="spruce_tall"]
-script = ExtResource("11")
-mesh = ExtResource("8")
-far_mesh = ExtResource("9")
-detail_distance = 80.0
-material = ExtResource("10")
-spacing = 7.0
-highest = 96.0
-steepest = 0.95
-density_outside = 0.14
-smallest = 0.75
-largest = 1.35
-tint_a = Color(0.84, 0.82, 0.98, 1)
-tint_b = Color(1.06, 0.98, 1.04, 1)
-trunk_radius = 0.26
-
-[sub_resource type="Resource" id="spruce_short"]
-script = ExtResource("11")
-mesh = ExtResource("12")
-far_mesh = ExtResource("9")
-detail_distance = 75.0
-material = ExtResource("10")
-spacing = 8.5
-road_gap = 4.6
-highest = 104.0
-steepest = 0.95
-density_in_groves = 0.66
-density_outside = 0.1
-smallest = 0.55
-largest = 1.15
-tint_a = Color(0.8, 0.8, 0.98, 1)
-tint_b = Color(1.1, 1, 1, 1)
-trunk_radius = 0.22
-
-[sub_resource type="Resource" id="aspen"]
-script = ExtResource("11")
-mesh = ExtResource("13")
-far_mesh = ExtResource("14")
-detail_distance = 80.0
-material = ExtResource("10")
-spacing = 6.5
-road_gap = 4.6
-highest = 72.0
-steepest = 0.7
-density_in_groves = 0.74
-density_outside = 0.015
-grove_seed = 9
-largest = 1.25
-tint_a = Color(0.92, 1, 0.75, 1)
-tint_b = Color(1.22, 1, 0.42, 1)
-trunk_radius = 0.16
-
-[sub_resource type="Resource" id="aspen_young"]
-script = ExtResource("11")
-mesh = ExtResource("15")
-far_mesh = ExtResource("14")
-detail_distance = 70.0
-material = ExtResource("10")
-spacing = 6.0
-road_gap = 4.2
-highest = 74.0
-steepest = 0.7
-density_in_groves = 0.45
-density_outside = 0.01
-grove_seed = 9
-smallest = 0.6
-largest = 1.05
-tint_a = Color(1, 1, 0.62, 1)
-tint_b = Color(1.28, 0.94, 0.36, 1)
-trunk_radius = 0.12
-
-[sub_resource type="Resource" id="trail_spruce"]
-script = ExtResource("11")
-mesh = ExtResource("12")
-far_mesh = ExtResource("9")
-detail_distance = 75.0
-material = ExtResource("10")
-spacing = 3.6
-along_trail = true
-road_gap = 4.2
-road_reach = 11.0
-steepest = 0.95
-density_in_groves = 0.62
-density_outside = 0.34
-grove_seed = 4
-smallest = 0.7
-largest = 1.3
-tint_a = Color(0.84, 0.82, 0.98, 1)
-tint_b = Color(1.06, 0.98, 1.04, 1)
-trunk_radius = 0.22
-
-[sub_resource type="Resource" id="snag"]
-script = ExtResource("11")
-mesh = ExtResource("16")
-view_distance = 260.0
-material = ExtResource("17")
-spacing = 17.0
-road_gap = 5.5
-highest = 108.0
-steepest = 0.95
-density_in_groves = 0.35
-density_outside = 0.1
-smallest = 0.7
-largest = 1.2
-trunk_radius = 0.14
-
-[sub_resource type="Resource" id="krummholz"]
-script = ExtResource("11")
-mesh = ExtResource("18")
-view_distance = 230.0
-material = ExtResource("10")
-spacing = 6.5
-road_gap = 3.2
-lowest = 84.0
-highest = 117.0
-steepest = 0.8
-density_in_groves = 0.62
-density_outside = 0.16
-grove_seed = 2
-smallest = 0.55
-largest = 1.25
-tint_a = Color(0.95, 0.84, 0.95, 1)
-tint_b = Color(1.45, 1.06, 0.95, 1)
-
-[sub_resource type="Resource" id="willow"]
-script = ExtResource("11")
-mesh = ExtResource("19")
-view_distance = 170.0
-material = ExtResource("10")
-spacing = 2.6
-road_gap = 2.6
-near_water = 7.5
-density_in_groves = 0.85
-density_outside = 0.55
-grove_seed = 6
-smallest = 0.55
-largest = 1.45
-tint_a = Color(1, 1.05, 0.72, 1)
-tint_b = Color(1.75, 1.12, 0.5, 1)
-
-[sub_resource type="Resource" id="talus"]
-script = ExtResource("11")
-mesh = ExtResource("20")
-view_distance = 190.0
-material = ExtResource("17")
-spacing = 2.7
-road_gap = 1.6
-road_reach = 23.5
-flattest = 0.42
-steepest = 0.88
-density_outside = 0.45
-grove_seed = 12
-smallest = 0.18
-largest = 0.85
-
-[sub_resource type="Resource" id="talus_big"]
-script = ExtResource("11")
-mesh = ExtResource("21")
-view_distance = 340.0
-material = ExtResource("17")
-spacing = 9.0
-road_gap = 6.0
-flattest = 0.42
-steepest = 0.8
-density_in_groves = 0.6
-density_outside = 0.25
-grove_seed = 12
-largest = 2.3
-
-[sub_resource type="Resource" id="grass_tuft"]
-script = ExtResource("11")
-mesh = ExtResource("22")
-view_distance = 76.0
-material = ExtResource("23")
-casts_shadow = false
-spacing = 1.3
-road_gap = 0.35
-road_reach = 7.5
-highest = 104.0
-steepest = 0.6
-density_outside = 0.45
-grove_seed = 20
-smallest = 0.6
-largest = 1.3
-tint_a = Color(0.9, 1, 0.75, 1)
-tint_b = Color(1.3, 1.02, 0.6, 1)
-
-[sub_resource type="Resource" id="tall_grass"]
-script = ExtResource("11")
-mesh = ExtResource("24")
-view_distance = 92.0
-material = ExtResource("25")
-casts_shadow = false
-spacing = 1.9
-road_gap = 1.2
-road_reach = 17.0
-highest = 92.0
-steepest = 0.55
-density_in_groves = 0.75
-density_outside = 0.1
-grove_seed = 9
-smallest = 0.55
-largest = 1.1
-tint_a = Color(0.95, 0.92, 0.7, 1)
-tint_b = Color(1.2, 1, 0.75, 1)
-
-[sub_resource type="Resource" id="tundra_tuft"]
-script = ExtResource("11")
-mesh = ExtResource("24")
-view_distance = 84.0
-material = ExtResource("25")
-casts_shadow = false
-spacing = 1.7
-road_gap = 0.8
-road_reach = 12.0
-lowest = 88.0
-steepest = 0.6
-density_in_groves = 0.7
-density_outside = 0.35
-grove_seed = 31
-smallest = 0.28
-largest = 0.5
-tint_a = Color(1.05, 0.8, 0.5, 1)
-tint_b = Color(1.35, 0.86, 0.5, 1)
-
-[sub_resource type="Resource" id="wildflowers"]
-script = ExtResource("11")
-mesh = ExtResource("26")
-view_distance = 76.0
-material = ExtResource("23")
-casts_shadow = false
-spacing = 2.2
-road_gap = 0.8
-road_reach = 9.0
-steepest = 0.5
-density_in_groves = 0.6
-density_outside = 0.04
-grove_seed = 33
-smallest = 0.6
-largest = 1.1
-tint_a = Color(0.72, 0.8, 1.25, 1)
-tint_b = Color(1.15, 0.72, 0.95, 1)
-
-[sub_resource type="PanoramaSkyMaterial" id="sky_material"]
-panorama = ExtResource("31")
-energy_multiplier = 1.3
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+shader_parameter/air = ExtResource("sky_air")
+shader_parameter/clouds = ExtResource("sky_clouds")
+shader_parameter/energy = 3.0
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("sky_material")
+process_mode = 1
+radiance_size = 3
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
-ambient_light_color = Color(0.6, 0.72, 0.9, 1)
-ambient_light_sky_contribution = 0.4
-tonemap_mode = 2
-tonemap_exposure = 0.95
-tonemap_white = 5.0
-ssao_intensity = 1.6
-ssao_light_affect = 0.1
+ambient_light_energy = 1.0
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.0
+tonemap_agx_contrast = 1.32
+ssr_enabled = true
+ssr_max_steps = 48
+ssr_fade_in = 0.1
+ssr_fade_out = 2.0
+ssr_depth_tolerance = 0.3
+ssao_radius = 1.6
+ssao_intensity = 2.4
+ssao_power = 1.4
+ssao_detail = 0.6
+ssao_light_affect = 0.12
+ssao_ao_channel_affect = 0.4
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.8
 glow_enabled = true
-glow_intensity = 0.35
+glow_levels/2 = 0.6
+glow_levels/3 = 0.8
+glow_levels/4 = 0.6
+glow_levels/5 = 0.4
+glow_intensity = 0.32
+glow_strength = 0.95
+glow_bloom = 0.02
+glow_blend_mode = 1
+glow_hdr_threshold = 1.35
+glow_hdr_scale = 1.4
 fog_enabled = true
-fog_light_color = Color(0.7, 0.79, 0.9, 1)
-fog_sun_scatter = 0.06
-fog_density = 0.0008
+fog_light_color = Color(0.869, 0.950, 1.000, 1)
+fog_light_energy = 0.759
+fog_sun_scatter = 0.10
+fog_density = 0.00042
+fog_aerial_perspective = 0.45
 fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0019
+volumetric_fog_albedo = Color(0.869, 0.950, 1.000, 1)
+volumetric_fog_anisotropy = 0.55
+volumetric_fog_length = 150.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_ambient_inject = 0.35
+volumetric_fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_contrast = 1.08
-adjustment_saturation = 1.1
+adjustment_contrast = 1.02
+adjustment_saturation = 1.08
 
-[sub_resource type="StandardMaterial3D" id="lowland_material"]
-albedo_color = Color(0.24, 0.29, 0.19, 1)
-metallic_specular = 0.0
+[sub_resource type="Curve3D" id="road_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 14.667, 0.267, -2.667, -436, 2.2, 214, -14.704, -0.245, 2.451, 17.299, 0.288, -2.883, -392, 3, 206, -17.534, -0.301, -0.313, 20.273, 0.348, 0.362, -340, 3.8, 198, -20.135, -0.409, -2.389, 19.244, 0.391, 2.283, -280, 5, 208, -19.237, -0.425, 2.342, 19.779, 0.437, -2.408, -222, 6.2, 212, -19.132, -0.487, 5.566, 17.545, 0.446, -5.104, -165, 7.6, 194, -18.227, -0.444, 1.29, 20.05, 0.489, -1.419, -112, 9, 180, -19.709, -0.489, -3.942, 20.475, 0.508, 4.095, -52, 10.4, 186, -20.597, -0.576, -3.433, 19.739, 0.552, 3.29, 8, 12, 204, -19.958, -0.649, 1.452, 16.952, 0.551, -1.233, 68, 13.8, 206, -16.653, -0.643, 3.399, 16.013, 0.619, -3.268, 118, 15.6, 196, -15.874, -0.759, 3.888, 16.811, 0.804, -4.117, 166, 17.6, 186, -16.844, -0.974, 3.981, 19.849, 1.148, -4.692, 216, 20.4, 172, -20.039, -1.244, 3.8, 18.63, 1.156, -3.533, 276, 24, 160, -18.713, -1.19, 3.062, 17.958, 1.142, -2.939, 332, 27.6, 150, -17.869, -1.184, 3.436, 16.832, 1.115, -3.237, 386, 31, 142, -16.667, -1.167, 4, 0, 0, 0, 436, 34.5, 130),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 17
 
-[sub_resource type="PlaneMesh" id="lowland"]
-size = Vector2(3000, 3000)
+[sub_resource type="Curve" id="road_width"]
+max_value = 14.0
+_data = [Vector2(0, 8.4), 0.0, 0.0, 0, 0, Vector2(1, 7.6), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[node name="LostLodePass" type="Node3D" unique_id=2125916968]
+[sub_resource type="Curve3D" id="shelfroad_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -17.333, 0.5, 4.667, 436, 46.5, 30, 17.355, -0.563, -4.584, -17.978, 0.583, 4.749, 384, 48, 44, 18.152, -0.732, -4.034, -17.87, 0.721, 3.971, 330, 50, 58, 18.256, -0.921, -1.352, -17.963, 0.906, 1.331, 276, 52.4, 68, 17.857, -1.286, 2.359, -17.636, 1.27, -2.329, 222, 55.6, 66, 17.469, -1.611, 3.359, -17.222, 1.589, -3.312, 170, 60.4, 54, 17.534, -1.668, 0.331, -18.108, 1.723, -0.342, 118, 65.2, 46, 18.111, -1.963, -0, -16.786, 1.819, 0, 64, 70.6, 52, 15.886, -1.972, 5.424, -12.25, 1.521, -4.183, 14, 76.6, 46, 3.406, -1.699, 12.488, -2.608, 1.301, -9.561, -18, 81.1, 24, -9.124, -1.218, 3.871, 14.235, 1.901, -6.039, 2, 85.6, 2, -15.463, -1.682, -0, 17.448, 1.898, 0, 48, 90.4, -4, -17.445, -2.099, -0.335, 17.381, 2.091, 0.334, 100, 96.4, 2, -16.945, -2.197, 3.883, 15.446, 2.003, -3.54, 152, 103, -2, -12.097, -2.269, 10.236, 6.922, 1.298, -5.857, 196, 109, -20, 4.499, -1.343, 7.873, -5.917, 1.767, -10.354, 204, 113.5, -46, 11.372, -1.2, 3.591, -14.215, 1.5, -4.489, 172, 118.3, -62, 14.039, -0.472, 5.014, -14.33, 0.482, -5.118, 128, 121.9, -70, 13.271, -0, 7.445, -14.063, 0, -7.889, 88, 122.8, -92, 15.098, 1.782, 5.662, -17.265, -2.038, -6.474, 46, 118, -116, 18.247, 2.332, 2.654, -18.519, -2.367, -2.694, -8, 111.1, -128, 18.321, 2.437, 3.817, -14.059, -1.87, -2.929, -64, 103.9, -132, 10.154, 2.135, 10.154, -6.667, -1.402, -6.667, -104, 98.2, -148, -5.23, 1.253, 7.845, 7.615, -1.825, -11.422, -108, 93.4, -176, -13.188, 1.189, 3.81, 17.399, -1.569, -5.026, -72, 88.9, -196, -18.036, 1.043, 1.64, 18.637, -1.078, -1.694, -18, 85, -202, -18.401, 0.861, 3.408, 17.832, -0.835, -3.302, 38, 82.3, -206, -15.215, 0.881, 9.869, 10.86, -0.629, -7.044, 90, 79.9, -222, 0.417, 0.513, 12.938, -0.413, -0.507, -12.8, 112, 77.8, -254, 11.137, 0.126, 6.321, -14.906, -0.169, -8.46, 88, 76.6, -284, 17.008, 0.091, 2.126, -20.518, -0.109, -2.565, 38, 76.3, -296, 20.677, -0, -0, -21.344, 0, 0, -24, 76, -298, 21.213, -0.301, -2.357, -20.921, 0.297, 2.325, -88, 76.6, -296, 20.517, -0.804, -4.709, -20.174, 0.791, 4.63, -150, 78.4, -284, 20.36, -1.441, -3.733, -19.77, 1.399, 3.625, -210, 82, -268, 20, -1.75, -2, 0, 0, 0, -270, 87.25, -262),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 36
+
+[sub_resource type="Curve" id="shelfroad_width"]
+max_value = 14.0
+_data = [Vector2(0, 6.6), 0.0, 0.0, 0, 0, Vector2(0.4, 6.4), 0.0, 0.0, 0, 0, Vector2(0.55, 7.2), 0.0, 0.0, 0, 0, Vector2(0.7, 6.6), 0.0, 0.0, 0, 0, Vector2(1, 7.6), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve3D" id="trail_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 9.505, 0.363, -2.173, 111.765, 15.361, 197.355, -9.027, -0, -3.686, 9.187, 0, 3.751, 140, 15.4, 205, -8.434, -0, -5.229, 8.251, 0, 5.116, 166, 14.4, 219.5, -8.775, -0.293, -4.153, 10.101, 0.338, 4.78, 190, 15.6, 236, -11.073, -0.227, -1.51, 11.234, 0.23, 1.532, 222, 16.4, 246, -11.076, -0.283, 2.423, 10.647, 0.272, -2.329, 256, 17, 245, -8.594, -0.543, 6.703, 8.622, 0.544, -6.725, 286, 18.4, 232, -5.425, -0.852, 9.493, 5.344, 0.839, -9.351, 306, 20.35, 206, -3.969, -1.309, 10.012, 3.364, 1.109, -8.488, 318, 24, 176, -2.374, -1.548, 8.816, 2.322, 1.515, -8.626, 328, 27.6, 150.5, 1.054, -2.402, 8.871, -1.023, 2.331, -8.606, 332, 34, 124, 5.252, -2.371, 6.894, -5.742, 2.592, -7.537, 322, 42, 100, 8.196, -1.468, 4.754, -8.674, 1.554, -5.031, 300, 49, 82, 9.764, -0.804, 2.287, -10.6, 0.873, -2.483, 272, 52.4, 71, 10.856, -0.678, 0.82, 0, 0, 0, 239.494, 54.428, 67.829),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 15
+
+[sub_resource type="Curve" id="trail_width"]
+max_value = 14.0
+_data = [Vector2(0, 4.4), 0.0, 0.0, 0, 0, Vector2(1, 4.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve3D" id="creek_line"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -12.667, -0.967, 2.667, 448, 32.5, 168, 12.705, 1.003, -2.479, -14.631, -1.155, 2.855, 410, 29.6, 176, 14.462, 1.203, -3.616, -13.601, -1.131, 3.4, 366, 26, 184, 13.467, 1.133, -3.898, -11.882, -1, 3.439, 326, 22.6, 197, 12.02, 0.829, -2.919, -11.314, -0.781, 2.748, 290, 19.6, 206, 11.476, 0.488, -1.963, -13.897, -0.591, 2.377, 256, 17.6, 214, 14.054, 0.447, -1.118, -15.299, -0.486, 1.217, 214, 16.2, 219, 15.265, 0.476, -1.59, -16.788, -0.523, 1.749, 168, 14.8, 221, 16.649, 0.522, -2.775, -17.352, -0.544, 2.892, 118, 13.2, 229, 17.556, 0.539, -1.117, -19.306, -0.593, 1.229, 66, 11.6, 238, 19.242, 0.596, 1.991, -19.514, -0.604, -2.019, 8, 9.8, 236, 19.541, 0.551, 1.745, -17.929, -0.505, -1.601, -50, 8, 226, 17.894, 0.484, -1.952, -18.978, -0.513, 2.07, -104, 6.6, 226, 18.822, 0.51, -3.19, -20.545, -0.557, 3.482, -160, 5, 238, 20.828, 0.475, -0.641, -22.695, -0.518, 0.698, -222, 3.4, 246, 22.639, 0.452, 1.741, -20.702, -0.413, -1.592, -290, 2, 242, 20.757, 0.37, -0.525, -32.163, -0.573, 0.814, -352, 0.8, 236, 32, 0.533, -3.333, 0, 0, 0, -448, -0.8, 246),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
+
+[sub_resource type="Curve" id="creek_width"]
+max_value = 14.0
+_data = [Vector2(0, 4.6), 0.0, 0.0, 0, 0, Vector2(0.5, 6.0), 0.0, 0.0, 0, 0, Vector2(1, 7.4), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="LostLodePass" type="Node3D"]
 script = ExtResource("33")
 size = Vector2i(896, 768)
 random_seed = 23
@@ -559,7 +646,7 @@ grass = ExtResource("34")
 terrain_material = ExtResource("35")
 trail_material = ExtResource("36")
 
-[node name="Road" type="Path3D" parent="." unique_id=1257950955]
+[node name="Road" type="Path3D" parent="."]
 curve = SubResource("road_line")
 script = ExtResource("32")
 width = SubResource("road_width")
@@ -567,40 +654,41 @@ ground = ExtResource("7")
 bank = 0.3
 blocked = PackedVector2Array(0, 27, 627, 665, 854, 892)
 
-[node name="ShelfRoad" type="Path3D" parent="." unique_id=1224127623]
+[node name="ShelfRoad" type="Path3D" parent="."]
 curve = SubResource("shelfroad_line")
 script = ExtResource("32")
 width = SubResource("shelfroad_width")
 ground = ExtResource("7")
 bank = 0.25
-sections = Array[ExtResource("1")]([SubResource("dirt_shelf"), SubResource("rocky_shelf")])
 blocked = PackedVector2Array(0, 35)
+sections = Array[ExtResource("1")]([SubResource("dirt_shelf"), SubResource("rocky_shelf")])
 
-[node name="Trail" type="Path3D" parent="." unique_id=2087761420]
+[node name="Trail" type="Path3D" parent="."]
 curve = SubResource("trail_line")
 script = ExtResource("32")
 width = SubResource("trail_width")
 ground = ExtResource("6")
+bank = 0.35
 sections = Array[ExtResource("1")]([SubResource("trailhead"), SubResource("creek"), SubResource("bog"), SubResource("spruce"), SubResource("rocky_ford"), SubResource("rockslide"), SubResource("climb"), SubResource("washout")])
-blocked = PackedVector2Array()
 
-[node name="Obstacles" type="Node3D" parent="Trail" unique_id=1921930453]
+[node name="Obstacles" type="Node3D" parent="Trail"]
 script = ExtResource("37")
 boulders = Array[Mesh]([ExtResource("21"), ExtResource("20"), ExtResource("38")])
+boulder_looks = Array[Mesh]([ExtResource("rock_boulder_a_look"), ExtResource("rock_boulder_b_look"), ExtResource("rock_boulder_c_look")])
 fallen_tree = ExtResource("39")
 trail_sign = ExtResource("40")
 material = ExtResource("17")
+rock_material = ExtResource("rock_granite")
 
-[node name="Creek" type="Path3D" parent="." unique_id=238146742]
+[node name="Creek" type="Path3D" parent="."]
 curve = SubResource("creek_line")
 script = ExtResource("41")
-deepest = 0.75
-material = ExtResource("42")
 width = SubResource("creek_width")
 ground = ExtResource("2")
-blocked = PackedVector2Array()
+deepest = 0.75
+material = ExtResource("42")
 
-[node name="Lake" type="Node3D" parent="." unique_id=1345872119]
+[node name="Lake" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 74.4, -250)
 script = ExtResource("43")
 radii = Vector2(66, 25)
@@ -610,7 +698,7 @@ reach = 2.5
 bed = ExtResource("2")
 material = ExtResource("44")
 
-[node name="Route" type="Node3D" parent="." unique_id=1009057518]
+[node name="Route" type="Node3D" parent="."]
 script = ExtResource("45")
 info = ExtResource("46")
 legs = Array[ExtResource("29")]([SubResource("leg_valley"), SubResource("leg_trail"), SubResource("leg_pass")])
@@ -619,216 +707,229 @@ post_scene = ExtResource("47")
 arch_scene = ExtResource("48")
 barrier_scene = ExtResource("49")
 
-[node name="Landmarks" type="Node3D" parent="." unique_id=955483341]
+[node name="Landmarks" type="Node3D" parent="."]
 
-[node name="Mark0" type="Marker3D" parent="Landmarks" unique_id=1744429150]
+[node name="Mark0" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 212, -42)
 
-[node name="Mark1" type="Marker3D" parent="Landmarks" unique_id=1614076356]
+[node name="Mark1" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 206, -54)
 
-[node name="Mark2" type="Marker3D" parent="Landmarks" unique_id=66638179]
+[node name="Mark2" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -255, 190, -70)
 
-[node name="Mark3" type="Marker3D" parent="Landmarks" unique_id=1072667680]
+[node name="Mark3" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 172, -62)
 
-[node name="Mark4" type="Marker3D" parent="Landmarks" unique_id=1444634570]
+[node name="Mark4" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 160, -70)
 
-[node name="Mark5" type="Marker3D" parent="Landmarks" unique_id=203670263]
+[node name="Mark5" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 176, -48)
 
-[node name="Mark6" type="Marker3D" parent="Landmarks" unique_id=1297287805]
+[node name="Mark6" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 268, 206, -84)
 
-[node name="Mark7" type="Marker3D" parent="Landmarks" unique_id=1442111282]
+[node name="Mark7" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 222, -128)
 
-[node name="Mark8" type="Marker3D" parent="Landmarks" unique_id=1570693277]
+[node name="Mark8" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385, 205, -130)
 
-[node name="Mark9" type="Marker3D" parent="Landmarks" unique_id=1807336425]
+[node name="Mark9" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430, 190, -90)
 
-[node name="Mark10" type="Marker3D" parent="Landmarks" unique_id=777113258]
+[node name="Mark10" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 150, -20)
 
-[node name="Mark11" type="Marker3D" parent="Landmarks" unique_id=532216438]
+[node name="Mark11" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 120, -20)
 
-[node name="Mark12" type="Marker3D" parent="Landmarks" unique_id=803812722]
+[node name="Mark12" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 120, 352)
 
-[node name="Mark13" type="Marker3D" parent="Landmarks" unique_id=875489971]
+[node name="Mark13" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 138, 350)
 
-[node name="Mark14" type="Marker3D" parent="Landmarks" unique_id=2031060780]
+[node name="Mark14" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230, 150, 352)
 
-[node name="Mark15" type="Marker3D" parent="Landmarks" unique_id=864259156]
+[node name="Mark15" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 160, 350)
 
-[node name="Mark16" type="Marker3D" parent="Landmarks" unique_id=4012509]
+[node name="Mark16" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 168, 352)
 
-[node name="Mark17" type="Marker3D" parent="Landmarks" unique_id=863147]
+[node name="Mark17" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 172, 350)
 
-[node name="Mark18" type="Marker3D" parent="Landmarks" unique_id=1959395819]
+[node name="Mark18" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 170, 352)
 
-[node name="Mark19" type="Marker3D" parent="Landmarks" unique_id=1475997699]
+[node name="Mark19" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 160, 340)
 
-[node name="Mark20" type="Marker3D" parent="Landmarks" unique_id=444406763]
+[node name="Mark20" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430, 150, 320)
 
-[node name="Mark21" type="Marker3D" parent="Landmarks" unique_id=1077451732]
+[node name="Mark21" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 150, -352)
 
-[node name="Mark22" type="Marker3D" parent="Landmarks" unique_id=412678506]
+[node name="Mark22" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 170, -362)
 
-[node name="Mark23" type="Marker3D" parent="Landmarks" unique_id=666181609]
+[node name="Mark23" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220, 186, -366)
 
-[node name="Mark24" type="Marker3D" parent="Landmarks" unique_id=628658785]
+[node name="Mark24" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110, 196, -370)
 
-[node name="Mark25" type="Marker3D" parent="Landmarks" unique_id=1748310402]
+[node name="Mark25" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 200, -368)
 
-[node name="Mark26" type="Marker3D" parent="Landmarks" unique_id=301170145]
+[node name="Mark26" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 196, -366)
 
-[node name="Mark27" type="Marker3D" parent="Landmarks" unique_id=1231681798]
+[node name="Mark27" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 190, -350)
 
-[node name="Mark28" type="Marker3D" parent="Landmarks" unique_id=545194989]
+[node name="Mark28" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 184, -300)
 
-[node name="Mark29" type="Marker3D" parent="Landmarks" unique_id=1548947978]
+[node name="Mark29" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 196, -240)
 
-[node name="Mark30" type="Marker3D" parent="Landmarks" unique_id=106462791]
+[node name="Mark30" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230, 150, -215)
 
-[node name="Mark31" type="Marker3D" parent="Landmarks" unique_id=1456519657]
+[node name="Mark31" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 112, -180)
 
-[node name="Mark32" type="Marker3D" parent="Landmarks" unique_id=1657100679]
+[node name="Mark32" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 118, -170)
 
-[node name="Mark33" type="Marker3D" parent="Landmarks" unique_id=496618994]
+[node name="Mark33" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230, 112, -168)
 
-[node name="Mark34" type="Marker3D" parent="Landmarks" unique_id=645047692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 74, -250)
+[node name="Mark34" type="Marker3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 74.0, -250)
 
-[node name="Mark35" type="Marker3D" parent="Landmarks" unique_id=1608007680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 74, -248)
+[node name="Mark35" type="Marker3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 74.0, -248)
 
-[node name="Mark36" type="Marker3D" parent="Landmarks" unique_id=1777174418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 74, -250)
+[node name="Mark36" type="Marker3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 74.0, -250)
 
-[node name="Mark37" type="Marker3D" parent="Landmarks" unique_id=570175934]
+[node name="Mark37" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 30, 120)
 
-[node name="Mark38" type="Marker3D" parent="Landmarks" unique_id=1702456345]
+[node name="Mark38" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 44, 110)
 
-[node name="Mark39" type="Marker3D" parent="Landmarks" unique_id=163148452]
+[node name="Mark39" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 56, 96)
 
-[node name="Mark40" type="Marker3D" parent="Landmarks" unique_id=442627004]
+[node name="Mark40" type="Marker3D" parent="Landmarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 60, 100)
 
-[node name="Buildings" type="Node3D" parent="." unique_id=1976777800]
-physics_interpolation_mode = 2
+[node name="Buildings" type="Node3D" parent="."]
 
-[node name="Mill" parent="Buildings" unique_id=1428537351 instance=ExtResource("50")]
-transform = Transform3D(0.99756, 0, 0.069756, 0, 1, 0, -0.069756, 0, 0.99756, 72, 81.23559, 25)
+[node name="Mill" parent="Buildings" instance=ExtResource("50")]
+transform = Transform3D(0.99756, 0, 0.069756, 0, 1, 0, -0.069756, 0, 0.99756, 72, 0, 25)
 metadata/lift = -3.2
 
-[node name="Headframe" parent="Buildings" unique_id=435307211 instance=ExtResource("51")]
-transform = Transform3D(0.88295, 0, 0.46947, 0, 1, 0, -0.46947, 0, 0.88295, 24, 83.34456, 22)
+[node name="Headframe" parent="Buildings" instance=ExtResource("51")]
+transform = Transform3D(0.88295, 0, 0.46947, 0, 1, 0, -0.46947, 0, 0.88295, 24, 0, 22)
 
-[node name="CabinValley" parent="Buildings" unique_id=810032981 instance=ExtResource("52")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, 5.790603, 178)
+[node name="CabinValley" parent="Buildings" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -352, 0, 178)
 
-[node name="CabinLake" parent="Buildings" unique_id=1851258299 instance=ExtResource("52")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 81.108955, -318)
+[node name="CabinLake" parent="Buildings" instance=ExtResource("52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -122, 0, -318)
 
-[node name="CabinMine" parent="Buildings" unique_id=1021396244 instance=ExtResource("52")]
-transform = Transform3D(0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, 0.98481, 118, 84.210365, 22)
+[node name="CabinMine" parent="Buildings" instance=ExtResource("52")]
+transform = Transform3D(0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, 0.98481, 118, 0, 22)
 
-[node name="Slide" parent="Buildings" unique_id=1940330855 instance=ExtResource("53")]
-transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, 196, 19.219803, 178.5)
+[node name="Slide" parent="Buildings" instance=ExtResource("53")]
+transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, 196, 0, 178.5)
 
-[node name="SlideWest" parent="Buildings" unique_id=816270355 instance=ExtResource("53")]
-transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -422, 2.4415352, 211.4)
+[node name="SlideWest" parent="Buildings" instance=ExtResource("53")]
+transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -422, 0, 211.4)
 
-[node name="SlideEast" parent="Buildings" unique_id=383684177 instance=ExtResource("53")]
-transform = Transform3D(-0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, -0.25882, 414, 32.940334, 136)
+[node name="SlideEast" parent="Buildings" instance=ExtResource("53")]
+transform = Transform3D(-0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, -0.25882, 414, 0, 136)
 
-[node name="SlideShelf" parent="Buildings" unique_id=409753188 instance=ExtResource("53")]
-transform = Transform3D(0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, 0.25882, 415, 47.11996, 36)
+[node name="SlideShelf" parent="Buildings" instance=ExtResource("53")]
+transform = Transform3D(0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, 0.25882, 415, 0, 36)
 
-[node name="Scenery" type="Node3D" parent="." unique_id=880418927]
+[node name="Scenery" type="Node3D" parent="."]
 script = ExtResource("54")
 plants = Array[ExtResource("11")]([SubResource("spruce_tall"), SubResource("spruce_short"), SubResource("aspen"), SubResource("aspen_young"), SubResource("trail_spruce"), SubResource("snag"), SubResource("krummholz"), SubResource("willow"), SubResource("talus"), SubResource("talus_big"), SubResource("grass_tuft"), SubResource("tall_grass"), SubResource("tundra_tuft"), SubResource("wildflowers")])
 prop_material = ExtResource("17")
-rock_mesh = ExtResource("20")
+rock_mesh = ExtResource("rock_boulder_b_look")
+rock_material = ExtResource("rock_granite")
 rock_count = 150
 farm_count = 0
 hay_bale_mesh = ExtResource("55")
 fence_mesh = ExtResource("56")
 fence_share = 0.0
-building_clearance = 11.0
 corner_sign = ExtResource("57")
 sign_radius = 30.0
+building_clearance = 11.0
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=290931952]
-transform = Transform3D(0.770826, 0.394885, -0.499894, 0, 0.784706, 0.619868, 0.637046, -0.47781, 0.604871, 0, 60, 0)
-light_color = Color(1, 0.94, 0.84, 1)
-light_energy = 1.75
-light_specular = 0.55
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.770826, 0.394885, -0.499894, -0, 0.784706, 0.619868, 0.637046, -0.47781, 0.604871, 0, 60, 0)
+light_color = Color(1.000, 0.945, 0.862, 1)
+light_energy = 2.727
+light_angular_distance = 0.5
+light_volumetric_fog_energy = 1.4
+light_specular = 1.0
 shadow_enabled = true
-shadow_opacity = 0.86
-directional_shadow_mode = 1
-directional_shadow_split_1 = 0.22
-directional_shadow_max_distance = 150.0
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 0.9
+shadow_contact_shadows_allow = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 260.0
+directional_shadow_fade_start = 0.85
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=906208373]
+
+
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
 
-[node name="Mountains" type="MeshInstance3D" parent="." unique_id=1723298611]
-material_override = ExtResource("58")
+[node name="Mountains" type="MeshInstance3D" parent="."]
+material_override = ExtResource("far_land_look")
 cast_shadow = 0
-mesh = ExtResource("59")
+mesh = ExtResource("far_land")
 
-[node name="Lowland" type="MeshInstance3D" parent="." unique_id=2049546847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
-material_override = SubResource("lowland_material")
+[node name="FarTrees" type="MeshInstance3D" parent="."]
+material_override = ExtResource("far_trees_look_0")
 cast_shadow = 0
-mesh = SubResource("lowland")
+mesh = ExtResource("far_trees_0")
 
-[node name="Ambience" type="Node3D" parent="." unique_id=1013770755]
+[node name="Ambience" type="Node3D" parent="."]
 script = ExtResource("60")
 breeze = ExtResource("61")
 breeze_db = -4.0
+insects_db = -10.0
 birds = Array[AudioStream]([ExtResource("62"), ExtResource("63"), ExtResource("64"), ExtResource("65"), ExtResource("66"), ExtResource("67")])
-quiet_time = Vector2(2.5, 9)
 water = ExtResource("68")
+water_db = 0.0
+quiet_time = Vector2(2.5, 9)
 
-[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=1352200161]
+[node name="Breeze" type="AudioStreamPlayer" parent="Ambience"]
 bus = &"Nature"
 
-[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=1539678259]
+[node name="Insects" type="AudioStreamPlayer" parent="Ambience"]
 bus = &"Nature"
 
-[node name="Bird" type="Node3D" parent="Ambience" unique_id=1982182420]
+[node name="Bird" type="Node3D" parent="Ambience"]
 script = ExtResource("69")
 bus = &"Bird"
 voices = 3
@@ -836,7 +937,7 @@ unit_size = 14.0
 max_db = 3.0
 width = 0.8
 
-[node name="Water" type="Node3D" parent="Ambience" unique_id=306137234]
+[node name="Water" type="Node3D" parent="Ambience"]
 script = ExtResource("69")
 bus = &"Water"
 voices = 2

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/ui/map_water.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/colour = Color(0.063, 0.078, 0.094, 1)
+shader_parameter/line_colour = Color(0.62, 0.7, 0.78, 1)
+shader_parameter/strength = 0.055
+shader_parameter/hills = 300.0
+shader_parameter/steps = 9.0

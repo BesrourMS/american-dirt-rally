@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cmt50kufq6egh"
+path="res://.godot/imported/creosote_far.obj-8442b0d6b1be0efb837d358de4b14934.mesh"
+
+[deps]
+
+files=["res://.godot/imported/creosote_far.obj-8442b0d6b1be0efb837d358de4b14934.mesh"]
+
+source_file="res://assets/models/creosote_far.obj"
+dest_files=["res://.godot/imported/creosote_far.obj-8442b0d6b1be0efb837d358de4b14934.mesh", "res://.godot/imported/creosote_far.obj-8442b0d6b1be0efb837d358de4b14934.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

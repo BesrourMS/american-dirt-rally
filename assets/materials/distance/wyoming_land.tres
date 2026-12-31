@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/distant_land.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sky/wyoming_land.webp" id="2"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_colour.webp" id="3"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_normal.webp" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground/macro.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/land = ExtResource("2")
+shader_parameter/ground_colour = ExtResource("3")
+shader_parameter/ground_normal = ExtResource("4")
+shader_parameter/macro = ExtResource("5")
+shader_parameter/plain_layer = 5
+shader_parameter/plain_tint = Color(0.45, 0.455, 0.375, 1)
+shader_parameter/other_tint = Color(0.53, 0.5, 0.4, 1)
+shader_parameter/rock_layer = 8
+shader_parameter/rock_tint = Color(0.5, 0.485, 0.475, 1)
+shader_parameter/band_tint = Color(0.55, 0.47, 0.41, 1)
+shader_parameter/band_height = 26.0
+shader_parameter/scree_tint = Color(0.53, 0.48, 0.415, 1)
+shader_parameter/forest_tint = Color(0.145, 0.175, 0.135, 1)
+shader_parameter/rock_slope = Vector2(0.58, 0.95)
+shader_parameter/snow = Vector2(330, 470)

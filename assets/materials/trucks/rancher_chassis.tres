@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/truck_body.gdshader" id="1"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_colour.webp" id="2"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/ground/ground_normal.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ground/macro.png" id="4"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/ground_colour = ExtResource("2")
+shader_parameter/ground_normal = ExtResource("3")
+shader_parameter/macro = ExtResource("4")
+shader_parameter/front_wheel = -1.425
+shader_parameter/rear_wheel = 1.425
+shader_parameter/paint = Color(0.1, 0.098, 0.095, 1)
+shader_parameter/metallic = 0.2
+shader_parameter/roughness = 0.7
+shader_parameter/grain_depth = 0.6
+shader_parameter/mud_amount = 0.95

@@ -3,13 +3,13 @@ extends BaseButton
 ## A pin on the map with the name of its region. Its middle is the tip of the pin. It shows a tick
 ## when the region is won, and a padlock while it is closed.
 
-const READY := Color(1.0, 0.68, 0.14)
-const LATER := Color(0.66, 0.62, 0.55)
-const DONE := Color(0.42, 0.90, 0.40)
-const INK := Color(0.10, 0.08, 0.06)
+const READY := UiColours.ACCENT
+const LATER := Color(0.55, 0.585, 0.62)
+const DONE := UiColours.GOOD
+const INK := UiColours.INK
 const HEAD := 11.0  ## Radius of the pin's head, pixels.
 const HEIGHT := 27.0  ## From its tip to the middle of the head.
-const LETTERS := 19
+const LETTERS := 16
 
 var region: RallyRegion
 var is_locked := false:
@@ -65,26 +65,39 @@ func _draw() -> void:
 	var head := tip - Vector2(_shake, HEIGHT)
 	var is_lit := has_focus() or is_hovered()
 	var colour := DONE if is_done else (LATER if is_locked or region.stages.is_empty() else READY)
-	var reach := HEAD + (3.0 if is_lit else 0.0)
-	_draw_pin(tip, head, reach + 2.5, INK)
-	_draw_pin(tip, head, reach, colour.lightened(0.25) if is_lit else colour)
+	draw_set_transform(tip, 0.0, Vector2(1.0, 0.45))  # The spot on the ground that the pin stands on.
+	draw_circle(Vector2.ZERO, 8.0, Color(colour, 0.30), true, -1.0, true)
+	draw_arc(Vector2.ZERO, 8.0, 0.0, TAU, 32, Color(colour, 0.9), 1.6, true)
+	draw_set_transform(Vector2.ZERO)
+	var reach := HEAD + (2.5 if is_lit else 0.0)
+	_draw_pin(tip, head, reach + 2.0, Color(INK, 0.95))
+	_draw_pin(tip, head, reach, colour)
+	draw_circle(head, reach - 2.6, colour if is_lit else INK, true, -1.0, true)
+	var sign := INK if is_lit else colour
 	if is_done:
-		draw_polyline(PackedVector2Array([head + Vector2(-5.0, 0.0), head + Vector2(-1.5, 4.0), head + Vector2(5.5, -4.5)]), INK, 3.0, true)
+		draw_polyline(PackedVector2Array([head + Vector2(-4.4, 0.3), head + Vector2(-1.4, 3.4), head + Vector2(4.6, -3.6)]), sign, 2.4, true)
 	elif is_locked:
-		_draw_padlock(head)
+		_draw_padlock(head, sign)
 	else:
-		draw_circle(head, reach * 0.42, INK)
+		draw_circle(head, 3.4, sign, true, -1.0, true)
 	if _ring >= 0.0:
-		draw_arc(head, HEAD + _ring * 46.0, 0.0, TAU, 48, Color(READY.lightened(0.3), 1.0 - _ring), 4.0, true)
-	var font := get_theme_default_font()
-	var line := Vector2(0.0, tip.y + LETTERS + 2.0)
-	draw_string_outline(font, line, region.title, HORIZONTAL_ALIGNMENT_CENTER, size.x, LETTERS, 8, INK)
-	draw_string(font, line, region.title, HORIZONTAL_ALIGNMENT_CENTER, size.x, LETTERS, Color.WHITE if is_lit else (LATER.lightened(0.25) if is_locked else Color(0.96, 0.91, 0.82)))
+		draw_arc(head, HEAD + _ring * 46.0, 0.0, TAU, 48, Color(READY.lightened(0.3), 1.0 - _ring), 3.0, true)
+	_draw_name(tip.y + 10.0, colour, is_lit)
 
 
-func _draw_padlock(middle: Vector2) -> void:
-	draw_rect(Rect2(middle + Vector2(-5.5, -1.0), Vector2(11.0, 8.0)), INK)
-	draw_arc(middle + Vector2(0.0, -1.0), 3.8, PI, TAU, 12, INK, 2.4, true)
+## The name of the region on a small plate below the pin.
+func _draw_name(top: float, colour: Color, is_lit: bool) -> void:
+	var font := get_theme_font(&"font", &"Caption")
+	var width := font.get_string_size(region.title, HORIZONTAL_ALIGNMENT_LEFT, -1.0, LETTERS).x + 18.0
+	var plate := Rect2((size.x - width) * 0.5, top, width, LETTERS + 8.0)
+	draw_rect(plate, colour if is_lit else Color(INK, 0.80))
+	var line := Vector2(plate.position.x + 9.0, plate.position.y + LETTERS + 1.0)
+	draw_string(font, line, region.title, HORIZONTAL_ALIGNMENT_LEFT, -1.0, LETTERS, INK if is_lit else (LATER.lightened(0.15) if is_locked else UiColours.TEXT))
+
+
+func _draw_padlock(middle: Vector2, colour: Color) -> void:
+	draw_rect(Rect2(middle + Vector2(-4.5, -1.0), Vector2(9.0, 6.5)), colour)
+	draw_arc(middle + Vector2(0.0, -1.0), 3.0, PI, TAU, 12, colour, 1.8, true)
 
 
 func _draw_pin(tip: Vector2, head: Vector2, reach: float, colour: Color) -> void:

@@ -1,34 +1,37 @@
-[gd_scene format=3 uid="uid://cp0h2fmo676gg"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://bm41y2ae7vr6o" path="res://scripts/rally/stage_arch.gd" id="1"]
-[ext_resource type="ArrayMesh" uid="uid://ca24po6bcrgh0" path="res://assets/models/arch_leg.obj" id="2"]
-[ext_resource type="Shader" uid="uid://bdeu2b5jki1kh" path="res://assets/materials/banner.gdshader" id="3"]
-[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="4"]
-
-[sub_resource type="BoxShape3D" id="tower"]
-size = Vector3(0.6, 5.2, 0.6)
+[ext_resource type="FontFile" path="res://assets/ui/fonts/barlow-condensed-800-italic.woff2" id="letters"]
+[ext_resource type="Script" path="res://scripts/rally/stage_arch.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arch_leg.obj" id="2"]
+[ext_resource type="Shader" path="res://assets/materials/banner.gdshader" id="3"]
+[ext_resource type="Material" path="res://assets/materials/props/prop.tres" id="4"]
 
 [sub_resource type="ShaderMaterial" id="banner"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("3")
-shader_parameter/width = 10.0
-shader_parameter/board = Color(0.075, 0.06, 0.05, 1)
-shader_parameter/light = Color(0.9, 0.87, 0.8, 1)
-shader_parameter/trim = Color(0.95, 0.62, 0.13, 1)
+
+[sub_resource type="FontVariation" id="bold"]
+base_font = ExtResource("letters")
 
 [sub_resource type="BoxMesh" id="board"]
 size = Vector3(1, 1.15, 0.16)
 
-[sub_resource type="FontVariation" id="bold"]
-variation_embolden = 1.2
+[sub_resource type="BoxShape3D" id="tower"]
+size = Vector3(0.6, 5.2, 0.6)
+
+[sub_resource type="BoxMesh" id="lamp_box"]
+size = Vector3(2.1, 0.62, 0.18)
 
 [sub_resource type="StandardMaterial3D" id="black"]
 albedo_color = Color(0.05, 0.045, 0.04, 1)
 roughness = 0.8
 
-[sub_resource type="BoxMesh" id="lamp_box"]
-size = Vector3(2.1, 0.62, 0.18)
+[sub_resource type="SphereMesh" id="bulb"]
+radius = 0.21
+height = 0.24
+radial_segments = 16
+rings = 8
 
 [sub_resource type="StandardMaterial3D" id="lamp_one"]
 resource_local_to_scene = true
@@ -36,12 +39,6 @@ albedo_color = Color(0.12, 0.1, 0.09, 1)
 emission_enabled = true
 emission = Color(0.12, 0.1, 0.09, 1)
 emission_energy_multiplier = 0.0
-
-[sub_resource type="SphereMesh" id="bulb"]
-radius = 0.21
-height = 0.24
-radial_segments = 16
-rings = 8
 
 [sub_resource type="StandardMaterial3D" id="lamp_two"]
 resource_local_to_scene = true
@@ -57,78 +54,78 @@ emission_enabled = true
 emission = Color(0.12, 0.1, 0.09, 1)
 emission_energy_multiplier = 0.0
 
-[node name="StageArch" type="Node3D" unique_id=1701335345]
+[node name="StageArch" type="Node3D"]
 script = ExtResource("1")
 
-[node name="Left" type="StaticBody3D" parent="." unique_id=1824007025]
+[node name="Left" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 0)
 collision_layer = 4
 collision_mask = 0
 
-[node name="Tower" type="MeshInstance3D" parent="Left" unique_id=855077883]
+[node name="Tower" type="MeshInstance3D" parent="Left"]
 material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Shape" type="CollisionShape3D" parent="Left" unique_id=256146054]
+[node name="Shape" type="CollisionShape3D" parent="Left"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("tower")
 
-[node name="Right" type="StaticBody3D" parent="." unique_id=751882035]
+[node name="Right" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0)
 collision_layer = 4
 collision_mask = 0
 
-[node name="Tower" type="MeshInstance3D" parent="Right" unique_id=207991972]
+[node name="Tower" type="MeshInstance3D" parent="Right"]
 material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Shape" type="CollisionShape3D" parent="Right" unique_id=1952084213]
+[node name="Shape" type="CollisionShape3D" parent="Right"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("tower")
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=1770626538]
+[node name="Board" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.72, 0)
 material_override = SubResource("banner")
 mesh = SubResource("board")
 
-[node name="Front" type="Label3D" parent="." unique_id=1983681921]
+[node name="Front" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.72, 0.095)
 pixel_size = 0.0066
 alpha_cut = 1
 modulate = Color(0.98, 0.94, 0.86, 1)
+outline_size = 0
 text = "START"
 font = SubResource("bold")
-font_size = 84
-outline_size = 0
+font_size = 118
 
-[node name="Back" type="Label3D" parent="." unique_id=1126748072]
+[node name="Back" type="Label3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.72, -0.095)
 pixel_size = 0.0066
 alpha_cut = 1
 modulate = Color(0.98, 0.94, 0.86, 1)
+outline_size = 0
 text = "START"
 font = SubResource("bold")
-font_size = 84
-outline_size = 0
+font_size = 118
 
-[node name="Lamps" type="Node3D" parent="." unique_id=370965486]
+[node name="Lamps" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
 
-[node name="Box" type="MeshInstance3D" parent="Lamps" unique_id=354391068]
+[node name="Box" type="MeshInstance3D" parent="Lamps"]
 material_override = SubResource("black")
 mesh = SubResource("lamp_box")
 
-[node name="One" type="MeshInstance3D" parent="Lamps" unique_id=822310837]
+[node name="One" type="MeshInstance3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0, 0.12)
 material_override = SubResource("lamp_one")
 mesh = SubResource("bulb")
 
-[node name="Two" type="MeshInstance3D" parent="Lamps" unique_id=1408029841]
+[node name="Two" type="MeshInstance3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
 material_override = SubResource("lamp_two")
 mesh = SubResource("bulb")
 
-[node name="Three" type="MeshInstance3D" parent="Lamps" unique_id=2135899481]
+[node name="Three" type="MeshInstance3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, 0.12)
 material_override = SubResource("lamp_three")
 mesh = SubResource("bulb")

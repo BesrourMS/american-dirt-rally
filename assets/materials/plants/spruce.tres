@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/plant.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/plants/spruce.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/plants/spruce_detail.webp" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/colours = ExtResource("2")
+shader_parameter/details = ExtResource("3")
+shader_parameter/sway = 0.01
+shader_parameter/flutter = 0.01
+shader_parameter/translucency = 0.22
+shader_parameter/gloss = 0.12
+shader_parameter/view_width = 0.16895
+shader_parameter/through = Color(0.6, 0.72, 0.4, 1)
