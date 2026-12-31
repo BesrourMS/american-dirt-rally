@@ -214,6 +214,10 @@ whoever misses it lands in the canal, and only a reset helps.
 - **Stuck?** Switch on 4WD, then the diff lock. If that is not enough, rock the truck: back a little, then full throttle, and again. That
   wears the edge of the hole down. A hint on screen says what to try next.
 
+## Gameplay Demo
+
+https://github.com/user-attachments/assets/a86ae553-2f82-4096-a856-5075bb33510f
+
 ## Where things are
 
 | Path | What it is |
