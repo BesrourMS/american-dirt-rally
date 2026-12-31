@@ -13,6 +13,7 @@ enum Shape {
 	LOG,  ## A fallen tree across the path, with a narrow way round its end.
 	WHOOPS,  ## Mounds right across the path, one after the other.
 	LEDGES,  ## Stone steps to climb: each one rises at once and then slowly falls back.
+	TIES,  ## The bed of an old railway: timbers right across the path.
 }
 
 ## Shown to the driver just before the section. Empty = not announced.
@@ -23,10 +24,10 @@ enum Shape {
 ## Empty = the same ground as the rest of the path.
 @export var ground: Ground
 @export var shape := Shape.SMOOTH
-## Depth of the ruts, height of the humps, whoops or steps, largest rock or thickness of the log,
-## in metres.
+## Depth of the ruts, height of the humps, whoops or steps, largest rock, thickness of the log, or
+## how far the timbers stand out of the ground, in metres.
 @export var height := 0.0
-## Distance from one hump to the next one on the same side, or from one whoop or step to the next.
+## Distance from one hump to the next one on the same side, or from one whoop, step or timber to the next.
 @export var spacing := 6.0
 ## Height of the earth banks beside the path, which keep the truck on it.
 @export var bank := 0.35

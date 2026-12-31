@@ -1697,6 +1697,36 @@ def build_textures():
     save("water_normal", relief_map(np.repeat(waves[..., None], 3, -1), 5.0))
 
 
+def build_mud_spatter():
+    """Mud that has been thrown at the title: a film that climbs up from below, drops and splashes. 0 = clean."""
+    from scipy.ndimage import gaussian_filter
+    rng = np.random.default_rng(77)
+    width, height = 1024, 256
+    mud = np.zeros((height, width))
+    down = np.linspace(0, 1, height)[:, None]
+
+    def drops(count, smallest, largest, rarity, depth):
+        for _ in range(count):
+            radius = smallest + (largest - smallest) * rng.random() ** rarity
+            x, y = int(rng.random() * width), int((1 - rng.random() ** depth) * height)
+            reach = int(radius * 2.2) + 2
+            yy, xx = np.mgrid[-reach:reach + 1, -reach:reach + 1]
+            stretch, turn = rng.uniform(1.0, 1.7), rng.uniform(0.9, 2.2)  # Drops that fly are longer than wide.
+            along, across = xx * math.cos(turn) + yy * math.sin(turn), -xx * math.sin(turn) + yy * math.cos(turn)
+            angle = np.arctan2(across, along)
+            edge = 1 + sum(0.09 * np.sin(k * angle + rng.uniform(0, 6)) for k in (2, 5, 9, 13))
+            drop = np.clip((radius * edge - np.hypot(along / stretch, across * stretch ** 0.4)) / 1.1 + 0.5, 0, 1)
+            ys, xs = np.arange(-reach, reach + 1) + y, (np.arange(-reach, reach + 1) + x) % width
+            inside = (ys >= 0) & (ys < height)
+            mud[np.ix_(ys[inside], xs)] = np.maximum(mud[np.ix_(ys[inside], xs)], drop[inside])
+
+    drops(2200, 0.5, 2.0, 3, 1.9)
+    drops(130, 1.5, 7.0, 3, 2.6)
+    clouds, grain = (gaussian_filter(rng.normal(size=(height, width)), blur, mode="wrap") for blur in ((9, 20), (1.1, 1.1)))
+    film = np.clip((clouds / clouds.std() * 0.5 + grain / grain.std() * 0.5 + (down - 0.70) * 4.2) * 0.55, 0, 1)
+    Image.fromarray((np.maximum(mud * 0.95, film * 0.8) * 255).astype(np.uint8)).save(TEXTURES / "mud_spatter.png")
+
+
 if __name__ == "__main__":
     build_truck()
     build_truck_boxy()
@@ -1727,3 +1757,4 @@ if __name__ == "__main__":
     build_barrier()
     build_mountains()
     build_textures()
+    build_mud_spatter()

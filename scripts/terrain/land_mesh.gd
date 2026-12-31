@@ -6,7 +6,7 @@ extends RefCounted
 var vertices := PackedVector3Array()
 var normals := PackedVector3Array()
 var path_data := PackedVector2Array()  ## x = metres past the path's edge, y = from its middle.
-var path_size := PackedVector2Array()  ## x = half the path's width, y = how soupy the ground is.
+var path_size := PackedVector2Array()  ## x = half the path's width, y = how soupy the ground is, or -1 on a road.
 var colours := PackedColorArray()  ## Ground.paint.
 var indices := PackedInt32Array()
 

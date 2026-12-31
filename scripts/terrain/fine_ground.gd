@@ -10,6 +10,7 @@ const PER_CELL := 8  ## Fine squares along one terrain cell.
 const STEP := StageTerrain.CELL / PER_CELL  ## 0.25 m.
 const REACH := 3.4  ## Metres past the trail's edge where the fine ground meets the terrain.
 const TRACK := Vector2(0.20, 0.42)  ## Half-width of a wheel track at its floor and at the top.
+const STONE_REACH := 1.5  ## How far past the road's edge its stone lies on the trail, metres.
 const RIM := 0.68  ## Where the earth pushed out beside a track ends.
 
 
@@ -145,9 +146,11 @@ func _build_block(cells: Array) -> ArrayMesh:
 					# The bank of a river is bare too, but what covers the trail ends at its edge.
 					var paint := trail.paths[0].paint_at(_terrain.sample(trail.along, x, z)) * (1.0 - smoothstep(0.1, 1.3, edge))
 					edge = minf(edge, _terrain.shore_distance(x, z))
-					data.paint(edge, _terrain.sample(trail.lateral, x, z), paint, soup_at(x, z))
+					# Near the road, stone from the road lies on the trail: drawn from negative soup.
+					var soup := soup_at(x, z) if road_edge > STONE_REACH else -smoothstep(STONE_REACH, -0.5, road_edge)
+					data.paint(edge, _terrain.sample(trail.lateral, x, z), paint, soup)
 				else:
-					data.paint(road_edge, _terrain.sample(_terrain.road.lateral, x, z), _terrain.road.paths[0].ground.paint)
+					data.paint(road_edge, _terrain.sample(_terrain.road.lateral, x, z), _terrain.road.paths[0].ground.paint, -1.0)
 		for r in PER_CELL:
 			for c in PER_CELL:
 				data.add_square((n * POINTS + r) * POINTS + c, POINTS)

@@ -1,12 +1,15 @@
 class_name EngineAudio
 extends Node3D
-## The engine, gearbox and axles: exhaust at the back, everything else from under the hood.
+## The engine, gearbox and axles: exhaust at the back, everything else from under the hood. Gearbox
+## and axles have a source of their own, because the player sets their volume with the other
+## sounds of the vehicle and not with the engine.
 
 @export var shift_sounds: Array[AudioStream]
 @export var four_wheel_sound: AudioStream
 @export var diff_lock_sound: AudioStream
 
 const BAY_GAIN := 0.45  ## Intake and valve gear, compared with the exhaust.
+const GEARBOX_GAIN := 0.75  ## Fits the gearbox to the engine, whose bus is 2.5 dB lower.
 
 var _truck: PickupTruck
 var _gear := 1
@@ -18,6 +21,7 @@ var _shift: HitVoice
 
 @onready var _exhaust: SoundSource = $Exhaust
 @onready var _hood: SoundSource = $Hood
+@onready var _gearbox: SoundSource = $Gearbox
 
 
 func setup(truck: PickupTruck) -> void:
@@ -26,7 +30,7 @@ func setup(truck: PickupTruck) -> void:
 	_pull = RpmLoops.new(_exhaust, voice.rpms, voice.pull)
 	_coast = RpmLoops.new(_exhaust, voice.rpms, voice.coast)
 	_bay = RpmLoops.new(_hood, voice.bay_rpms, voice.bay)
-	_shift = HitVoice.new(_hood, shift_sounds, 1.05)
+	_shift = HitVoice.new(_gearbox, shift_sounds, 1.05)
 	truck.engine.started.connect(func() -> void: _hood.start(voice.starter))
 	truck.engine.stopped.connect(func() -> void: _hood.start(voice.stop))
 	truck.drivetrain.changed.connect(_play_axles)
@@ -48,7 +52,7 @@ func _process(_delta: float) -> void:
 	_bay.sound(engine.rpm, tone, lerpf(0.55, 1.0, engine.effort) * lerpf(0.75, 1.0, revs) * firing * BAY_GAIN)
 	if _truck.gear != _gear:
 		_gear = _truck.gear
-		_shift.hit(0.8 if engine.effort > 0.4 else 0.45)
+		_shift.hit((0.8 if engine.effort > 0.4 else 0.45) * GEARBOX_GAIN)
 
 
 ## A heavy clunk for the front axle, an air valve and a click for the diff lock. Letting go
@@ -58,4 +62,4 @@ func _play_axles() -> void:
 	var is_axle := drivetrain.four_wheel != _was_four_wheel
 	_was_four_wheel = drivetrain.four_wheel
 	var engaged := drivetrain.four_wheel if is_axle else drivetrain.is_locked
-	_hood.start(four_wheel_sound if is_axle else diff_lock_sound, 1.4, 1.0 if engaged else 1.15)
+	_gearbox.start(four_wheel_sound if is_axle else diff_lock_sound, 1.4 * GEARBOX_GAIN, 1.0 if engaged else 1.15)

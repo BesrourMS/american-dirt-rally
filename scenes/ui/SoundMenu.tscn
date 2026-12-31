@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://bah1e7ea1j8dh"]
+
+[ext_resource type="Script" uid="uid://b2f4w4up2088q" path="res://scripts/ui/sound_menu.gd" id="1"]
+[ext_resource type="Theme" uid="uid://cbgdw3qd613q0" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="AudioStream" uid="uid://ck5oagawkwo6t" path="res://assets/audio/interface/checkpoint.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://d0hqgwuqsfh12" path="res://assets/audio/interface/rev.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://be7mvp0w5ada1" path="res://assets/audio/handbrake/on.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://clpjpnkyu0g71" path="res://assets/audio/nature/bobwhite.wav" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="solid"]
+content_margin_left = 40.0
+content_margin_top = 26.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(0.09, 0.075, 0.06, 0.985)
+border_width_left = 8
+border_color = Color(0.93, 0.62, 0.13, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 6
+
+[sub_resource type="FontVariation" id="number"]
+variation_embolden = 1.1
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.6
+
+[node name="SoundMenu" type="CanvasLayer" unique_id=471994999]
+process_mode = 3
+layer = 6
+script = ExtResource("1")
+samples = Array[AudioStream]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), null])
+
+[node name="Root" type="Control" parent="." unique_id=1923368580]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+
+[node name="Shade" type="ColorRect" parent="Root" unique_id=1886796463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.03, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="Root" unique_id=1128757937]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = -240.0
+offset_right = 370.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("solid")
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel" unique_id=511492389]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/Panel/Rows" unique_id=75332292]
+layout_mode = 2
+theme_override_fonts/font = SubResource("number")
+theme_override_font_sizes/font_size = 50
+text = "SOUND"
+
+[node name="Groups" type="GridContainer" parent="Root/Panel/Rows" unique_id=1060904241]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="master_name" type="Label" parent="Root/Panel/Rows/Groups" unique_id=2069034778]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "MASTER"
+
+[node name="master" type="HSlider" parent="Root/Panel/Rows/Groups" unique_id=1046799350]
+custom_minimum_size = Vector2(340, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="master_value" type="Label" parent="Root/Panel/Rows/Groups" unique_id=1200451015]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="engine_name" type="Label" parent="Root/Panel/Rows/Groups" unique_id=98886496]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "ENGINE"
+
+[node name="engine" type="HSlider" parent="Root/Panel/Rows/Groups" unique_id=16280027]
+custom_minimum_size = Vector2(340, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="engine_value" type="Label" parent="Root/Panel/Rows/Groups" unique_id=634116367]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="vehicle_name" type="Label" parent="Root/Panel/Rows/Groups" unique_id=2032016839]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "VEHICLE"
+
+[node name="vehicle" type="HSlider" parent="Root/Panel/Rows/Groups" unique_id=962864009]
+custom_minimum_size = Vector2(340, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="vehicle_value" type="Label" parent="Root/Panel/Rows/Groups" unique_id=534864441]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="environment_name" type="Label" parent="Root/Panel/Rows/Groups" unique_id=1384112888]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "ENVIRONMENT"
+
+[node name="environment" type="HSlider" parent="Root/Panel/Rows/Groups" unique_id=1200765890]
+custom_minimum_size = Vector2(340, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="environment_value" type="Label" parent="Root/Panel/Rows/Groups" unique_id=1789887567]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="music_name" type="Label" parent="Root/Panel/Rows/Groups" unique_id=1084748499]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "MUSIC"
+
+[node name="music" type="HSlider" parent="Root/Panel/Rows/Groups" unique_id=749514427]
+custom_minimum_size = Vector2(340, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="music_value" type="Label" parent="Root/Panel/Rows/Groups" unique_id=1403659337]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="Note" type="Label" parent="Root/Panel/Rows" unique_id=712577243]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.61, 0.54, 1)
+theme_override_font_sizes/font_size = 16
+text = "Vehicle: tyres, gears, handbrake and knocks.   Environment: wind, animals, water, thunder."
+autowrap_mode = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Root/Panel/Rows" unique_id=329830374]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DoneButton" type="Button" parent="Root/Panel/Rows/Bottom" unique_id=1288166865]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DONE"
+alignment = 0
+
+[node name="ResetButton" type="Button" parent="Root/Panel/Rows/Bottom" unique_id=1693634589]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ALL TO 100 %"
+alignment = 0

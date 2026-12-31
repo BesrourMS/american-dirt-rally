@@ -1,13 +1,18 @@
 extends Node3D
-## Entry point: shows the map, loads the stage picked there, connects it with the truck,
-## camera, displays and menus, and turns keys and menu buttons into actions. RallyDirector
-## decides what the timed stage allows.
+## Entry point: plays the intro, shows the map, loads the stage picked there, connects it with
+## the truck, camera, displays and menus, and turns keys and menu buttons into actions.
+## RallyDirector decides what the timed stage allows, RegionProgress which stages are open.
 
 ## The trucks to choose from. The first one is there at the start.
 @export var trucks: Array[PackedScene]
+@export var intro: PackedScene
+## Without it, the game opens on the map.
+@export var with_intro := true
 @export var regions: Array[RallyRegion]
-## A stage that is in none of the regions.
+## A stage that is in none of the regions. It is always open.
 @export var practice: StageInfo
+## Opens every region without its challenge, to try stages out. Exported games ignore it.
+@export var all_regions_open := false
 
 ## What to do in the next physics step. Teleporting has to happen there: done from the input
 ## step, the camera would still see the truck at its old position and fly across the map.
@@ -18,6 +23,7 @@ var _truck: PickupTruck  ## There only while a stage is.
 var _truck_choice := 0
 var _last_stage: StageInfo
 var _is_loading := false
+var _volumes: SoundSettings
 
 @onready var _camera: ChaseCamera = $ChaseCamera
 @onready var _hud: RacingHUD = $RacingHUD
@@ -27,23 +33,37 @@ var _is_loading := false
 @onready var _menus: StageMenus = $StageMenus
 @onready var _map: MapMenu = $MapMenu
 @onready var _loading: LoadingScreen = $LoadingScreen
+@onready var _sound_menu: SoundMenu = $SoundMenu
+@onready var _music: Music = $Music
 
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	_volumes = SoundSettings.new()
+	_rally.progress.regions = regions
+	_rally.progress.is_all_open = all_regions_open and OS.is_debug_build()
+	_check_limits()
 	_guide.hud = _hud
 	_rally.results_ready.connect(_show_results)
-	_menus.start_picked.connect(_ask.bind(_start_stage))
+	_menus.start_picked.connect(_ask.bind(_start_run.bind(null)))
+	_menus.challenge_picked.connect(_ask.bind(_start_challenge))
+	_menus.again_picked.connect(_ask.bind(_start_again))
 	_menus.free_drive_picked.connect(_ask.bind(_drive_freely))
 	_menus.menu_picked.connect(_ask.bind(_open_menu))
 	_menus.truck_picked.connect(_ask.bind(_switch_truck))
 	_menus.map_picked.connect(_ask.bind(_open_map))
 	_menus.resume_picked.connect(_set_paused.bind(false))
+	_menus.sound_picked.connect(_open_sound_menu)
 	_menus.quit_picked.connect(_quit)
 	_map.stage_picked.connect(func(info: StageInfo) -> void: _ask(_open_stage.bind(info)))
+	_map.sound_picked.connect(_open_sound_menu)
 	_map.quit_picked.connect(_quit)
-	_map.setup(regions, practice, _truck_names())
-	_open_map()
+	_map.setup(regions, practice, _truck_specs())
+	_sound_menu.closed.connect(_on_sound_menu_closed)
+	if with_intro and intro:
+		_play_intro()
+	else:
+		_open_map()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -57,7 +77,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("reset_vehicle"):
 		_ask(_reset_truck)
 	elif event.is_action_pressed("restart_stage"):
-		_ask(_start_stage)
+		_ask(_start_again)
 	elif event.is_action_pressed("switch_truck"):
 		if _rally.mode in [RallyDirector.Mode.MENU, RallyDirector.Mode.FREE]:
 			_ask(_switch_truck)
@@ -77,6 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Sounds that still play while Godot shuts down are reported as leaks, so end them first.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_volumes.save()
 		if _truck:
 			_truck.process_mode = Node.PROCESS_MODE_DISABLED
 		for player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", true, false):
@@ -106,20 +127,54 @@ func _set_paused(is_paused: bool) -> void:
 	get_tree().paused = is_paused
 	_hud.set_paused(is_paused)
 	if is_paused:
-		_menus.open_pause(_rally.mode != RallyDirector.Mode.FREE)
+		_menus.open_pause(_rally.mode != RallyDirector.Mode.FREE, _rally.challenged != null)
 	else:
 		_menus.close()
 
 
-# ---------------------------------------------------------- map and loading
+## Opens over the map or the pause menu. There is always music while it is open, so that its
+## slider can be heard.
+func _open_sound_menu() -> void:
+	_music.play_piece(_music.menu, 0.4)
+	_sound_menu.open(_volumes)
+
+
+func _on_sound_menu_closed() -> void:
+	if get_tree().paused:
+		_music.fade_out()
+		_menus.refocus_pause()
+	else:
+		_map.refocus()
+
+
+# ----------------------------------------------------------- intro, map and loading
+
+## The intro removes itself, once it has given way to the map.
+func _play_intro() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	var opening: Intro = intro.instantiate()
+	opening.music = _music
+	opening.covered.connect(_on_intro_covered)
+	add_child(opening)
+
+
+func _on_intro_covered() -> void:
+	_camera.make_current()
+	_open_map()
+
 
 func _open_map() -> void:
 	_leave_stage()
-	_map.open(_rally.records, _last_stage)
+	_music.play_piece(_music.menu)
+	_map.open(_rally.records, _rally.progress, _last_stage, _rally.opened)
+	_rally.opened = null  # It unlocks only once.
 
 
-## Loads a stage behind the loading screen, then opens its menu.
+## Loads a stage behind the loading screen, then opens its menu. This is the only way into a
+## stage, so this is where closed regions stay closed.
 func _open_stage(info: StageInfo) -> void:
+	if not _rally.progress.may_drive(info):
+		return
 	_is_loading = true
 	_leave_stage()
 	_map.hide()
@@ -165,28 +220,43 @@ func _open_menu() -> void:
 	_stage.restore()
 	_place_truck(_rally.start_spot())
 	_hud.hide()
+	_music.play_piece(_music.menu)
 	_show_menu()
 
 
 func _show_menu() -> void:
-	_menus.open_start(_stage.route().info, _rally.records, _truck.specs.display_name, _truck_names())
+	var info := _stage.route().info
+	_menus.open_start(info, _rally.records, _truck.specs, _truck_names(), _rally.progress.region_of(info), _rally.progress)
 
 
-func _start_stage() -> void:
+## The special challenge of the region this stage is in.
+func _start_challenge() -> void:
+	_start_run(_rally.progress.region_of(_stage.route().info))
+
+
+## Once more what was driven last: a challenge starts again as a challenge, with all its time.
+func _start_again() -> void:
+	_start_run(_rally.challenged)
+
+
+## Puts everything back and starts the countdown. `region` is null for a run without a limit.
+func _start_run(region: RallyRegion) -> void:
 	_menus.close()
+	_music.fade_out()
 	_stage.restore()
 	(_truck.get_node("Body") as TruckMud).wash()
 	_truck.drivetrain.release()
 	_truck.engine.start()
 	_place_truck(_rally.start_spot())
-	_rally.begin()
-	_hud.reset_cost = " (+%d s)" % roundi(StageResult.RESET_PENALTY)
+	_rally.begin(region)
+	_hud.reset_cost = " (%s%d s)" % ["-" if region else "+", roundi(StageResult.RESET_PENALTY)]
 	_hud.show()
 	_hud.show_controls()
 
 
 func _drive_freely() -> void:
 	_menus.close()
+	_music.fade_out()
 	_rally.drive_freely()
 	_hud.reset_cost = ""
 	_hud.show()
@@ -196,7 +266,8 @@ func _drive_freely() -> void:
 func _show_results(result: StageResult, best_before: StageResult) -> void:
 	_hud.hide()
 	_stage_hud.hide_run()
-	_menus.open_results(result, best_before)
+	_music.play_piece(_music.menu, 3.0)
+	_menus.open_results(result, best_before, _rally.opened)
 
 
 # -------------------------------------------------------------------- truck
@@ -256,9 +327,24 @@ func _place_truck(spot: Transform3D) -> void:
 
 func _truck_names() -> Array[String]:
 	var names: Array[String] = []
-	for scene in trucks:
-		names.append(_specs_of(scene).display_name)
+	for specs in _truck_specs():
+		names.append(specs.display_name)
 	return names
+
+
+func _truck_specs() -> Array[VehicleSpecs]:
+	var all: Array[VehicleSpecs] = []
+	for scene in trucks:
+		all.append(_specs_of(scene))
+	return all
+
+
+## A truck that was added to the game but not to a challenge could never win it.
+func _check_limits() -> void:
+	for region in regions:
+		for specs in _truck_specs():
+			if region.challenge and region.challenge.limit_for(specs) <= 0.0:
+				push_warning("%s has no time limit in the challenge of %s." % [specs.display_name, region.title])
 
 
 ## The specs of a truck without putting it on the stage.

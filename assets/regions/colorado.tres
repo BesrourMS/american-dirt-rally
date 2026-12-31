@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://dibrrbr8j1iv6"]
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://cmiqtfrtrvo0o"]
 
 [ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
 [ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/lost_lode_pass.tres" id="3"]
+[ext_resource type="Resource" uid="uid://dvgrlw0k2cbu1" path="res://assets/challenges/colorado.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +14,4 @@ landscape = "Old mining roads through steep valleys, spruce and golden aspens, a
 longitude = -107.6
 latitude = 37.93
 stages = Array[ExtResource("2")]([ExtResource("3")])
+challenge = ExtResource("4")

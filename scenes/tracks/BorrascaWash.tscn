@@ -862,7 +862,7 @@ metallic_specular = 0.0
 [sub_resource type="PlaneMesh" id="lowland"]
 size = Vector2(3600, 3600)
 
-[node name="BorrascaWash" type="Node3D" unique_id=116519480]
+[node name="BorrascaWash" type="Node3D" unique_id=1527455494]
 script = ExtResource("41")
 size = Vector2i(1024, 704)
 random_seed = 61
@@ -872,7 +872,7 @@ grass = ExtResource("42")
 terrain_material = ExtResource("43")
 trail_material = ExtResource("44")
 
-[node name="Road" type="Path3D" parent="." unique_id=829368780]
+[node name="Road" type="Path3D" parent="." unique_id=760743188]
 curve = SubResource("road_line")
 script = ExtResource("46")
 width = SubResource("road_width")
@@ -881,7 +881,7 @@ bank = 0.12
 sections = Array[ExtResource("1")]([SubResource("lake")])
 blocked = PackedVector2Array(0, 20, 1338, 1358)
 
-[node name="MountainRoad" type="Path3D" parent="." unique_id=1843569872]
+[node name="MountainRoad" type="Path3D" parent="." unique_id=724137916]
 curve = SubResource("mountainroad_line")
 script = ExtResource("46")
 width = SubResource("mountainroad_width")
@@ -889,7 +889,7 @@ ground = ExtResource("45")
 bank = 0.15
 blocked = PackedVector2Array(0, 30, 890, 922)
 
-[node name="Trail" type="Path3D" parent="." unique_id=1097945281]
+[node name="Trail" type="Path3D" parent="." unique_id=1865068084]
 curve = SubResource("trail_line")
 script = ExtResource("46")
 width = SubResource("trail_width")
@@ -898,34 +898,34 @@ bank = 0.22
 sections = Array[ExtResource("1")]([SubResource("wash_road"), SubResource("blow_sand"), SubResource("whoops"), SubResource("choke"), SubResource("dry_falls"), SubResource("leaning"), SubResource("clay_hills"), SubResource("spring")])
 blocked = PackedVector2Array()
 
-[node name="Obstacles" type="Node3D" parent="Trail" unique_id=1883686885]
+[node name="Obstacles" type="Node3D" parent="Trail" unique_id=1494859267]
 script = ExtResource("47")
 boulders = Array[Mesh]([ExtResource("31"), ExtResource("29"), ExtResource("32")])
 fallen_tree = ExtResource("48")
 trail_sign = ExtResource("49")
 material = ExtResource("30")
 
-[node name="DryLake" type="Node3D" parent="." unique_id=183450639]
+[node name="DryLake" type="Node3D" parent="." unique_id=1646316600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 20, -180)
 script = ExtResource("50")
 shore = 0.3
 radii = Vector2(155, 135)
 
-[node name="Badlands" type="Node3D" parent="." unique_id=312905404]
+[node name="Badlands" type="Node3D" parent="." unique_id=1049329035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262, 50, 128)
 script = ExtResource("51")
 relief = 19.0
 spacing = 42.0
 radii = Vector2(250, 222)
 
-[node name="Wash" type="Path3D" parent="." unique_id=181594983]
+[node name="Wash" type="Path3D" parent="." unique_id=148364423]
 curve = SubResource("wash_line")
 script = ExtResource("52")
 half_width = Vector2(12, 9)
 bank = 1.7
 ground = ExtResource("2")
 
-[node name="WestWall" type="Path3D" parent="." unique_id=1804146513]
+[node name="WestWall" type="Path3D" parent="." unique_id=2099029163]
 curve = SubResource("westwall_line")
 script = ExtResource("53")
 drop = 40.0
@@ -938,7 +938,7 @@ tiers = 2
 bench = 1.5
 ends_on_floor = true
 
-[node name="EastWall" type="Path3D" parent="." unique_id=246394751]
+[node name="EastWall" type="Path3D" parent="." unique_id=1256991304]
 curve = SubResource("eastwall_line")
 script = ExtResource("53")
 drop = 40.0
@@ -951,7 +951,7 @@ tiers = 2
 bench = 1.5
 ends_on_floor = true
 
-[node name="Spring" type="Node3D" parent="." unique_id=1993384834]
+[node name="Spring" type="Node3D" parent="." unique_id=410972883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262, 34.35, -159)
 script = ExtResource("54")
 radii = Vector2(9, 5.5)
@@ -960,7 +960,7 @@ reach = 1.6
 bed = ExtResource("5")
 material = ExtResource("55")
 
-[node name="Route" type="Node3D" parent="." unique_id=660813256]
+[node name="Route" type="Node3D" parent="." unique_id=565720883]
 script = ExtResource("56")
 info = ExtResource("57")
 legs = Array[ExtResource("35")]([SubResource("leg_lake"), SubResource("leg_wash"), SubResource("leg_mountain")])
@@ -969,442 +969,442 @@ post_scene = ExtResource("58")
 arch_scene = ExtResource("59")
 barrier_scene = ExtResource("60")
 
-[node name="Landmarks" type="Node3D" parent="." unique_id=848797359]
+[node name="Landmarks" type="Node3D" parent="." unique_id=472190077]
 
-[node name="Mark0" type="Marker3D" parent="Landmarks" unique_id=1207743926]
+[node name="Mark0" type="Marker3D" parent="Landmarks" unique_id=415310631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 40, 154.1)
 
-[node name="Mark1" type="Marker3D" parent="Landmarks" unique_id=1844068446]
+[node name="Mark1" type="Marker3D" parent="Landmarks" unique_id=1640327847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.4, 40, 230.4)
 
-[node name="Mark2" type="Marker3D" parent="Landmarks" unique_id=1857915995]
+[node name="Mark2" type="Marker3D" parent="Landmarks" unique_id=923701048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.3, 42, 115.9)
 
-[node name="Mark3" type="Marker3D" parent="Landmarks" unique_id=815796030]
+[node name="Mark3" type="Marker3D" parent="Landmarks" unique_id=1291199809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.1, 42, 268.6)
 
-[node name="Mark4" type="Marker3D" parent="Landmarks" unique_id=1957018307]
+[node name="Mark4" type="Marker3D" parent="Landmarks" unique_id=241495882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.4, 40, 133.8)
 
-[node name="Mark5" type="Marker3D" parent="Landmarks" unique_id=2074783599]
+[node name="Mark5" type="Marker3D" parent="Landmarks" unique_id=1858192938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.8, 40, 199.5)
 
-[node name="Mark6" type="Marker3D" parent="Landmarks" unique_id=55151042]
+[node name="Mark6" type="Marker3D" parent="Landmarks" unique_id=925129353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.2, 42, 100.9)
 
-[node name="Mark7" type="Marker3D" parent="Landmarks" unique_id=635713863]
+[node name="Mark7" type="Marker3D" parent="Landmarks" unique_id=1510422215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 42, 232.4)
 
-[node name="Mark8" type="Marker3D" parent="Landmarks" unique_id=1920568300]
+[node name="Mark8" type="Marker3D" parent="Landmarks" unique_id=364294177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.2, 40, 103.2)
 
-[node name="Mark9" type="Marker3D" parent="Landmarks" unique_id=832427772]
+[node name="Mark9" type="Marker3D" parent="Landmarks" unique_id=636881249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.2, 40, 194.9)
 
-[node name="Mark10" type="Marker3D" parent="Landmarks" unique_id=390407670]
+[node name="Mark10" type="Marker3D" parent="Landmarks" unique_id=72005754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.1, 42, 57.4)
 
-[node name="Mark11" type="Marker3D" parent="Landmarks" unique_id=774401999]
+[node name="Mark11" type="Marker3D" parent="Landmarks" unique_id=148885139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.2, 42, 240.7)
 
-[node name="Mark12" type="Marker3D" parent="Landmarks" unique_id=1229275136]
+[node name="Mark12" type="Marker3D" parent="Landmarks" unique_id=1239243299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.4, 40, 107.2)
 
-[node name="Mark13" type="Marker3D" parent="Landmarks" unique_id=165694713]
+[node name="Mark13" type="Marker3D" parent="Landmarks" unique_id=1421950726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.3, 40, 198.3)
 
-[node name="Mark14" type="Marker3D" parent="Landmarks" unique_id=450812275]
+[node name="Mark14" type="Marker3D" parent="Landmarks" unique_id=1640966319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.9, 42, 61.7)
 
-[node name="Mark15" type="Marker3D" parent="Landmarks" unique_id=2060416410]
+[node name="Mark15" type="Marker3D" parent="Landmarks" unique_id=1968797379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.8, 42, 243.8)
 
-[node name="Mark16" type="Marker3D" parent="Landmarks" unique_id=596290420]
+[node name="Mark16" type="Marker3D" parent="Landmarks" unique_id=2139059990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.5, 40, 133)
 
-[node name="Mark17" type="Marker3D" parent="Landmarks" unique_id=1036345018]
+[node name="Mark17" type="Marker3D" parent="Landmarks" unique_id=908753343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.8, 40, 202.1)
 
-[node name="Mark18" type="Marker3D" parent="Landmarks" unique_id=142602133]
+[node name="Mark18" type="Marker3D" parent="Landmarks" unique_id=1189514763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275.9, 42, 98.5)
 
-[node name="Mark19" type="Marker3D" parent="Landmarks" unique_id=1237253977]
+[node name="Mark19" type="Marker3D" parent="Landmarks" unique_id=51156327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.4, 42, 236.7)
 
-[node name="Mark20" type="Marker3D" parent="Landmarks" unique_id=1613716633]
+[node name="Mark20" type="Marker3D" parent="Landmarks" unique_id=1523227320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.8, 40, 161.8)
 
-[node name="Mark21" type="Marker3D" parent="Landmarks" unique_id=35492690]
+[node name="Mark21" type="Marker3D" parent="Landmarks" unique_id=961815437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.6, 40, 226.7)
 
-[node name="Mark22" type="Marker3D" parent="Landmarks" unique_id=652984794]
+[node name="Mark22" type="Marker3D" parent="Landmarks" unique_id=117863135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.4, 42, 129.3)
 
-[node name="Mark23" type="Marker3D" parent="Landmarks" unique_id=132231130]
+[node name="Mark23" type="Marker3D" parent="Landmarks" unique_id=396182683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 42, 259.2)
 
-[node name="Mark24" type="Marker3D" parent="Landmarks" unique_id=934423514]
+[node name="Mark24" type="Marker3D" parent="Landmarks" unique_id=1658749905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286.9, 40, 172.3)
 
-[node name="Mark25" type="Marker3D" parent="Landmarks" unique_id=194430259]
+[node name="Mark25" type="Marker3D" parent="Landmarks" unique_id=1047949671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 258.3, 40, 259.7)
 
-[node name="Mark26" type="Marker3D" parent="Landmarks" unique_id=1614452676]
+[node name="Mark26" type="Marker3D" parent="Landmarks" unique_id=1451519751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301.2, 42, 128.6)
 
-[node name="Mark27" type="Marker3D" parent="Landmarks" unique_id=141928989]
+[node name="Mark27" type="Marker3D" parent="Landmarks" unique_id=135068414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 244, 42, 303.5)
 
-[node name="Mark28" type="Marker3D" parent="Landmarks" unique_id=1960828276]
+[node name="Mark28" type="Marker3D" parent="Landmarks" unique_id=257310154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.3, 40, 183.3)
 
-[node name="Mark29" type="Marker3D" parent="Landmarks" unique_id=1834202170]
+[node name="Mark29" type="Marker3D" parent="Landmarks" unique_id=1398787771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 291.5, 40, 268.5)
 
-[node name="Mark30" type="Marker3D" parent="Landmarks" unique_id=362222447]
+[node name="Mark30" type="Marker3D" parent="Landmarks" unique_id=904641040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.7, 42, 140.7)
 
-[node name="Mark31" type="Marker3D" parent="Landmarks" unique_id=59750122]
+[node name="Mark31" type="Marker3D" parent="Landmarks" unique_id=1869796872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.1, 42, 311)
 
-[node name="Mark32" type="Marker3D" parent="Landmarks" unique_id=2134901062]
+[node name="Mark32" type="Marker3D" parent="Landmarks" unique_id=1333559891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 443.2, 25, 282)
 
-[node name="Mark33" type="Marker3D" parent="Landmarks" unique_id=1857518453]
+[node name="Mark33" type="Marker3D" parent="Landmarks" unique_id=1596120294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 457.2, 24.1, 256.2)
 
-[node name="Mark34" type="Marker3D" parent="Landmarks" unique_id=725955575]
+[node name="Mark34" type="Marker3D" parent="Landmarks" unique_id=1994465458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 454.2, 23.8, 226.6)
 
-[node name="Mark35" type="Marker3D" parent="Landmarks" unique_id=1679103752]
+[node name="Mark35" type="Marker3D" parent="Landmarks" unique_id=1597836042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440.9, 24, 199.8)
 
-[node name="Mark36" type="Marker3D" parent="Landmarks" unique_id=44616005]
+[node name="Mark36" type="Marker3D" parent="Landmarks" unique_id=1471943198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 426, 24.4, 173.7)
 
-[node name="Mark37" type="Marker3D" parent="Landmarks" unique_id=613373498]
+[node name="Mark37" type="Marker3D" parent="Landmarks" unique_id=343569207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412.8, 24.9, 146.9)
 
-[node name="Mark38" type="Marker3D" parent="Landmarks" unique_id=1393169295]
+[node name="Mark38" type="Marker3D" parent="Landmarks" unique_id=261944508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 405.3, 25.5, 117.9)
 
-[node name="Mark39" type="Marker3D" parent="Landmarks" unique_id=1882308686]
+[node name="Mark39" type="Marker3D" parent="Landmarks" unique_id=1695952675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400.7, 26.2, 88.2)
 
-[node name="Mark40" type="Marker3D" parent="Landmarks" unique_id=1691080691]
+[node name="Mark40" type="Marker3D" parent="Landmarks" unique_id=2116049724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 391.3, 27.2, 59.9)
 
-[node name="Mark41" type="Marker3D" parent="Landmarks" unique_id=1648739783]
+[node name="Mark41" type="Marker3D" parent="Landmarks" unique_id=1680491463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.1, 28, 34.1)
 
-[node name="Mark42" type="Marker3D" parent="Landmarks" unique_id=705713261]
+[node name="Mark42" type="Marker3D" parent="Landmarks" unique_id=1194387779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.4, 29.7, 11.7)
 
-[node name="Mark43" type="Marker3D" parent="Landmarks" unique_id=1958258910]
+[node name="Mark43" type="Marker3D" parent="Landmarks" unique_id=466576775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.8, 30.4, -14.5)
 
-[node name="Mark44" type="Marker3D" parent="Landmarks" unique_id=374032527]
+[node name="Mark44" type="Marker3D" parent="Landmarks" unique_id=1350789475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.2, 31.3, -43.6)
 
-[node name="Mark45" type="Marker3D" parent="Landmarks" unique_id=822028024]
+[node name="Mark45" type="Marker3D" parent="Landmarks" unique_id=1244539311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.2, 32.4, -72.8)
 
-[node name="Mark46" type="Marker3D" parent="Landmarks" unique_id=1113737648]
+[node name="Mark46" type="Marker3D" parent="Landmarks" unique_id=1723771382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.6, 33.3, -99.8)
 
-[node name="Mark47" type="Marker3D" parent="Landmarks" unique_id=1634853678]
+[node name="Mark47" type="Marker3D" parent="Landmarks" unique_id=150830192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 308.1, 34, -120.6)
 
-[node name="Mark48" type="Marker3D" parent="Landmarks" unique_id=166529956]
+[node name="Mark48" type="Marker3D" parent="Landmarks" unique_id=995906751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281.5, 34.4, -134.1)
 
-[node name="Mark49" type="Marker3D" parent="Landmarks" unique_id=806745799]
+[node name="Mark49" type="Marker3D" parent="Landmarks" unique_id=620239013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.2, 34.9, -140.4)
 
-[node name="Mark50" type="Marker3D" parent="Landmarks" unique_id=1342166252]
+[node name="Mark50" type="Marker3D" parent="Landmarks" unique_id=977970583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 222.3, 35.8, -139.1)
 
-[node name="Mark51" type="Marker3D" parent="Landmarks" unique_id=1799702566]
+[node name="Mark51" type="Marker3D" parent="Landmarks" unique_id=834045350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.6, 37.4, -146.9)
 
-[node name="Mark52" type="Marker3D" parent="Landmarks" unique_id=1933070747]
+[node name="Mark52" type="Marker3D" parent="Landmarks" unique_id=1529864948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470, 34, 110)
 
-[node name="Mark53" type="Marker3D" parent="Landmarks" unique_id=350495330]
+[node name="Mark53" type="Marker3D" parent="Landmarks" unique_id=689281118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 33, 40)
 
-[node name="Mark54" type="Marker3D" parent="Landmarks" unique_id=785345142]
+[node name="Mark54" type="Marker3D" parent="Landmarks" unique_id=1339537107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 40, -60)
 
-[node name="Mark55" type="Marker3D" parent="Landmarks" unique_id=62219741]
+[node name="Mark55" type="Marker3D" parent="Landmarks" unique_id=981422620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 30, 190)
 
-[node name="Mark56" type="Marker3D" parent="Landmarks" unique_id=1971954402]
+[node name="Mark56" type="Marker3D" parent="Landmarks" unique_id=498111235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 27, 250)
 
-[node name="Mark57" type="Marker3D" parent="Landmarks" unique_id=712006455]
+[node name="Mark57" type="Marker3D" parent="Landmarks" unique_id=529537898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 36, 220)
 
-[node name="Mark58" type="Marker3D" parent="Landmarks" unique_id=1526450262]
+[node name="Mark58" type="Marker3D" parent="Landmarks" unique_id=1268157469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 40, 150)
 
-[node name="Mark59" type="Marker3D" parent="Landmarks" unique_id=1879529067]
+[node name="Mark59" type="Marker3D" parent="Landmarks" unique_id=1809211463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 33, 330)
 
-[node name="Mark60" type="Marker3D" parent="Landmarks" unique_id=126635033]
+[node name="Mark60" type="Marker3D" parent="Landmarks" unique_id=1274400833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 38, 330)
 
-[node name="Mark61" type="Marker3D" parent="Landmarks" unique_id=180053560]
+[node name="Mark61" type="Marker3D" parent="Landmarks" unique_id=1780481287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 42, 330)
 
-[node name="Mark62" type="Marker3D" parent="Landmarks" unique_id=1701456610]
+[node name="Mark62" type="Marker3D" parent="Landmarks" unique_id=622887600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 44, 330)
 
-[node name="Mark63" type="Marker3D" parent="Landmarks" unique_id=298970677]
+[node name="Mark63" type="Marker3D" parent="Landmarks" unique_id=133091163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230, 48, 70)
 
-[node name="Mark64" type="Marker3D" parent="Landmarks" unique_id=1062468723]
+[node name="Mark64" type="Marker3D" parent="Landmarks" unique_id=1373161502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 52, 20)
 
-[node name="Mark65" type="Marker3D" parent="Landmarks" unique_id=782326300]
+[node name="Mark65" type="Marker3D" parent="Landmarks" unique_id=1079347655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 50, 60)
 
-[node name="Mark66" type="Marker3D" parent="Landmarks" unique_id=445076338]
+[node name="Mark66" type="Marker3D" parent="Landmarks" unique_id=2025008066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 48, 90)
 
-[node name="Mark67" type="Marker3D" parent="Landmarks" unique_id=658945239]
+[node name="Mark67" type="Marker3D" parent="Landmarks" unique_id=505778970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 46, 20)
 
-[node name="Mark68" type="Marker3D" parent="Landmarks" unique_id=1759614189]
+[node name="Mark68" type="Marker3D" parent="Landmarks" unique_id=1597735701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 46, -40)
 
-[node name="Mark69" type="Marker3D" parent="Landmarks" unique_id=105881832]
+[node name="Mark69" type="Marker3D" parent="Landmarks" unique_id=102038135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 46, -90)
 
-[node name="Mark70" type="Marker3D" parent="Landmarks" unique_id=1307038715]
+[node name="Mark70" type="Marker3D" parent="Landmarks" unique_id=338097916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230, 44, -60)
 
-[node name="Mark71" type="Marker3D" parent="Landmarks" unique_id=633187649]
+[node name="Mark71" type="Marker3D" parent="Landmarks" unique_id=1030440097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 40, -150)
 
-[node name="Mark72" type="Marker3D" parent="Landmarks" unique_id=51830818]
+[node name="Mark72" type="Marker3D" parent="Landmarks" unique_id=2102686151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 46, -150)
 
-[node name="Mark73" type="Marker3D" parent="Landmarks" unique_id=2065025991]
+[node name="Mark73" type="Marker3D" parent="Landmarks" unique_id=875829138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 480, 50, -150)
 
-[node name="Mark74" type="Marker3D" parent="Landmarks" unique_id=218140068]
+[node name="Mark74" type="Marker3D" parent="Landmarks" unique_id=1679715283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 60)
 
-[node name="Mark75" type="Marker3D" parent="Landmarks" unique_id=1204195606]
+[node name="Mark75" type="Marker3D" parent="Landmarks" unique_id=206603805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 42, -20)
 
-[node name="Mark76" type="Marker3D" parent="Landmarks" unique_id=1855242966]
+[node name="Mark76" type="Marker3D" parent="Landmarks" unique_id=1623917918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 43, -90)
 
-[node name="Mark77" type="Marker3D" parent="Landmarks" unique_id=1895869440]
+[node name="Mark77" type="Marker3D" parent="Landmarks" unique_id=732980925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 38, 20)
 
-[node name="Mark78" type="Marker3D" parent="Landmarks" unique_id=91705428]
+[node name="Mark78" type="Marker3D" parent="Landmarks" unique_id=1427971330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 38, -60)
 
-[node name="Mark79" type="Marker3D" parent="Landmarks" unique_id=76350528]
+[node name="Mark79" type="Marker3D" parent="Landmarks" unique_id=22733215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 42, -120)
 
-[node name="Mark80" type="Marker3D" parent="Landmarks" unique_id=2012652391]
+[node name="Mark80" type="Marker3D" parent="Landmarks" unique_id=391313453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 32, -20)
 
-[node name="Mark81" type="Marker3D" parent="Landmarks" unique_id=426376791]
+[node name="Mark81" type="Marker3D" parent="Landmarks" unique_id=350939829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 30, 60)
 
-[node name="Mark82" type="Marker3D" parent="Landmarks" unique_id=408952746]
+[node name="Mark82" type="Marker3D" parent="Landmarks" unique_id=1346998795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 34, -100)
 
-[node name="Mark83" type="Marker3D" parent="Landmarks" unique_id=207095059]
+[node name="Mark83" type="Marker3D" parent="Landmarks" unique_id=732600707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 27, -160)
 
-[node name="Mark84" type="Marker3D" parent="Landmarks" unique_id=191664125]
+[node name="Mark84" type="Marker3D" parent="Landmarks" unique_id=1266365426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 45, -140)
 
-[node name="Mark85" type="Marker3D" parent="Landmarks" unique_id=484281782]
+[node name="Mark85" type="Marker3D" parent="Landmarks" unique_id=1285421935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 44, -150)
 
-[node name="Mark86" type="Marker3D" parent="Landmarks" unique_id=1904987683]
+[node name="Mark86" type="Marker3D" parent="Landmarks" unique_id=913138184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 27, 40)
 
-[node name="Mark87" type="Marker3D" parent="Landmarks" unique_id=1361140896]
+[node name="Mark87" type="Marker3D" parent="Landmarks" unique_id=63679407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -380, 29, 60)
 
-[node name="Mark88" type="Marker3D" parent="Landmarks" unique_id=1056271485]
+[node name="Mark88" type="Marker3D" parent="Landmarks" unique_id=1186666693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -460, 31, 40)
 
-[node name="Mark89" type="Marker3D" parent="Landmarks" unique_id=1879307166]
+[node name="Mark89" type="Marker3D" parent="Landmarks" unique_id=478198259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 33, 150)
 
-[node name="Mark90" type="Marker3D" parent="Landmarks" unique_id=804477998]
+[node name="Mark90" type="Marker3D" parent="Landmarks" unique_id=2052586652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -430, 37, 160)
 
-[node name="Mark91" type="Marker3D" parent="Landmarks" unique_id=758039021]
+[node name="Mark91" type="Marker3D" parent="Landmarks" unique_id=188953886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -500, 40, 180)
 
-[node name="Mark92" type="Marker3D" parent="Landmarks" unique_id=1326142868]
+[node name="Mark92" type="Marker3D" parent="Landmarks" unique_id=2132408735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -280, 38, 250)
 
-[node name="Mark93" type="Marker3D" parent="Landmarks" unique_id=873815587]
+[node name="Mark93" type="Marker3D" parent="Landmarks" unique_id=1584035413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -380, 42, 270)
 
-[node name="Mark94" type="Marker3D" parent="Landmarks" unique_id=763404456]
+[node name="Mark94" type="Marker3D" parent="Landmarks" unique_id=1547392850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480, 46, 300)
 
-[node name="Mark95" type="Marker3D" parent="Landmarks" unique_id=529337930]
+[node name="Mark95" type="Marker3D" parent="Landmarks" unique_id=1143159833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 41, 240)
 
-[node name="Mark96" type="Marker3D" parent="Landmarks" unique_id=1773147153]
+[node name="Mark96" type="Marker3D" parent="Landmarks" unique_id=1517679857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 46, 330)
 
-[node name="Mark97" type="Marker3D" parent="Landmarks" unique_id=959776102]
+[node name="Mark97" type="Marker3D" parent="Landmarks" unique_id=2088420479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 46, 290)
 
-[node name="Mark98" type="Marker3D" parent="Landmarks" unique_id=1458094712]
+[node name="Mark98" type="Marker3D" parent="Landmarks" unique_id=1603211854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 48, 340)
 
-[node name="Mark99" type="Marker3D" parent="Landmarks" unique_id=995856103]
+[node name="Mark99" type="Marker3D" parent="Landmarks" unique_id=521833910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 46, 340)
 
-[node name="Mark100" type="Marker3D" parent="Landmarks" unique_id=1789738480]
+[node name="Mark100" type="Marker3D" parent="Landmarks" unique_id=45384207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 50, 280)
 
-[node name="Mark101" type="Marker3D" parent="Landmarks" unique_id=1462231610]
+[node name="Mark101" type="Marker3D" parent="Landmarks" unique_id=2066344263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -500, 25, -20)
 
-[node name="Mark102" type="Marker3D" parent="Landmarks" unique_id=937348635]
+[node name="Mark102" type="Marker3D" parent="Landmarks" unique_id=986931693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -500, 24, -335)
 
-[node name="Mark103" type="Marker3D" parent="Landmarks" unique_id=2127237108]
+[node name="Mark103" type="Marker3D" parent="Landmarks" unique_id=689288341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 24, -335)
 
-[node name="Mark104" type="Marker3D" parent="Landmarks" unique_id=381289918]
+[node name="Mark104" type="Marker3D" parent="Landmarks" unique_id=589176533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 24, -338)
 
-[node name="Mark105" type="Marker3D" parent="Landmarks" unique_id=2056853844]
+[node name="Mark105" type="Marker3D" parent="Landmarks" unique_id=173596030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 25, -320)
 
-[node name="Mark106" type="Marker3D" parent="Landmarks" unique_id=66311945]
+[node name="Mark106" type="Marker3D" parent="Landmarks" unique_id=900743801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -205, 30, -290)
 
-[node name="Mark107" type="Marker3D" parent="Landmarks" unique_id=841009022]
+[node name="Mark107" type="Marker3D" parent="Landmarks" unique_id=1358210243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 36, -240)
 
-[node name="Mark108" type="Marker3D" parent="Landmarks" unique_id=607993602]
+[node name="Mark108" type="Marker3D" parent="Landmarks" unique_id=453408516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 46, -340)
 
-[node name="Mark109" type="Marker3D" parent="Landmarks" unique_id=2073239511]
+[node name="Mark109" type="Marker3D" parent="Landmarks" unique_id=359999549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 80, -340)
 
-[node name="Mark110" type="Marker3D" parent="Landmarks" unique_id=1035682278]
+[node name="Mark110" type="Marker3D" parent="Landmarks" unique_id=197826646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 118, -345)
 
-[node name="Mark111" type="Marker3D" parent="Landmarks" unique_id=296908428]
+[node name="Mark111" type="Marker3D" parent="Landmarks" unique_id=1045631222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 116, -345)
 
-[node name="Mark112" type="Marker3D" parent="Landmarks" unique_id=788660785]
+[node name="Mark112" type="Marker3D" parent="Landmarks" unique_id=1987938480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 118, -330)
 
-[node name="Mark113" type="Marker3D" parent="Landmarks" unique_id=539411211]
+[node name="Mark113" type="Marker3D" parent="Landmarks" unique_id=1814890456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 122, -330)
 
-[node name="Mark114" type="Marker3D" parent="Landmarks" unique_id=734190068]
+[node name="Mark114" type="Marker3D" parent="Landmarks" unique_id=1610264920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 128, -330)
 
-[node name="Mark115" type="Marker3D" parent="Landmarks" unique_id=1157815520]
+[node name="Mark115" type="Marker3D" parent="Landmarks" unique_id=1568671372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470, 126, -330)
 
-[node name="Mark116" type="Marker3D" parent="Landmarks" unique_id=1474190183]
+[node name="Mark116" type="Marker3D" parent="Landmarks" unique_id=898425181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 88, -290)
 
-[node name="Mark117" type="Marker3D" parent="Landmarks" unique_id=1057474453]
+[node name="Mark117" type="Marker3D" parent="Landmarks" unique_id=205791280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 86, -280)
 
-[node name="Mark118" type="Marker3D" parent="Landmarks" unique_id=1347117986]
+[node name="Mark118" type="Marker3D" parent="Landmarks" unique_id=284132053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 86, -270)
 
-[node name="Mark119" type="Marker3D" parent="Landmarks" unique_id=700119898]
+[node name="Mark119" type="Marker3D" parent="Landmarks" unique_id=1489840991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440, 86, -270)
 
-[node name="Mark120" type="Marker3D" parent="Landmarks" unique_id=1712271799]
+[node name="Mark120" type="Marker3D" parent="Landmarks" unique_id=1077404528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 64, -240)
 
-[node name="Mark121" type="Marker3D" parent="Landmarks" unique_id=1927233522]
+[node name="Mark121" type="Marker3D" parent="Landmarks" unique_id=261307221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 56, -225)
 
-[node name="Mark122" type="Marker3D" parent="Landmarks" unique_id=1962060105]
+[node name="Mark122" type="Marker3D" parent="Landmarks" unique_id=720497339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 58, -220)
 
-[node name="Mark123" type="Marker3D" parent="Landmarks" unique_id=224448933]
+[node name="Mark123" type="Marker3D" parent="Landmarks" unique_id=2132584196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420, 62, -215)
 
-[node name="Mark124" type="Marker3D" parent="Landmarks" unique_id=384083012]
+[node name="Mark124" type="Marker3D" parent="Landmarks" unique_id=480317827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 64, -215)
 
-[node name="Mark125" type="Marker3D" parent="Landmarks" unique_id=1959582301]
+[node name="Mark125" type="Marker3D" parent="Landmarks" unique_id=1259462753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 66, -222)
 
-[node name="Mark126" type="Marker3D" parent="Landmarks" unique_id=485999440]
+[node name="Mark126" type="Marker3D" parent="Landmarks" unique_id=632149007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 64, -222)
 
-[node name="Mark127" type="Marker3D" parent="Landmarks" unique_id=1165447999]
+[node name="Mark127" type="Marker3D" parent="Landmarks" unique_id=2137787039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 66, -226)
 
-[node name="Buildings" type="Node3D" parent="." unique_id=113946693]
+[node name="Buildings" type="Node3D" parent="." unique_id=1788269526]
 physics_interpolation_mode = 2
 
-[node name="Trailer" parent="Buildings" unique_id=1241306403 instance=ExtResource("61")]
+[node name="Trailer" parent="Buildings" unique_id=1067854895 instance=ExtResource("61")]
 transform = Transform3D(0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, 0.5, -172, 31.420002, 62)
 
-[node name="Tank" parent="Buildings" unique_id=470809941 instance=ExtResource("62")]
+[node name="Tank" parent="Buildings" unique_id=999996913 instance=ExtResource("62")]
 transform = Transform3D(0.97815, 0, 0.20791, 0, 1, 0, -0.20791, 0, 0.97815, -160, 31.431036, 50)
 
-[node name="Shack" parent="Buildings" unique_id=14612342 instance=ExtResource("63")]
+[node name="Shack" parent="Buildings" unique_id=1601698042 instance=ExtResource("63")]
 transform = Transform3D(-0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, -0.5, -150, 33.357742, 72)
 
-[node name="GateStart" parent="Buildings" unique_id=642989050 instance=ExtResource("64")]
+[node name="GateStart" parent="Buildings" unique_id=1655537605 instance=ExtResource("64")]
 transform = Transform3D(0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, 0.10453, -491, 20.01031, -260.4)
 
-[node name="GateRoadEnd" parent="Buildings" unique_id=5032936 instance=ExtResource("64")]
+[node name="GateRoadEnd" parent="Buildings" unique_id=1139090407 instance=ExtResource("64")]
 transform = Transform3D(0.17365, 0, -0.98481, 0, 1, 0, 0.98481, 0, 0.17365, 485.8, 23.524609, 289.5)
 
-[node name="GateOverlook" parent="Buildings" unique_id=474709201 instance=ExtResource("64")]
+[node name="GateOverlook" parent="Buildings" unique_id=730633966 instance=ExtResource("64")]
 transform = Transform3D(-0.069756, 0, 0.99756, 0, 1, 0, -0.99756, 0, -0.069756, -126, 111.810295, -311.8)
 
-[node name="StakesNorth" type="Path3D" parent="." unique_id=1061309113]
+[node name="StakesNorth" type="Path3D" parent="." unique_id=784090133]
 curve = SubResource("stakesnorth_line")
 script = ExtResource("38")
 mesh = ExtResource("37")
 gap = 26.0
 solid = Vector2(0, 0)
 
-[node name="StakesSouth" type="Path3D" parent="." unique_id=719915101]
+[node name="StakesSouth" type="Path3D" parent="." unique_id=1877490823]
 curve = SubResource("stakessouth_line")
 script = ExtResource("38")
 mesh = ExtResource("37")
 gap = 26.0
 solid = Vector2(0, 0)
 
-[node name="Masts1" type="Path3D" parent="." unique_id=1368293685]
+[node name="Masts1" type="Path3D" parent="." unique_id=783499590]
 curve = SubResource("masts1_line")
 script = ExtResource("38")
 mesh = ExtResource("39")
 gap = 15.0
 solid = Vector2(8, 0)
 
-[node name="Masts2" type="Path3D" parent="." unique_id=1890843701]
+[node name="Masts2" type="Path3D" parent="." unique_id=190055965]
 curve = SubResource("masts2_line")
 script = ExtResource("38")
 mesh = ExtResource("39")
 gap = 15.0
 solid = Vector2(8, 0)
 
-[node name="Scenery" type="Node3D" parent="." unique_id=670919187]
+[node name="Scenery" type="Node3D" parent="." unique_id=921543669]
 script = ExtResource("65")
 plants = Array[ExtResource("9")]([SubResource("creosote_0"), SubResource("creosote_1"), SubResource("creosote_2"), SubResource("ocotillo_0"), SubResource("ocotillo_1"), SubResource("ocotillo_2"), SubResource("cholla_0"), SubResource("cholla_1"), SubResource("cholla_2"), SubResource("brittle_road"), SubResource("brittle_mount"), SubResource("barrel"), SubResource("agave"), SubResource("ocotillo_mount"), SubResource("smoke_tree"), SubResource("smoke_far"), SubResource("palo_verde"), SubResource("palo_verde_open"), SubResource("palms_tall"), SubResource("palms"), SubResource("reeds"), SubResource("oasis_mesquite"), SubResource("verbena"), SubResource("primrose"), SubResource("sunflowers"), SubResource("wash_verbena"), SubResource("pebbles"), SubResource("granite_big"), SubResource("granite"), SubResource("gorge_blocks")])
 prop_material = ExtResource("66")
@@ -1417,7 +1417,7 @@ fence_share = 0.0
 corner_sign = ExtResource("69")
 sign_radius = 52.0
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=601175416]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1177501222]
 transform = Transform3D(0.369569, -0.305752, 0.877459, 0, 0.944313, 0.329047, -0.929203, -0.121606, 0.348989, 0, 60, 0)
 light_color = Color(1, 0.83, 0.64, 1)
 light_energy = 1.95
@@ -1428,34 +1428,34 @@ directional_shadow_mode = 1
 directional_shadow_split_1 = 0.22
 directional_shadow_max_distance = 150.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=168545076]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1185278778]
 environment = SubResource("environment")
 
-[node name="Horizon" type="MeshInstance3D" parent="." unique_id=808437969]
+[node name="Horizon" type="MeshInstance3D" parent="." unique_id=305677374]
 material_override = ExtResource("70")
 cast_shadow = 0
 mesh = ExtResource("71")
 
-[node name="Lowland" type="MeshInstance3D" parent="." unique_id=561915198]
+[node name="Lowland" type="MeshInstance3D" parent="." unique_id=291427709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
 material_override = SubResource("lowland_material")
 cast_shadow = 0
 mesh = SubResource("lowland")
 
-[node name="Ambience" type="Node3D" parent="." unique_id=1930950868]
+[node name="Ambience" type="Node3D" parent="." unique_id=2081895183]
 script = ExtResource("72")
 breeze = ExtResource("73")
 breeze_db = -3.0
 birds = Array[AudioStream]([ExtResource("74"), ExtResource("75"), ExtResource("76"), ExtResource("77"), ExtResource("74"), ExtResource("78")])
 quiet_time = Vector2(2, 7)
 
-[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=2072191529]
+[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=1287446044]
 bus = &"Nature"
 
-[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=704102469]
+[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=1562955964]
 bus = &"Nature"
 
-[node name="Bird" type="Node3D" parent="Ambience" unique_id=611132581]
+[node name="Bird" type="Node3D" parent="Ambience" unique_id=1570718478]
 script = ExtResource("79")
 bus = &"Bird"
 voices = 3

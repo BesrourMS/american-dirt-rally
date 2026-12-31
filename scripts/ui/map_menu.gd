@@ -1,24 +1,32 @@
 class_name MapMenu
 extends CanvasLayer
-## The first screen: the map of the United States, the region under the cursor, and its stage.
-## It only reports which stage the player picked.
+## The main menu: the map of the United States, the region under the cursor, its stage and its
+## special challenge. Regions that are not open yet show what has to be won first. The map only
+## reports what the player picked; Main checks again whether that stage may be driven.
 
 signal stage_picked(info: StageInfo)
+signal sound_picked
 signal quit_picked
 
 const NOT_DRIVEN := Color(0.80, 0.75, 0.67)
 const DONE := Color(0.42, 0.90, 0.40)
+const AMBER := Color(1.0, 0.78, 0.22)
+const UNLOCK_AFTER := 0.7  ## Seconds before a newly opened region unlocks, so that it is seen.
 
 var _regions: Array[RallyRegion]
 var _practice: StageInfo
 var _records: StageRecords
-var _trucks: Array[String]
+var _progress: RegionProgress
+var _trucks: Array[VehicleSpecs]
 var _markers: Array[RegionMarker] = []
 var _shown: StageInfo  ## The stage whose card is open, or null.
+var _key_region: RallyRegion  ## The region whose challenge opens the one that is shown.
 
 @onready var _map: UsMap = %UsMap
 @onready var _drive: Button = %DriveButton
 @onready var _practice_button: Button = %PracticeButton
+@onready var _times: GridContainer = %Times
+@onready var _sounds: InterfaceAudio = $Sounds
 
 
 func _ready() -> void:
@@ -27,12 +35,14 @@ func _ready() -> void:
 	_practice_button.pressed.connect(_on_practice_pressed)
 	_practice_button.focus_entered.connect(_show_practice)
 	_practice_button.mouse_entered.connect(_practice_button.grab_focus)
+	(%KeyButton as Button).pressed.connect(func() -> void: _marker_of(_key_region).grab_focus())
+	(%SoundButton as Button).pressed.connect(sound_picked.emit)
 	(%QuitButton as Button).pressed.connect(quit_picked.emit)
 	_map.resized.connect(_place_markers)
 
 
 ## Call it once, before `open`.
-func setup(regions: Array[RallyRegion], practice: StageInfo, trucks: Array[String]) -> void:
+func setup(regions: Array[RallyRegion], practice: StageInfo, trucks: Array[VehicleSpecs]) -> void:
 	_regions = regions
 	_practice = practice
 	_trucks = trucks
@@ -50,20 +60,58 @@ func setup(regions: Array[RallyRegion], practice: StageInfo, trucks: Array[Strin
 	_join_focus()
 
 
-## `last` is the stage the player comes from, or null.
-func open(records: StageRecords, last: StageInfo) -> void:
+## `last` is the stage the player comes from, or null. `opened` is the region that was won there,
+## or null: it unlocks before the player's eyes.
+func open(records: StageRecords, progress: RegionProgress, last: StageInfo, opened: RallyRegion = null) -> void:
 	_records = records
+	_progress = progress
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for marker in _markers:
-		marker.is_done = marker.region.stages.any(_is_done)
+		marker.is_done = progress.is_won(marker.region)
+		marker.is_locked = not progress.is_open(marker.region) or marker.region == opened
+	_map.locked = _markers.filter(func(marker: RegionMarker) -> bool: return marker.is_locked).map(func(marker: RegionMarker) -> RallyRegion: return marker.region)
+	PanelMotion.enter(%Panel, Vector2(1.0, 0.5))
 	if last == _practice and last:
 		_practice_button.grab_focus()
-		return
+	elif opened:
+		_marker_of(opened).grab_focus()
+		_unlock(_marker_of(opened))
+	else:
+		_marker_of(progress.region_of(last) if last else _next_to_win()).grab_focus()
+
+
+## Gives the focus back after another panel has covered the map.
+func refocus() -> void:
+	%SoundButton.grab_focus()
+
+
+## Where a player who comes back tomorrow goes on.
+func _next_to_win() -> RallyRegion:
+	for region in _regions:
+		if region.challenge and not _progress.is_won(region):
+			return region
+	return _regions[0]
+
+
+func _marker_of(region: RallyRegion) -> RegionMarker:
 	for marker in _markers:
-		if last in marker.region.stages or (last == null and marker.region.stages):
-			marker.grab_focus()
-			return
+		if marker.region == region:
+			return marker
+	return null
+
+
+func _unlock(marker: RegionMarker) -> void:
+	await get_tree().create_timer(UNLOCK_AFTER).timeout
+	if not visible or not marker.is_locked:
+		return
+	_sounds.sound(_sounds.unlock)
+	marker.is_locked = false
+	marker.celebrate()
+	_map.locked = _map.locked.filter(func(region: RallyRegion) -> bool: return region != marker.region)
+	if marker.has_focus():
+		_show_region(marker.region)
+		PanelMotion.pop(%Card, 0.05)
 
 
 func _place_markers() -> void:
@@ -101,11 +149,23 @@ func _show_region(region: RallyRegion) -> void:
 	%Area.text = region.area
 	%Landscape.text = region.landscape
 	%Later.visible = region.stages.is_empty()
-	_show_stage(region.stages[0] if region.stages else null)
+	var is_locked := _marker_of(region).is_locked
+	_key_region = _progress.region_to_win(region)
+	%Locked.visible = is_locked
+	%KeyButton.visible = _key_region != null
+	if _key_region:
+		%LockedText.text = "Win the special challenge in %s first." % _key_region.title.capitalize()
+		%KeyButton.text = "SHOW %s" % _key_region.title
+	else:
+		%LockedText.text = "You have won the way in."  # It unlocks in a moment.
+	_show_stage(region.stages[0] if region.stages and not is_locked else null)
+	_show_challenge(region)
 	for marker in _markers:
 		if marker.region == region:
 			_drive.focus_neighbor_left = _drive.get_path_to(marker)
 			_drive.focus_neighbor_top = _drive.get_path_to(marker)
+			%KeyButton.focus_neighbor_left = %KeyButton.get_path_to(marker)
+			%KeyButton.focus_neighbor_top = %KeyButton.get_path_to(marker)
 
 
 func _show_practice() -> void:
@@ -114,7 +174,9 @@ func _show_practice() -> void:
 	%Area.text = "An invented place, not on the map"
 	%Landscape.text = _practice.description
 	%Later.hide()
+	%Locked.hide()
 	_show_stage(_practice)
+	_show_challenge(null)
 	_drive.focus_neighbor_left = _drive.get_path_to(_practice_button)
 	_drive.focus_neighbor_top = NodePath()
 
@@ -127,18 +189,45 @@ func _show_stage(info: StageInfo) -> void:
 	%StageName.text = info.title
 	%StageSummary.text = info.summary()
 	%Ground.text = info.ground
-	var is_done := _is_done(info)
-	%Status.text = "COMPLETED" if is_done else "NOT COMPLETED YET"
-	%Status.add_theme_color_override("font_color", DONE if is_done else NOT_DRIVEN)
-	var lines := PackedStringArray()
+
+
+## The challenge of a region and what it opens, and the times of every truck: its limit there,
+## and its best so far.
+func _show_challenge(region: RallyRegion) -> void:
+	var challenge := region.challenge if region else null
+	%ChallengeCard.visible = challenge != null
+	if challenge:
+		var is_won := _progress.is_won(region)
+		var next := _progress.region_after(region)
+		%ChallengeState.text = "WON" if is_won else "TO WIN"
+		%ChallengeState.add_theme_color_override("font_color", DONE if is_won else AMBER)
+		if is_won:
+			%ChallengeGoal.text = "%s is open." % next.title.capitalize() if next else "Every region is won."
+		else:
+			%ChallengeGoal.text = "Beat the limit to open %s." % next.title.capitalize() if next else "Beat the limit: this is the last one."
+	for cell in _times.get_children():
+		_times.remove_child(cell)
+		cell.queue_free()
+	if not _shown:
+		return
+	_times.columns = 3 if challenge else 2
+	_add_times("", "LIMIT" if challenge else "-", "BEST", NOT_DRIVEN, 15)
 	for truck in _trucks:
-		var best := _records.best(info, truck)
-		lines.append("%s   %s" % [StageResult.clock(best.total()) if best else "-:--.--", truck])
-	%Times.text = "\n".join(lines)
+		var limit := challenge.limit_for(truck) if challenge else 0.0
+		var best := _records.best(_shown, truck.display_name)
+		_add_times(truck.display_name, StageResult.clock(limit) if challenge and limit > 0.0 else "-", StageResult.clock(best.total()) if best else "-:--.--", Color.WHITE, 19)
 
 
-func _is_done(info: StageInfo) -> bool:
-	return _trucks.any(func(truck: String) -> bool: return _records.best(info, truck) != null)
+func _add_times(truck: String, limit: String, best: String, colour: Color, letters: int) -> void:
+	for text: String in [truck, limit, best] if _times.columns == 3 else [truck, best]:
+		var cell := Label.new()
+		cell.text = text
+		cell.modulate = colour
+		cell.add_theme_font_size_override("font_size", letters)
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if text != truck:
+			cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_times.add_child(cell)
 
 
 ## The first press opens the card, the button on it starts the stage.
@@ -146,6 +235,9 @@ func _on_marker_pressed(marker: RegionMarker) -> void:
 	marker.grab_focus()
 	if _shown:
 		_drive.grab_focus()
+	elif _key_region:
+		marker.refuse()
+		%KeyButton.grab_focus()
 
 
 func _on_practice_pressed() -> void:

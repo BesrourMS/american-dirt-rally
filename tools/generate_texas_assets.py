@@ -393,26 +393,16 @@ def blur(image, radius):
     return image
 
 
-def build_sky():
-    """Late sun in the south-west, and in the east, far away over the lower plains, the thunderheads of the afternoon.
+class Clouds:
+    """Paints clouds onto a picture of the whole sky that reads north, east, south, west from left to right."""
 
-    Read from left to right the picture goes north, east, south, west.
-    """
-    rng, h, w = np.random.default_rng(89), 1024, 2048
-    elev = np.linspace(math.pi / 2, -math.pi / 2, h)[:, None] * np.ones((1, w))
-    azim = np.ones((h, 1)) * (np.arange(w) + 0.5)[None, :] / w * 2 * math.pi
-    sun_az, sun_el = math.radians(230), math.radians(24)
-    v = np.clip(np.sin(elev), 0, 1)
-    cool = ramp(v ** 0.60, [(0, (0.80, 0.79, 0.80)), (0.16, (0.70, 0.77, 0.86)), (0.46, (0.42, 0.60, 0.84)), (1, (0.17, 0.34, 0.65))])
-    warm = ramp(v ** 0.60, [(0, (0.98, 0.84, 0.62)), (0.20, (0.95, 0.87, 0.74)), (0.50, (0.60, 0.71, 0.85)), (1, (0.18, 0.35, 0.65))])
-    towards = np.cos(elev) * math.cos(sun_el) * np.cos(azim - sun_az) + np.sin(elev) * math.sin(sun_el)
-    t = (np.clip(0.5 + 0.5 * np.cos(azim - sun_az), 0, 1) ** 1.6)[..., None]
-    sky = (cool * (1 - t) + warm * t).astype(np.float32)
-    glow = np.clip(0.72 * np.exp((towards - 1) * 16) + 1.2 * np.exp((towards - 1) * 900), 0, 1)[..., None]
-    sky = sky * (1 - glow) + glow * np.array((1.0, 0.94, 0.80))
-    down = h / math.pi  # pixels per radian
+    def __init__(self, sky, rng, haze=(0.80, 0.79, 0.80), sun=(1.06, 0.92, 0.68), shade=(0.50, 0.52, 0.66), light=(-0.50, 0.42, 0.76)):
+        self.sky, self.rng, self.haze = sky, rng, np.array(haze)
+        self.sun, self.shade, self.light = np.array(sun), np.array(shade), np.array(light)
+        self.down = sky.shape[0] / math.pi  # pixels per radian
 
-    def puff(cx, cy, rx, ry, bright, dark, alpha=1.0, soft=0.10, floor=None, hazy=0.0, light=(-0.25, 0.80)):
+    def puff(self, cx, cy, rx, ry, bright, dark, alpha=1.0, soft=0.10, floor=None, hazy=0.0, light=(-0.25, 0.80)):
+        sky, (h, w) = self.sky, self.sky.shape[:2]
         ys, xs = np.arange(max(int(cy - ry - 1), 0), min(int(cy + ry + 2), h // 2 + 2)), np.arange(int(cx - rx - 1), int(cx + rx + 2))
         if not len(ys):
             return
@@ -422,13 +412,14 @@ def build_sky():
         if floor is not None:
             a = a * np.clip((floor - ys[:, None]) / 5.0 + 0.5, 0, 1)
         tone = np.clip(0.5 + 0.62 * (dx * light[0] + dy * light[1]) + 0.10 * (1 - d), 0, 1)[..., None]
-        c = (np.array(dark) * (1 - tone) + np.array(bright) * tone) * (1 - hazy) + np.array((0.80, 0.79, 0.80)) * hazy
+        c = (np.array(dark) * (1 - tone) + np.array(bright) * tone) * (1 - hazy) + self.haze * hazy
         a = a[..., None]
         block = sky[ys[:, None], xs[None, :] % w]
         sky[ys[:, None], xs[None, :] % w] = block * (1 - a) + c * a
 
-    def heap(cx, foot, size, balls, hazy, tall):
+    def heap(self, cx, foot, size, balls, hazy, tall):
         """A cloud made of balls with smaller balls growing on them, lit like a solid thing: that gives the cauliflower look."""
+        sky, rng, (h, w) = self.sky, self.rng, self.sky.shape[:2]
         fine, wide, high_ = 3, 1.7, max(y + r for _, y, _, r in balls) + 0.25
         n, k = int(2 * wide * size * fine), int((high_ + 0.1) * size * fine)
         depth = np.full((k, n), -9.0)
@@ -462,11 +453,10 @@ def build_sky():
             normal = np.stack([-dx * px, dy * px, np.ones_like(dx)], -1)
             total += weight * normal / np.linalg.norm(normal, axis=-1, keepdims=True)
         folds = np.clip((z - blur(z, 0.09 * px) / np.maximum(blur(there, 0.09 * px), 0.05)) * 3.2, -0.5, 0.35)
-        light = np.array((-0.50, 0.42, 0.76))
-        lit = np.clip(total @ light, 0, 1)
+        lit = np.clip(total @ self.light, 0, 1)
         up = np.clip((k - np.arange(k)[:, None]) / (tall * fine), 0, 1)
-        sun = np.array((1.06, 0.92, 0.68)) * (0.50 + 0.50 * np.clip(up * 1.8, 0, 1))[..., None]
-        shade = np.array((0.50, 0.52, 0.66)) * (0.80 + 0.35 * up)[..., None]
+        sun = self.sun * (0.50 + 0.50 * np.clip(up * 1.8, 0, 1))[..., None]
+        shade = self.shade * (0.80 + 0.35 * up)[..., None]
         c = shade * 0.74 + sun * (0.60 * lit ** 1.4 + 0.42 * folds * lit)[..., None]
         alpha = np.clip(blur(there, 0.010 * px + 0.8) * 1.25 - 0.12, 0, 1)
         c = np.where(there[..., None] > 0, c, 0)
@@ -474,11 +464,32 @@ def build_sky():
         c = np.stack([blur(c[..., q], 2.0) / np.maximum(spread_, 0.02) for q in range(3)], -1)
         small = lambda im: np.asarray(Image.fromarray(im.astype(np.float32), "F").resize((n // fine, k // fine), Image.BOX))
         a_, c_ = small(alpha)[..., None], np.stack([small(c[..., q]) for q in range(3)], -1)
-        c_ = np.clip(c_, 0, 1) * (1 - hazy) + np.array((0.80, 0.79, 0.80)) * hazy
+        c_ = np.clip(c_, 0, 1) * (1 - hazy) + self.haze * hazy
         ys, xs = int(foot + 0.05 * size) - k // fine + np.arange(k // fine), (int(cx - wide * size) + np.arange(n // fine)) % w
         keep = (ys >= 0) & (ys < h)
         block = sky[ys[keep][:, None], xs[None, :]]
         sky[ys[keep][:, None], xs[None, :]] = block * (1 - a_[keep]) + c_[keep] * a_[keep]
+
+
+def build_sky():
+    """Late sun in the south-west, and in the east, far away over the lower plains, the thunderheads of the afternoon.
+
+    Read from left to right the picture goes north, east, south, west.
+    """
+    rng, h, w = np.random.default_rng(89), 1024, 2048
+    elev = np.linspace(math.pi / 2, -math.pi / 2, h)[:, None] * np.ones((1, w))
+    azim = np.ones((h, 1)) * (np.arange(w) + 0.5)[None, :] / w * 2 * math.pi
+    sun_az, sun_el = math.radians(230), math.radians(24)
+    v = np.clip(np.sin(elev), 0, 1)
+    cool = ramp(v ** 0.60, [(0, (0.80, 0.79, 0.80)), (0.16, (0.70, 0.77, 0.86)), (0.46, (0.42, 0.60, 0.84)), (1, (0.17, 0.34, 0.65))])
+    warm = ramp(v ** 0.60, [(0, (0.98, 0.84, 0.62)), (0.20, (0.95, 0.87, 0.74)), (0.50, (0.60, 0.71, 0.85)), (1, (0.18, 0.35, 0.65))])
+    towards = np.cos(elev) * math.cos(sun_el) * np.cos(azim - sun_az) + np.sin(elev) * math.sin(sun_el)
+    t = (np.clip(0.5 + 0.5 * np.cos(azim - sun_az), 0, 1) ** 1.6)[..., None]
+    sky = (cool * (1 - t) + warm * t).astype(np.float32)
+    glow = np.clip(0.72 * np.exp((towards - 1) * 16) + 1.2 * np.exp((towards - 1) * 900), 0, 1)[..., None]
+    sky = sky * (1 - glow) + glow * np.array((1.0, 0.94, 0.80))
+    clouds = Clouds(sky, rng)
+    down, puff, heap = clouds.down, clouds.puff, clouds.heap
 
     def thunderhead(degrees, wide, base, top, spread, hazy, count):
         """A heap of puffs, small ones sprouting from the big ones, under an anvil that the wind draws out to the north."""

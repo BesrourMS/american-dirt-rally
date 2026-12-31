@@ -1,7 +1,7 @@
 class_name StageAmbience
 extends Node3D
 ## What a stage sounds like when nobody drives through it: a breeze that comes and goes,
-## insects in the verge, birds calling from the trees near the camera, and running water.
+## insects in the verge, birds calling from the trees near the camera, running water, and thunder.
 ##
 ## Every stage sets its own sounds, so each region can have its own wildlife.
 
@@ -24,6 +24,13 @@ extends Node3D
 @export var water: AudioStream
 @export var water_db := 0.0
 
+@export_group("Thunder")
+## The rumble of a storm that is still far away. Empty = fair weather.
+@export var thunder: Array[AudioStream]
+@export var thunder_db := -6.0
+## Shortest and longest silence between two rolls, in seconds.
+@export var thunder_pause := Vector2(12.0, 34.0)
+
 const PERCH := 6.0  ## Height of a bird above the foot of its tree.
 const LISTEN_EVERY := 0.1  ## Seconds between two searches for the nearest water.
 
@@ -31,6 +38,8 @@ var _next_call := 2.5
 var _song: HitVoice
 var _streams: Array[Stream] = []
 var _since_search := LISTEN_EVERY
+var _storm: AudioStreamPlaybackPolyphonic
+var _next_roll := 5.0
 
 @onready var _breeze: AudioStreamPlayer = $Breeze
 @onready var _insects: AudioStreamPlayer = $Insects
@@ -42,6 +51,8 @@ func _ready() -> void:
 	_play_loop(_breeze, breeze, breeze_db)
 	_play_loop(_insects, insects, insects_db)
 	_song = HitVoice.new(_tree, birds, 1.06)
+	if thunder:
+		_gather_storm()
 	if water and _water:
 		for stream: Stream in get_parent().find_children("*", "Stream", false):
 			_streams.append(stream)
@@ -55,7 +66,24 @@ func _play_loop(player: AudioStreamPlayer, loop: AudioStream, volume: float) -> 
 		player.play(randf() * loop.get_length())
 
 
+## Thunder comes from the whole sky, so it has no direction.
+func _gather_storm() -> void:
+	var rolls := AudioStreamPolyphonic.new()
+	rolls.polyphony = 2
+	var player := AudioStreamPlayer.new()
+	player.stream = rolls
+	player.bus = _breeze.bus
+	add_child(player)
+	player.play()
+	_storm = player.get_stream_playback()
+
+
 func _process(delta: float) -> void:
+	if _storm:
+		_next_roll -= delta
+		if _next_roll < 0.0:
+			_next_roll = randf_range(thunder_pause.x, thunder_pause.y)
+			_storm.play_stream(thunder.pick_random(), 0.0, thunder_db + randf_range(-7.0, 0.0), randf_range(0.85, 1.1))
 	_since_search += delta
 	if _streams and _since_search >= LISTEN_EVERY:
 		_since_search = 0.0

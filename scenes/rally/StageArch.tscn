@@ -57,41 +57,41 @@ emission_enabled = true
 emission = Color(0.12, 0.1, 0.09, 1)
 emission_energy_multiplier = 0.0
 
-[node name="StageArch" type="Node3D" unique_id=1695116790]
+[node name="StageArch" type="Node3D" unique_id=1701335345]
 script = ExtResource("1")
 
-[node name="Left" type="StaticBody3D" parent="." unique_id=847917631]
+[node name="Left" type="StaticBody3D" parent="." unique_id=1824007025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 0)
 collision_layer = 4
 collision_mask = 0
 
-[node name="Tower" type="MeshInstance3D" parent="Left" unique_id=965347960]
+[node name="Tower" type="MeshInstance3D" parent="Left" unique_id=855077883]
 material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Shape" type="CollisionShape3D" parent="Left" unique_id=1374677058]
+[node name="Shape" type="CollisionShape3D" parent="Left" unique_id=256146054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("tower")
 
-[node name="Right" type="StaticBody3D" parent="." unique_id=1319549200]
+[node name="Right" type="StaticBody3D" parent="." unique_id=751882035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0)
 collision_layer = 4
 collision_mask = 0
 
-[node name="Tower" type="MeshInstance3D" parent="Right" unique_id=550083546]
+[node name="Tower" type="MeshInstance3D" parent="Right" unique_id=207991972]
 material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Shape" type="CollisionShape3D" parent="Right" unique_id=1643706837]
+[node name="Shape" type="CollisionShape3D" parent="Right" unique_id=1952084213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("tower")
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=1021683799]
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1770626538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.72, 0)
 material_override = SubResource("banner")
 mesh = SubResource("board")
 
-[node name="Front" type="Label3D" parent="." unique_id=367392953]
+[node name="Front" type="Label3D" parent="." unique_id=1983681921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.72, 0.095)
 pixel_size = 0.0066
 alpha_cut = 1
@@ -101,7 +101,7 @@ font = SubResource("bold")
 font_size = 84
 outline_size = 0
 
-[node name="Back" type="Label3D" parent="." unique_id=2022250295]
+[node name="Back" type="Label3D" parent="." unique_id=1126748072]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.72, -0.095)
 pixel_size = 0.0066
 alpha_cut = 1
@@ -111,24 +111,24 @@ font = SubResource("bold")
 font_size = 84
 outline_size = 0
 
-[node name="Lamps" type="Node3D" parent="." unique_id=1134092593]
+[node name="Lamps" type="Node3D" parent="." unique_id=370965486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
 
-[node name="Box" type="MeshInstance3D" parent="Lamps" unique_id=575593504]
+[node name="Box" type="MeshInstance3D" parent="Lamps" unique_id=354391068]
 material_override = SubResource("black")
 mesh = SubResource("lamp_box")
 
-[node name="One" type="MeshInstance3D" parent="Lamps" unique_id=1741769709]
+[node name="One" type="MeshInstance3D" parent="Lamps" unique_id=822310837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0, 0.12)
 material_override = SubResource("lamp_one")
 mesh = SubResource("bulb")
 
-[node name="Two" type="MeshInstance3D" parent="Lamps" unique_id=2143585903]
+[node name="Two" type="MeshInstance3D" parent="Lamps" unique_id=1408029841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
 material_override = SubResource("lamp_two")
 mesh = SubResource("bulb")
 
-[node name="Three" type="MeshInstance3D" parent="Lamps" unique_id=1778413416]
+[node name="Three" type="MeshInstance3D" parent="Lamps" unique_id=2135899481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, 0.12)
 material_override = SubResource("lamp_three")
 mesh = SubResource("bulb")

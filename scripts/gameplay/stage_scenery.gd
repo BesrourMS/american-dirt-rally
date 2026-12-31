@@ -137,8 +137,11 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 			if luck > lerpf(kind.density_outside, kind.density_in_groves, grove):
 				continue
 			spot.y = _stage.height_at(spot) - 0.05
-			if _stage.terrain.water_depth(spot) > 0.0 or not _likes(kind, spot):
+			var depth := _stage.terrain.water_depth(spot)
+			if depth > kind.wades or not _likes(kind, spot):
 				continue
+			if kind.floats:
+				spot.y += depth + 0.05
 			var turn := Basis(Vector3.UP, PI * rng.randi_range(0, 1) if kind.in_rows else rng.randf() * TAU)
 			var plant_size := rng.randf_range(kind.smallest, kind.largest)
 			var place := Transform3D(turn.scaled(Vector3.ONE * plant_size), spot)
@@ -172,6 +175,7 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 			var far := _add_instances(kind.far_mesh, places, kind.material, tints)
 			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			far.visibility_range_begin = kind.detail_distance
+			far.visibility_range_end = kind.view_distance
 	for key: Vector2i in details:
 		var detail := _add_instances(kind.mesh, details[key][0], kind.material, details[key][1])
 		detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -231,6 +235,8 @@ func _scatter_rocks() -> void:
 
 ## Puts each farm on the flattest roadside spot of a handful of random ones.
 func _build_farms() -> void:
+	if farm_count == 0:
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _stage.random_seed + 4
 	var farms: Array[Vector3] = []

@@ -1,6 +1,6 @@
 @tool
 class_name Pond
-extends Node3D
+extends StillWater
 ## Still water in a hollow. Put the node at the height of the water: it digs its own bed
 ## there. Where a trail crosses it, the trail's height decides how deep the ford is.
 
@@ -14,14 +14,10 @@ const SHORE := 1.3  ## How far out water can stand, as a multiple of the radii.
 ## How far out the land is kept above the water, as a multiple of the radii. A mountain lake
 ## needs a small one, or the valley below it would be filled up too.
 @export var reach := 100.0
-## What tyres find at the bottom, away from the trail.
-@export var bed: Ground
-@export var material: Material
 
 var _to_pond: Transform3D
 
 
-## Remembers where the pond is. Call it before asking anything.
 func settle() -> void:
 	_to_pond = transform.affine_inverse()
 
@@ -32,7 +28,6 @@ func _spread(x: float, z: float) -> float:
 	return Vector2(local.x / radii.x, local.z / radii.y).length()
 
 
-## The height of the land around the pond, given what it would be without one.
 func shore(x: float, z: float, land: float) -> float:
 	var spread := _spread(x, z)
 	if spread > reach:
@@ -48,7 +43,6 @@ func depth_at(point: Vector3) -> float:
 	return depth if depth > 0.0 and _spread(point.x, point.z) < SHORE else 0.0
 
 
-## Metres past the waterline, roughly: negative in the pond. The shore is bare earth up to 0.
 func shore_distance(x: float, z: float) -> float:
 	return (_spread(x, z) - 1.06) * minf(radii.x, radii.y)
 

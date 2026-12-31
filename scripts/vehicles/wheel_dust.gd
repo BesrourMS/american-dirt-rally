@@ -8,8 +8,10 @@ extends Node3D
 
 
 ## `dust`, `clods` and `spray` go from 0 (none) to 1 (as much as the emitters give).
-func show_effort(contact: Vector3, ground: Ground, dust: float, clods: float, spray: float) -> void:
+## `depth` is that of the water: spray flies up from its surface.
+func show_effort(contact: Vector3, ground: Ground, dust: float, clods: float, spray: float, depth: float) -> void:
 	global_position = contact
+	_spray.global_position = contact + Vector3.UP * depth
 	if ground:
 		(_dust.process_material as ParticleProcessMaterial).color = ground.dust_tint
 		(_clods.process_material as ParticleProcessMaterial).color = ground.clod_colour

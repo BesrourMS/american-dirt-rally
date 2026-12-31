@@ -20,21 +20,21 @@ size = Vector3(0.3, 2.8, 0.3)
 [sub_resource type="BoxShape3D" id="reach"]
 size = Vector3(0.6, 2.4, 1)
 
-[node name="GatePost" type="RigidBody3D" unique_id=582921529]
+[node name="GatePost" type="RigidBody3D" unique_id=1800127447]
 collision_layer = 0
 mass = 8.0
 freeze = true
 script = ExtResource("1")
 
-[node name="Pole" type="MeshInstance3D" parent="." unique_id=988355759]
+[node name="Pole" type="MeshInstance3D" parent="." unique_id=1661846816]
 material_override = ExtResource("4")
 mesh = ExtResource("2")
 
-[node name="Flag" type="MeshInstance3D" parent="." unique_id=431117178]
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=1040199184]
 material_override = SubResource("cloth")
 mesh = ExtResource("3")
 
-[node name="Front" type="Label3D" parent="." unique_id=141538330]
+[node name="Front" type="Label3D" parent="." unique_id=1382531581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.86, 0.025)
 shaded = true
 alpha_cut = 1
@@ -44,7 +44,7 @@ font = SubResource("bold")
 font_size = 96
 outline_size = 0
 
-[node name="Back" type="Label3D" parent="." unique_id=402367204]
+[node name="Back" type="Label3D" parent="." unique_id=259086343]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.32, 1.86, -0.025)
 shaded = true
 alpha_cut = 1
@@ -54,16 +54,16 @@ font = SubResource("bold")
 font_size = 96
 outline_size = 0
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=301868156]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1947204976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 shape = SubResource("pole")
 
-[node name="Trigger" type="Area3D" parent="." unique_id=1199181952]
+[node name="Trigger" type="Area3D" parent="." unique_id=1059859512]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Shape" type="CollisionShape3D" parent="Trigger" unique_id=1452619042]
+[node name="Shape" type="CollisionShape3D" parent="Trigger" unique_id=1737597998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("reach")
 

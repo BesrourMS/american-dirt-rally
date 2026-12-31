@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cqklbov80agc4"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4qliptii53nk" path="res://assets/models/skidder_boiler.obj" id="1"]
+[ext_resource type="Material" path="res://assets/materials/vertex_colour.tres" id="2"]
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(5.6, 2.2, 1.9)
+
+[node name="SkidderBoiler" type="StaticBody3D" unique_id=68301584]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=630189968]
+material_override = ExtResource("2")
+mesh = ExtResource("1")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1194138374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1, 0)
+shape = SubResource("box0")

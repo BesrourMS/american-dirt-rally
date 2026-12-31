@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://dfsqu4iy8tjsv"]
+[gd_resource type="Resource" script_class="StageInfo" format=3 uid="uid://dtmmifcckwhjg"]
 
 [ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="1"]
 
@@ -7,7 +7,7 @@ script = ExtResource("1")
 id = "quitasol_breaks"
 title = "QUITASOL BREAKS"
 description = "Straight farm roads between cotton and sorghum, then over the edge of the plain into a red canyon, up its river and out along the rim."
-ground = "White caliche roads with square corners, sandstone ledges, quicksand, gullies and three fords"
+ground = "Caliche roads, sandstone ledges, quicksand, gullies and three fords"
 scene = "res://scenes/tracks/QuitasolBreaks.tscn"
 length = 2967
 checkpoints = 16

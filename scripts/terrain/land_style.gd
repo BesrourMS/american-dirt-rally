@@ -5,6 +5,10 @@ extends Resource
 ## the border, and where the ground is too steep for soil. One per stage.
 
 @export_group("Relief")
+## Low country: away from the roads all land lies at `flat_height`, plus the hills. Roads become
+## causeways through it.
+@export var is_flat := false
+@export var flat_height := 0.0
 ## Height of the rolling hills, in metres, and how many of them fit into a metre.
 @export var hill_height := 11.0
 @export_range(0.001, 0.1, 0.001) var hill_frequency := 0.011

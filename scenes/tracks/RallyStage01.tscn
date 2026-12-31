@@ -385,13 +385,13 @@ metallic_specular = 0.0
 [sub_resource type="PlaneMesh" id="lowland"]
 size = Vector2(2400, 2400)
 
-[node name="RallyStage01" type="Node3D" unique_id=688755720]
+[node name="RallyStage01" type="Node3D" unique_id=3246905]
 script = ExtResource("1")
 grass = ExtResource("87")
 terrain_material = ExtResource("4")
 trail_material = ExtResource("94")
 
-[node name="Road" type="Path3D" parent="." unique_id=734753513]
+[node name="Road" type="Path3D" parent="." unique_id=1569886937]
 curve = SubResource("road")
 script = ExtResource("80")
 width = SubResource("road_width")
@@ -400,7 +400,7 @@ bank = 0.3
 sections = Array[ExtResource("81")]([SubResource("county_road")])
 blocked = PackedVector2Array()
 
-[node name="Trail" type="Path3D" parent="." unique_id=1462835625]
+[node name="Trail" type="Path3D" parent="." unique_id=858158447]
 curve = SubResource("trail")
 script = ExtResource("80")
 width = SubResource("trail_width")
@@ -408,14 +408,14 @@ ground = ExtResource("86")
 sections = Array[ExtResource("81")]([SubResource("trailhead"), SubResource("mud_puddles"), SubResource("water_crossing"), SubResource("soft_sand"), SubResource("mud_hole"), SubResource("humps"), SubResource("rocks"), SubResource("tree"), SubResource("climb"), SubResource("descent")])
 blocked = PackedVector2Array()
 
-[node name="Obstacles" type="Node3D" parent="Trail" unique_id=953565180]
+[node name="Obstacles" type="Node3D" parent="Trail" unique_id=264728322]
 script = ExtResource("82")
 boulders = Array[Mesh]([ExtResource("96"), ExtResource("97"), ExtResource("98")])
 fallen_tree = ExtResource("99")
 trail_sign = ExtResource("100")
 material = ExtResource("5")
 
-[node name="Route" type="Node3D" parent="." unique_id=1066180511]
+[node name="Route" type="Node3D" parent="." unique_id=1019359436]
 script = ExtResource("110")
 info = ExtResource("info")
 legs = Array[ExtResource("111")]([SubResource("leg_lap"), SubResource("leg_trail"), SubResource("leg_last")])
@@ -424,14 +424,14 @@ post_scene = ExtResource("113")
 arch_scene = ExtResource("114")
 barrier_scene = ExtResource("115")
 
-[node name="Pond" type="Node3D" parent="." unique_id=2045885321]
+[node name="Pond" type="Node3D" parent="." unique_id=1425794078]
 transform = Transform3D(0.68, 0, 0.7332, 0, 1, 0, -0.7332, 0, 0.68, 20, 1.4, 117)
 script = ExtResource("83")
 radii = Vector2(9, 24)
 bed = ExtResource("89")
 material = ExtResource("95")
 
-[node name="Scenery" type="Node3D" parent="." unique_id=464749213]
+[node name="Scenery" type="Node3D" parent="." unique_id=747412620]
 script = ExtResource("2")
 plants = Array[ExtResource("3")]([SubResource("pine_tall"), SubResource("pine_short"), SubResource("broadleaf"), SubResource("trail_pines"), SubResource("bush"), SubResource("grass_tuft"), SubResource("tall_grass"), SubResource("wildflowers")])
 prop_material = ExtResource("5")
@@ -441,7 +441,7 @@ hay_bale_mesh = ExtResource("25")
 fence_mesh = ExtResource("24")
 corner_sign = ExtResource("11")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=632223825]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1299738577]
 transform = Transform3D(0.7655124, 0.3020679, -0.5681071, 0, 0.88294756, 0.46947157, 0.6434211, -0.35938632, 0.6759074, 0, 60, 0)
 light_color = Color(1, 0.88, 0.7, 1)
 light_energy = 1.6
@@ -452,33 +452,33 @@ directional_shadow_mode = 1
 directional_shadow_split_1 = 0.22
 directional_shadow_max_distance = 150.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=55928133]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1819352424]
 environment = SubResource("environment")
 
-[node name="Mountains" type="MeshInstance3D" parent="." unique_id=146482736]
+[node name="Mountains" type="MeshInstance3D" parent="." unique_id=1865131607]
 material_override = ExtResource("9")
 cast_shadow = 0
 mesh = ExtResource("13")
 
-[node name="Lowland" type="MeshInstance3D" parent="." unique_id=527339993]
+[node name="Lowland" type="MeshInstance3D" parent="." unique_id=152817440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
 material_override = SubResource("lowland_material")
 cast_shadow = 0
 mesh = SubResource("lowland")
 
-[node name="Ambience" type="Node3D" parent="." unique_id=1993785604]
+[node name="Ambience" type="Node3D" parent="." unique_id=1502674744]
 script = ExtResource("60")
 breeze = ExtResource("61")
 insects = ExtResource("62")
 birds = Array[AudioStream]([ExtResource("63"), ExtResource("64"), ExtResource("65"), ExtResource("66"), ExtResource("67"), ExtResource("68")])
 
-[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=511550315]
+[node name="Breeze" type="AudioStreamPlayer" parent="Ambience" unique_id=1183198682]
 bus = &"Nature"
 
-[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=521135464]
+[node name="Insects" type="AudioStreamPlayer" parent="Ambience" unique_id=2090549527]
 bus = &"Nature"
 
-[node name="Bird" type="Node3D" parent="Ambience" unique_id=974671904]
+[node name="Bird" type="Node3D" parent="Ambience" unique_id=1786446192]
 script = ExtResource("69")
 bus = &"Bird"
 voices = 3

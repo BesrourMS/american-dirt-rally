@@ -9,6 +9,10 @@ extends AudioStreamPlayer
 @export var penalty: AudioStream
 @export var finish: AudioStream
 @export var click: AudioStream
+@export var tick: AudioStream  ## The last seconds of a time limit.
+@export var won: AudioStream  ## A special challenge.
+@export var lost: AudioStream
+@export var unlock: AudioStream  ## A region opens on the map.
 
 
 func _ready() -> void:

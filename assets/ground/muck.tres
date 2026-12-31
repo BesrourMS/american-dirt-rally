@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Ground" format=3 uid="uid://b4egrox0jw3ve"]
+
+[ext_resource type="Script" uid="uid://dr28bxqicfsi2" path="res://scripts/terrain/ground.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://be8ex2o7olhpm" path="res://assets/audio/tyres/roll_mud.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://dlrcmxxr2ji8k" path="res://assets/audio/tyres/slide_mud.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://dvlaj1gx264np" path="res://assets/audio/tyres/spin_mud.wav" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Black muck"
+grip = 0.43
+drag = 0.03
+give = 0.13
+depth = 0.34
+digging = 0.018
+stickiness = 0.78
+dust = 0.0
+clod_colour = Color(0.085, 0.07, 0.05, 1)
+water_tint = Color(0.86, 0.79, 0.68, 1)
+stones = 0.0
+splatter = 1.0
+roll_sound = ExtResource("2")
+crunch_sound = ExtResource("2")
+slide_sound = ExtResource("3")
+spin_sound = ExtResource("4")
+paint = Color(1, 0, 0, 0)

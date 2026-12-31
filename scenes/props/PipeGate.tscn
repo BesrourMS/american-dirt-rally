@@ -6,14 +6,14 @@
 [sub_resource type="BoxShape3D" id="box0"]
 size = Vector3(32.6, 2.6, 0.4)
 
-[node name="PipeGate" type="StaticBody3D" unique_id=1243044884]
+[node name="PipeGate" type="StaticBody3D" unique_id=1292442701]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1283851038]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1258073723]
 material_override = ExtResource("2")
 mesh = ExtResource("1")
 
-[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1602629971]
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1698374784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("box0")

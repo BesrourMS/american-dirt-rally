@@ -1,13 +1,17 @@
-[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://day4mbw72wmhj"]
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://co775odix622j"]
 
 [ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
 [ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
+[ext_resource type="Resource" path="res://assets/stages/limpkin_strand.tres" id="3"]
+[ext_resource type="Resource" uid="uid://ct53kfoki4xtn" path="res://assets/challenges/florida.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
 title = "FLORIDA"
 state = "Florida"
 area = "Big Cypress country, west of Miami"
-landscape = "Limestone tracks through swamp, sawgrass and palms."
+landscape = "Cypress in black water, flooded sawgrass and islands of pine. White roads, and no hill for a hundred miles."
 longitude = -81.2
 latitude = 25.9
+stages = Array[ExtResource("2")]([ExtResource("3")])
+challenge = ExtResource("4")

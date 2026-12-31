@@ -28,7 +28,7 @@ size = Vector3(1.96, 0.76, 5.3)
 [sub_resource type="BoxShape3D" id="cab"]
 size = Vector3(1.7, 0.7, 1.4)
 
-[node name="PickupTruck" type="RigidBody3D" unique_id=1809683136]
+[node name="PickupTruck" type="RigidBody3D" unique_id=1023062992]
 collision_layer = 2
 collision_mask = 5
 mass = 1700.0
@@ -47,7 +47,7 @@ specs = ExtResource("2")
 brake_lamp = ExtResource("9")
 reverse_lamp = ExtResource("13")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=1267965703]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2020592870]
 mesh = ExtResource("3")
 surface_material_override/0 = ExtResource("6")
 surface_material_override/1 = ExtResource("7")
@@ -58,71 +58,71 @@ surface_material_override/10 = ExtResource("9")
 surface_material_override/11 = ExtResource("13")
 script = ExtResource("17")
 
-[node name="RearAxle" type="MeshInstance3D" parent="." unique_id=1682761459]
+[node name="RearAxle" type="MeshInstance3D" parent="." unique_id=394105988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.62)
 mesh = ExtResource("5")
 
-[node name="SkidMarks" type="MultiMeshInstance3D" parent="." unique_id=1365122928]
+[node name="SkidMarks" type="MultiMeshInstance3D" parent="." unique_id=1505635361]
 material_override = ExtResource("15")
 cast_shadow = 0
 script = ExtResource("14")
 
-[node name="ChassisShape" type="CollisionShape3D" parent="." unique_id=849808548]
+[node name="ChassisShape" type="CollisionShape3D" parent="." unique_id=461073630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
 shape = SubResource("chassis")
 
-[node name="CabShape" type="CollisionShape3D" parent="." unique_id=401952014]
+[node name="CabShape" type="CollisionShape3D" parent="." unique_id=403972635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67, -0.15)
 shape = SubResource("cab")
 
-[node name="Wheels" type="Node3D" parent="." unique_id=665525068]
+[node name="Wheels" type="Node3D" parent="." unique_id=1826304312]
 
-[node name="FrontLeft" type="RayCast3D" parent="Wheels" unique_id=1529061765]
+[node name="FrontLeft" type="RayCast3D" parent="Wheels" unique_id=389024250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.691, -1.66)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/FrontLeft" unique_id=1881519821 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/FrontLeft" unique_id=1444691380 instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontLeft" unique_id=1231539419]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontLeft" unique_id=846210638]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.271, 0)
 mesh = ExtResource("4")
 
-[node name="FrontRight" type="RayCast3D" parent="Wheels" unique_id=780483004]
+[node name="FrontRight" type="RayCast3D" parent="Wheels" unique_id=1941808953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.691, -1.66)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/FrontRight" unique_id=1421119458 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/FrontRight" unique_id=85755063 instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontRight" unique_id=2089578318]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/FrontRight" unique_id=806707636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.271, 0)
 mesh = ExtResource("4")
 
-[node name="RearLeft" type="RayCast3D" parent="Wheels" unique_id=257980266]
+[node name="RearLeft" type="RayCast3D" parent="Wheels" unique_id=52025901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.691, 1.62)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/RearLeft" unique_id=1727560999 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/RearLeft" unique_id=1345691439 instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearLeft" unique_id=1639565497]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearLeft" unique_id=1805496192]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.271, 0)
 mesh = ExtResource("4")
 
-[node name="RearRight" type="RayCast3D" parent="Wheels" unique_id=1205227799]
+[node name="RearRight" type="RayCast3D" parent="Wheels" unique_id=1211004142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.691, 1.62)
 enabled = false
 target_position = Vector3(0, -0.82, 0)
 collision_mask = 5
 
-[node name="Dust" parent="Wheels/RearRight" unique_id=165435673 instance=ExtResource("10")]
+[node name="Dust" parent="Wheels/RearRight" unique_id=661579912 instance=ExtResource("10")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearRight" unique_id=773552045]
+[node name="Mesh" type="MeshInstance3D" parent="Wheels/RearRight" unique_id=145996013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.271, 0)
 mesh = ExtResource("4")
 
-[node name="Audio" parent="." unique_id=80456473 instance=ExtResource("16")]
+[node name="Audio" parent="." unique_id=2004281051 instance=ExtResource("16")]

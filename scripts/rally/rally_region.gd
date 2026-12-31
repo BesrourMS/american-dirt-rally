@@ -11,3 +11,5 @@ extends Resource
 @export var latitude := 0.0
 ## Empty while the region is still being built.
 @export var stages: Array[StageInfo]
+## What has to be won here before the next region opens. Empty = the next one opens by itself.
+@export var challenge: RegionChallenge

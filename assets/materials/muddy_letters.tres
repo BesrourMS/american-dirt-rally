@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://0cjaptibtk3o"]
+
+[ext_resource type="Shader" uid="uid://egpqhcr6suky" path="res://assets/materials/muddy_letters.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://vmfuhlwthus7" path="res://assets/textures/mud_spatter.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/spatter = ExtResource("2")
+shader_parameter/mud = Color(0.3, 0.17, 0.085, 1)
+shader_parameter/area = Vector2(900, 190)
+shader_parameter/strength = 0.9

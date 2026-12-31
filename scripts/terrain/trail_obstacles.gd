@@ -1,13 +1,15 @@
 @tool
 class_name TrailObstacles
 extends Node3D
-## Puts the solid things on a trail: rocks to climb, a fallen tree, and a sign before each
-## section that has a title. What stands where is set in the trail's sections.
+## Puts the solid things on a trail: rocks to climb, a fallen tree, the timbers of an old railway,
+## and a sign before each section that has a title. What stands where is set in the trail's sections.
 
 const SIGN_GAP := 11.0  ## How far before a section its sign stands, metres.
 
 @export var boulders: Array[Mesh]
 @export var fallen_tree: Mesh
+## A squared timber along X, with its top at height 0. Only needed for sections of the shape TIES.
+@export var tie: Mesh
 @export var trail_sign: PackedScene
 @export var material: Material
 
@@ -30,6 +32,7 @@ func populate(stage: RallyStage, trail: TrackPath, parent: Node3D) -> void:
 		match section.shape:
 			TrackSection.Shape.ROCKS: _strew_rocks(section)
 			TrackSection.Shape.LOG: _drop_tree(section)
+			TrackSection.Shape.TIES: _lay_ties(section)
 		if section.title:
 			_put_up_sign(section)
 	_build_rocks()
@@ -96,7 +99,7 @@ func _build_rocks() -> void:
 	_parent.add_child(body)
 
 
-func _draw(mesh: Mesh, places: Array) -> void:
+func _draw(mesh: Mesh, places: Array, label := "Boulders") -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
@@ -104,10 +107,34 @@ func _draw(mesh: Mesh, places: Array) -> void:
 	for i in places.size():
 		multimesh.set_instance_transform(i, places[i])
 	var instance := MultiMeshInstance3D.new()
-	instance.name = "Boulders"
+	instance.name = label
 	instance.multimesh = multimesh
 	instance.material_override = material
 	_parent.add_child(instance, true)
+
+
+# ------------------------------------------------------------------ timbers
+
+## The rails are gone, but the ties they lay on are still there. Some have rotted away.
+func _lay_ties(section: TrackSection) -> void:
+	const MISSING := 0.12
+	var size := tie.get_aabb().size
+	var places: Array[Transform3D] = []
+	var bodies: Array[Transform3D] = []
+	var offset := section.from + section.spacing
+	while offset < section.to:
+		var stands_out := section.height * _rng.randf_range(0.55, 1.0) * section.strength(offset)
+		if stands_out > 0.02 and _rng.randf() > MISSING:
+			var facing := Basis.looking_at(_ahead(offset)).rotated(Vector3.UP, _rng.randf_range(-0.10, 0.10))
+			var place := Transform3D(facing, _spot(offset, _rng.randf_range(-0.12, 0.12)) + Vector3.UP * stands_out)
+			place = place.rotated_local(Vector3.BACK, _rng.randf_range(-0.03, 0.03))
+			places.append(place)
+			bodies.append(place.translated_local(Vector3.DOWN * size.y * 0.5))
+		offset += section.spacing
+	_draw(tie, places, "Ties")
+	var box := BoxShape3D.new()
+	box.size = size
+	_parent.add_child(SolidBody.create("Ties", box, bodies, 0.7, SolidBody.LAYER_PROPS), true)
 
 
 # ----------------------------------------------------------- tree and signs

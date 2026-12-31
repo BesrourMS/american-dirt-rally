@@ -3,8 +3,8 @@ class_name RallyStage
 extends Node3D
 ## Builds a rally stage around its "Road", and around its "Trail" if it has one. Any other
 ## TrackPath in the scene is a side road, every Stream is a creek, every DryWash a dry one and every
-## Bluff a cliff. LandFeatures are dry lakes and badlands, and Surroundings are land beyond the
-## border. The markers under "Landmarks" pull the land up or down to them: that is how mountains
+## Bluff a cliff. LandFeatures are dry lakes, badlands and hollows, Bridges carry a road, and
+## Surroundings are land beyond the border. The markers under "Landmarks" pull the land up or down to them: that is how mountains
 ## are placed.
 ##
 ## StageTerrain shapes the land, StageScenery adds plants, farms, fences and signs, and
@@ -78,7 +78,7 @@ func build() -> void:
 	terrain = StageTerrain.new()
 	terrain.name = "Terrain"
 	terrain.grass = grass
-	for pond: Pond in find_children("*", "Pond", false):
+	for pond: StillWater in find_children("*", "StillWater", false):
 		pond.settle()
 		terrain.ponds.append(pond)
 	for feature: LandFeature in find_children("*", "LandFeature", false):
@@ -90,6 +90,9 @@ func build() -> void:
 	for bluff: Bluff in find_children("*", "Bluff", false):
 		bluff.settle()
 		terrain.bluffs.append(bluff)
+	for bridge: Bridge in find_children("*", "Bridge", false):
+		bridge.settle()
+		terrain.bridges.append(bridge)
 	_generated.add_child(terrain)
 	_roads.clear()
 	var streams: Array[TrackPath] = []
@@ -114,6 +117,8 @@ func build() -> void:
 		_generated.add_child(water.build_surface(terrain), true)
 	for around: Surroundings in find_children("*", "Surroundings", false):
 		_generated.add_child(around.build(terrain, Vector2(size), terrain_material), true)
+	for bridge in terrain.bridges:
+		_generated.add_child(bridge.build(), true)
 	_build_borders()
 	var obstacles := get_node_or_null("Trail/Obstacles") as TrailObstacles
 	if obstacles:

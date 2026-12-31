@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://cdvk30cxiagxn"]
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://cqhlbatimlj4"]
 
 [ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
 [ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/sagehen_rim.tres" id="3"]
+[ext_resource type="Resource" uid="uid://nbeo5koj08pg" path="res://assets/challenges/wyoming.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +14,4 @@ landscape = "Open sagebrush, a valley of red sandstone cliffs, and lakes left by
 longitude = -109.6
 latitude = 43.1
 stages = Array[ExtResource("2")]([ExtResource("3")])
+challenge = ExtResource("4")

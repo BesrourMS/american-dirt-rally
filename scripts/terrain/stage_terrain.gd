@@ -22,7 +22,8 @@ var heights := PackedFloat32Array()
 var road: TrackField  ## All roads together.
 var trail: TrackField  ## Null on a stage without a trail.
 var fine: FineGround  ## Null on a stage without a trail.
-var ponds: Array[Pond]
+var ponds: Array[StillWater]
+var bridges: Array[Bridge]
 var bluffs: Array[Bluff]
 var features: Array[LandFeature]
 var washes: Array[DryWash]
@@ -60,7 +61,7 @@ func shape(size: Vector2i, roads: Array[TrackPath], trail_path: TrackPath, strea
 	for path: TrackPath in roads + streams:
 		for s in int(path.length() / 14.0):
 			guides.append(path.curve.sample_baked(s * 14.0))
-	var broad := _broad_heights(guides)
+	var broad: Image = null if style.is_flat else _broad_heights(guides)
 	await rest.call()
 	var hills := FastNoiseLite.new()
 	hills.seed = seed_value
@@ -86,7 +87,7 @@ func shape(size: Vector2i, roads: Array[TrackPath], trail_path: TrackPath, strea
 			# Free land: broad shape + hills, rising into a rim that hides the border.
 			var to_border := minf(_size.x * 0.5 - absf(x), _size.y * 0.5 - absf(z))
 			var rim := 1.0 - smoothstep(4.0, style.rim_width, to_border)
-			var land := broad.get_pixel(c, r).r
+			var land := broad.get_pixel(c, r).r if broad else style.flat_height
 			var hilly := smoothstep(0.0, 26.0, edge) * (1.0 - smoothstep(style.table_from - 8.0, style.table_from, land))
 			land += (hills.get_noise_2d(x, z) + 0.12) * style.hill_height * hilly
 			land += rim * rim * (style.rim_height + hills.get_noise_2d(z * 1.7, x * 1.7) * style.rim_variation)
@@ -106,12 +107,15 @@ func shape(size: Vector2i, roads: Array[TrackPath], trail_path: TrackPath, strea
 					var out := wash.distance(x, z)
 					land = wash.shape(x, z, land, out)
 					_bed[i] = minf(_bed[i], out)
+			var free_land := land
 			if path_weight[i] > 0.0:
 				var near := path_height[i] / path_weight[i]
 				# Roads sit slightly sunken, trails lie between banks.
 				var bank := trail_path.bank_at(trail.along[i]) if trail_edge < road.edge[i] else road.path_at(i).bank
 				near += bank * smoothstep(0.2, 3.5, edge)
 				land = lerpf(near, land, smoothstep(1.5, style.verge, edge))
+			for bridge in bridges:
+				land = lerpf(land, free_land, bridge.gap_at(x, z))
 			for pond in ponds:
 				land = lerpf(land, pond.shore(x, z, land), smoothstep(-0.5, 3.5, trail_edge))
 			if stream and stream.edge[i] < Stream.BANK:
@@ -179,6 +183,9 @@ func _nearest_index(x: float, z: float) -> int:
 
 
 func height_at(point: Vector3) -> float:
+	for bridge in bridges:
+		if bridge.is_over(point):
+			return bridge.deck_height(point)
 	var height := sample(heights, point.x, point.z)
 	return fine.refine(point.x, point.z, height) if fine else height
 

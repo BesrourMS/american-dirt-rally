@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://byl15qkepa6sl"
+path="res://.godot/imported/cypress_a.obj-33a595e4e2e3427e523d6aa54ef8f33f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cypress_a.obj-33a595e4e2e3427e523d6aa54ef8f33f.mesh"]
+
+source_file="res://assets/models/cypress_a.obj"
+dest_files=["res://.godot/imported/cypress_a.obj-33a595e4e2e3427e523d6aa54ef8f33f.mesh", "res://.godot/imported/cypress_a.obj-33a595e4e2e3427e523d6aa54ef8f33f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

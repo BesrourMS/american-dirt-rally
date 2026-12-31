@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://c5npxgdt52swy"]
+[gd_resource type="Resource" script_class="RallyRegion" format=3 uid="uid://cco73c2h8q56l"]
 
 [ext_resource type="Script" uid="uid://cg58wo2qjccf" path="res://scripts/rally/rally_region.gd" id="1"]
 [ext_resource type="Script" uid="uid://ij612c6xm7op" path="res://scripts/rally/stage_info.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/quitasol_breaks.tres" id="3"]
+[ext_resource type="Resource" uid="uid://c4ivrffpx6ht2" path="res://assets/challenges/texas.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +14,4 @@ landscape = "Cotton country, flat to the horizon, that breaks off into red canyo
 longitude = -101.05
 latitude = 34.41
 stages = Array[ExtResource("2")]([ExtResource("3")])
+challenge = ExtResource("4")

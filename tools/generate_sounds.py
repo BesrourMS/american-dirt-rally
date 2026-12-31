@@ -560,6 +560,131 @@ def desert(rng):
     save("nature/coyotes", y, peak=0.32)
 
 
+def challenge(rng):
+    """Special challenges: the beat of the last seconds, victory, defeat, and the padlock of a new region."""
+    t = np.arange(int(.16 * RATE)) / RATE
+    save("interface/tick", (np.sin(2 * np.pi * 980 * t) + .5 * np.sin(2 * np.pi * 1960 * t)) * np.exp(-t / .030) + strike(rng, [(420, .6, .02)], .16, .25)[:len(t)], peak=0.5)
+
+    def brass(f, length, swell=.02):
+        t = np.arange(int(length * RATE)) / RATE
+        bright = np.minimum(t / (swell * 4), 1) * (.55 + .45 * np.exp(-t / .5))
+        y = sum(np.sin(2 * np.pi * f * k * t * (1 + .0008 * math.sin(k))) / k * bright ** (.5 * (k - 1)) for k in range(1, 9))
+        return y * np.minimum(t / swell, 1) * np.minimum((length - t) / .12, 1)
+    y = np.zeros(int(3.0 * RATE))
+    for at, notes, length in ((0, (392, 494, 587), .15), (.19, (392, 494, 587), .15), (.38, (392, 494, 587), .15), (.57, (440, 554, 659), .32), (.95, (587, 740, 880, 294), 1.9)):
+        for f in notes:
+            put(y, brass(f, length), at, .5)
+    for at in (0, .19, .38, .57, .95):
+        put(y, strike(rng, [(74, 1.6, .10), (150, .8, .05)], .4, .3, .01), at, .9)
+    n = int(1.9 * RATE)
+    put(y, band(rng, 1.9, 4500, 12000)[:n] * np.exp(-np.arange(n) / RATE / .55), .95, .5)
+    save("interface/won", y, peak=0.72)
+    y = np.zeros(int(2.3 * RATE))
+    for at, notes, length in ((0, (294, 349, 440), .34), (.40, (277, 330, 415), .34), (.80, (262, 311, 392, 131), 1.3)):
+        for f in notes:
+            put(y, brass(f * .5, length, .05), at, .5)
+    put(y, strike(rng, [(52, 1.8, .30), (98, .8, .15)], 1.2, .2, .02), .80, 1.0)
+    save("interface/lost", y, peak=0.70)
+    rev = exhaust(np.random.default_rng(1500), 1900, True)[:int(1.1 * RATE)]  # A sample for the engine's slider: one blip of the throttle.
+    t = np.arange(len(rev)) / RATE
+    turns = np.interp(t, (0, .22, .45, 1.1), (.55, 1.55, 1.45, .50))
+    rev = np.interp(np.cumsum(turns) % (len(rev) - 1), np.arange(len(rev)), rev)
+    save("interface/rev", level(rev) * np.interp(t, (0, .04, .3, .9, 1.1), (0, .8, 1, .35, 0)), peak=0.75)
+    y = np.zeros(int(1.5 * RATE))
+    put(y, strike(rng, [(2350, .7, .012), (3900, .4, .007), (610, .8, .020)], .12, .6), 0, .8)
+    put(y, strike(rng, [(1480, .8, .020), (2870, .5, .012), (330, 1.0, .035)], .2, .7), .11, 1)
+    for k, f in enumerate((587, 880, 1175)):
+        t = np.arange(int(1.0 * RATE)) / RATE
+        put(y, (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.exp(-t / .22) * np.minimum(t / .004, 1), .30 + .09 * k, .55)
+    save("interface/unlock", y, peak=0.6)
+
+
+def swamp(rng):
+    """Big Cypress in the wet season: the wail of a limpkin, pig frogs that grunt, a barred owl, a red-shouldered hawk, a Carolina wren,
+    an alligator, a chorus of small frogs and cicadas, thunder far away. And what a plank bridge says under a truck."""
+    def rich(start, end, length, bend, wobble=0.0, rate=8.0, partials=(1.0, .7, .45, .28, .16)):
+        t = np.arange(int(length * RATE)) / RATE
+        f = start + (end - start) * t / length + bend * np.sin(np.pi * t / length) + wobble * np.sin(2 * np.pi * rate * t)
+        turn = 2 * np.pi * np.cumsum(f) / RATE
+        y = sum(a * np.sin((h + 1) * turn + h * h) for h, a in enumerate(partials))
+        return y * np.minimum(t / .03, 1) * np.minimum((length - t) / .07, 1).clip(0) ** .7
+    y = np.zeros(int(4.6 * RATE))
+    for at, length, top, loud in ((0, .85, 1.0, .75), (1.15, 1.0, 1.08, 1), (2.45, .95, 1.04, .9), (3.65, .30, .85, .5), (4.0, .28, .82, .4)):
+        put(y, rich(720 * top, 640 * top, length, 430 * top, 16, 11, (1.0, .85, .55, .22, .10)), at, loud)
+    save("nature/limpkin", outdoors(rng, y, 2.0), peak=0.6)
+    y, at = np.zeros(int(3.4 * RATE)), 0.0
+    for k, (grunts, base) in enumerate(((3, 1.0), (2, .86), (3, 1.12))):
+        for _ in range(grunts):  # A row of clicks through a wide throat.
+            length = rng.uniform(.16, .22)
+            t = np.arange(int(length * RATE)) / RATE
+            pulse = np.maximum(np.sin(2 * np.pi * np.cumsum(118 * base * (1 - .25 * t / length)) / RATE), 0) ** 6
+            raw = pulse * (1 + .5 * rng.normal(0, 1, len(t)))
+            f = np.fft.rfftfreq(len(t), 1 / RATE)
+            put(y, level(shape(raw, peak_at(f, 330 * base, 1.6, 5) * peak_at(f, 1150 * base, 2.2, 3.5) * low(f, 2200) * high(f, 160, 2))) * np.hanning(len(t)) ** .5, at, .6 + .2 * (k == 0))
+            at += length + .07
+        at += rng.uniform(.25, .5)
+    save("nature/pig_frogs", outdoors(rng, y, 0.8), peak=0.55)
+    y = np.zeros(int(4.4 * RATE))
+    for at, start, end, length, loud in ((0, 330, 335, .16, .6), (.24, 345, 340, .16, .7), (.50, 350, 340, .15, .7), (.82, 385, 330, .42, 1), (1.75, 330, 335, .16, .6), (1.99, 345, 340, .16, .7), (2.25, 350, 340, .15, .7), (2.58, 390, 345, .36, 1), (2.96, 350, 235, .62, .8)):
+        put(y, rich(start, end, length, 12, 5 if length > .5 else 0, 9, (1.0, .30, .12)), at, loud)
+    save("nature/barred_owl", outdoors(rng, y, 1.8), peak=0.55)
+    y = np.zeros(int(2.9 * RATE))
+    for k in range(5):
+        put(y, rich(2250, 1750, .30, 900, 0, 0, (1.0, .45, .2)), .50 * k, .75 + .25 * (k % 2))
+    save("nature/red_shouldered_hawk", outdoors(rng, y, 1.4), peak=0.5)
+    y, at = np.zeros(int(2.5 * RATE)), 0.0
+    for _ in range(4):
+        for start, end, length in ((3300, 3900, .10), (2500, 2150, .13), (2900, 2450, .13)):
+            put(y, note(start, end, length, 120, 0, 0, .10), at, 1)
+            at += length + .035
+        at += .02
+    save("nature/carolina_wren", outdoors(rng, y, 0.9), peak=0.6)
+    n = int(3.0 * RATE)
+    t, f = np.arange(n) / RATE, np.fft.rfftfreq(n, 1 / RATE)
+    throat = np.sin(np.pi * np.clip(t / 2.8, 0, 1)) ** .7
+    turn = 2 * np.pi * np.cumsum(52 + 10 * throat) / RATE
+    y = sum(np.sin(h * turn + h * h) * a for h, a in ((1, .8), (2, 1), (3, .9), (4, .7), (5, .5), (6, .4), (7, .3), (9, .2)))
+    y = y * (.45 + .55 * np.sin(2 * np.pi * 17 * t) ** 2) + shape(rng.normal(0, 1, n), low(f, 420) * high(f, 70, 2)) * 3.0
+    save("nature/alligator", outdoors(rng, y * throat, 1.0), peak=0.6)
+    for k in range(2):  # Thunder: no crack, only the long roll that the air passes on.
+        n = int((8.5 + k) * RATE)
+        t, f = np.arange(n) / RATE, np.fft.rfftfreq(n, 1 / RATE)
+        swell = np.zeros(n)
+        for _ in range(9):
+            at, long = rng.uniform(.2, 4.5), rng.uniform(.25, 1.1)
+            swell += rng.uniform(.3, 1) * np.where(t > at, np.exp(-(t - at) / long) * np.minimum((t - at) / .10, 1), 0)
+        swell = (swell + .25 * np.exp(-((t - 2.5) / 2.2) ** 2)) * np.clip((t[-1] - t) / 2.5, 0, 1)
+        y = level(shape(rng.normal(0, 1, n), low(f, 110, 1.4) * high(f, 24, 2))) + .35 * level(shape(rng.normal(0, 1, n), low(f, 330, 2) * high(f, 90, 2)))
+        save(f"nature/thunder_{k + 1}", (y * swell)[::2], peak=0.8, rate=WILD)
+    n = 14 * WILD
+    y, t = np.zeros((n, 2)), np.arange(n) / WILD
+    f = np.fft.rfftfreq(n, 1 / WILD)
+    for k in range(3):  # cicadas: a hiss with a pitch, rising and falling
+        pitch = rng.uniform(4700, 6400)
+        hiss = level(shape(rng.normal(0, 1, n), peak_at(f, pitch, 9, 40) * high(f, 3500, 3) * low(f, 7800, 3)))
+        rounds, pan = int(rng.integers(3, 6)), rng.random()
+        hiss = hiss * (.25 + .75 * (.5 + .5 * np.sin(2 * np.pi * rounds * t / t[-1] + k * 2)) ** 2) * (.7 + .3 * np.sin(2 * np.pi * round(46 * 14) * t / 14))
+        y += .22 * hiss[:, None] * np.array((math.cos(pan * math.pi / 2), math.sin(pan * math.pi / 2)))
+    for k in range(15):  # green tree frogs, "quank, quank", and cricket frogs, like two marbles knocked together
+        clicks, pan, loud = k % 3 == 0, rng.random(), rng.uniform(.25, 1)
+        pitch, at = (rng.uniform(3300, 4000), 0.0) if clicks else (rng.uniform(820, 1050), rng.uniform(0, 1))
+        while at < 13.4:
+            for _ in range(int(rng.integers(8, 20))):
+                span = int((.018 if clicks else .14) * WILD)
+                q = np.arange(span) / WILD
+                call = np.sin(2 * np.pi * pitch * q) * np.exp(-q / .004) if clicks else (np.sin(2 * np.pi * pitch * q) + .8 * np.sin(2 * np.pi * pitch * 2.9 * q)) * (.5 + .5 * np.sin(2 * np.pi * 105 * q)) * np.hanning(span) ** .5
+                where = (int(at * WILD) + np.arange(span)) % n
+                y[where] += (call * loud)[:, None] * np.array((math.cos(pan * math.pi / 2), math.sin(pan * math.pi / 2))) * (1.3 if clicks else .8)
+                at += rng.uniform(.10, .16) if clicks else rng.uniform(.42, .60)
+            at += rng.uniform(.8, 4)
+    save("nature/swamp_chorus", y, level=0.05, loop=True, rate=WILD)
+    n = 3 * RATE
+    f = np.fft.rfftfreq(n, 1 / RATE)
+    hollow = level(shape(rng.normal(0, 1, n), high(f, 55, 2) * low(f, 420, 2) * peak_at(f, 105, 2.2, 3) * peak_at(f, 215, 2.5, 2.4)))
+    save("tyres/roll_planks", knocks(rng, n, 46, 90, 420) * 0.95 + hollow * 0.75 * wander(rng, n, 11, .45) + knocks(rng, n, 20, 420, 1100) * 0.28, level=0.17, loop=True)
+    save("tyres/crunch_planks", knocks(rng, n, 7, 85, 300) + knocks(rng, n, 4, 500, 1300) * 0.35 + hollow * 0.06, level=0.11, loop=True)
+
+
 def main():
     for i, rpm in enumerate(RPMS):
         save(f"engine/pull_{rpm}", exhaust(np.random.default_rng(100 + i), rpm, True), level=0.20 * (0.62 + 0.55 * (rpm / 5000) ** 0.7), loop=True)
@@ -579,6 +704,8 @@ def main():
     plains(np.random.default_rng(11))
     canyons(np.random.default_rng(12))
     desert(np.random.default_rng(13))
+    swamp(np.random.default_rng(14))
+    challenge(np.random.default_rng(15))
     files = sorted(OUT.rglob("*.wav"))
     print(len(files), "sounds,", round(sum(p.stat().st_size for p in files) / 1e6, 1), "MB")
 

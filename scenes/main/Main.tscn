@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cpk80ffemyjmn"]
+[gd_scene format=3 uid="uid://c03h2bd58hiom"]
 
 [ext_resource type="Script" uid="uid://clr0ushl8nnyb" path="res://scripts/gameplay/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/Rancher.tscn" id="2"]
@@ -18,15 +18,21 @@
 [ext_resource type="Resource" path="res://assets/regions/california.tres" id="16"]
 [ext_resource type="Resource" path="res://assets/regions/florida.tres" id="17"]
 [ext_resource type="Resource" path="res://assets/stages/pine_hollow.tres" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SoundMenu.tscn" id="19"]
+[ext_resource type="Script" uid="uid://20fdjrf5rxoy" path="res://scripts/audio/music.gd" id="20"]
+[ext_resource type="AudioStream" uid="uid://dr02awxnrdf65" path="res://assets/audio/music/dirt_road_riff.ogg" id="21"]
+[ext_resource type="AudioStream" uid="uid://djnbq5umdrnnc" path="res://assets/audio/music/tailgate.ogg" id="22"]
+[ext_resource type="PackedScene" uid="uid://bvrgvs4lkdpcw" path="res://scenes/intro/Intro.tscn" id="23"]
 
-[node name="Main" type="Node3D" unique_id=827256047]
+[node name="Main" type="Node3D" unique_id=438551038]
 process_mode = 3
 script = ExtResource("1")
 trucks = Array[PackedScene]([ExtResource("2"), ExtResource("3")])
+intro = ExtResource("23")
 regions = Array[ExtResource("12")]([ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17")])
 practice = ExtResource("18")
 
-[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1649131071]
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1487740828]
 process_mode = 1
 current = true
 fov = 62.0
@@ -34,21 +40,29 @@ near = 0.1
 far = 1800.0
 script = ExtResource("4")
 
-[node name="RacingHUD" parent="." unique_id=1479410060 instance=ExtResource("5")]
+[node name="RacingHUD" parent="." unique_id=1803923227 instance=ExtResource("5")]
 visible = false
 
-[node name="TrailGuide" type="Node" parent="." unique_id=237339506]
+[node name="TrailGuide" type="Node" parent="." unique_id=923475217]
 process_mode = 1
 script = ExtResource("6")
 
-[node name="RallyDirector" parent="." unique_id=878863310 instance=ExtResource("7")]
+[node name="RallyDirector" parent="." unique_id=1290585480 instance=ExtResource("7")]
 process_mode = 1
 
-[node name="StageHUD" parent="." unique_id=120729340 instance=ExtResource("8")]
+[node name="StageHUD" parent="." unique_id=272582216 instance=ExtResource("8")]
 process_mode = 1
 
-[node name="StageMenus" parent="." unique_id=435343190 instance=ExtResource("9")]
+[node name="StageMenus" parent="." unique_id=855555963 instance=ExtResource("9")]
 
-[node name="MapMenu" parent="." unique_id=1542766294 instance=ExtResource("10")]
+[node name="MapMenu" parent="." unique_id=1731811278 instance=ExtResource("10")]
 
-[node name="LoadingScreen" parent="." unique_id=2041549718 instance=ExtResource("11")]
+[node name="LoadingScreen" parent="." unique_id=1064682774 instance=ExtResource("11")]
+
+[node name="SoundMenu" parent="." unique_id=1971247977 instance=ExtResource("19")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=874117954]
+bus = &"Music"
+script = ExtResource("20")
+opening = ExtResource("21")
+menu = ExtResource("22")

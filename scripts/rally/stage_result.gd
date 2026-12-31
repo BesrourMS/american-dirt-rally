@@ -11,6 +11,10 @@ var missed := 0  ## Checkpoints driven past.
 var resets := 0
 var splits := PackedFloat32Array()  ## Total time, penalties included, at each checkpoint.
 
+var time_limit := 0.0  ## Of a special challenge, or 0 for a run without one.
+var is_time_up := false  ## The limit was reached before the finish: the challenge is lost.
+var metres_left := 0  ## How far the finish still was then.
+
 
 func penalty() -> float:
 	return missed * MISSED_PENALTY + resets * RESET_PENALTY
@@ -18,6 +22,11 @@ func penalty() -> float:
 
 func total() -> float:
 	return driving_time + penalty()
+
+
+## What is left of the time limit, penalties taken off.
+func time_left() -> float:
+	return maxf(time_limit - total(), 0.0)
 
 
 ## "3:07.45".

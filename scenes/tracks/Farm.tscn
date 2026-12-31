@@ -10,18 +10,18 @@ size = Vector3(8.9, 9, 13.1)
 height = 12.0
 radius = 1.75
 
-[node name="Farm" type="StaticBody3D" unique_id=172999343]
+[node name="Farm" type="StaticBody3D" unique_id=1572303731]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Barn" type="MeshInstance3D" parent="." unique_id=2026034108]
+[node name="Barn" type="MeshInstance3D" parent="." unique_id=511024481]
 material_override = ExtResource("2")
 mesh = ExtResource("1")
 
-[node name="BarnShape" type="CollisionShape3D" parent="." unique_id=2029644663]
+[node name="BarnShape" type="CollisionShape3D" parent="." unique_id=322025752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 shape = SubResource("barn")
 
-[node name="SiloShape" type="CollisionShape3D" parent="." unique_id=270114537]
+[node name="SiloShape" type="CollisionShape3D" parent="." unique_id=1998155392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 4, 2.5)
 shape = SubResource("silo")

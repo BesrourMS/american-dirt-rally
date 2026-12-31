@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://refgcwiv4qh3"]
+[gd_scene format=3 uid="uid://b8j6vdg2p4sd5"]
 
 [ext_resource type="Script" uid="uid://bb1hk4i4owc3e" path="res://scripts/ui/racing_hud.gd" id="1"]
 [ext_resource type="Script" uid="uid://bxeag8pl2h854" path="res://scripts/ui/segment_bar.gd" id="2"]
@@ -12,6 +12,11 @@ bg_color = Color(0.09, 0.075, 0.06, 0.82)
 skew = Vector2(0.22, 0)
 border_width_left = 8
 border_color = Color(0.93, 0.62, 0.13, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 6
 
 [sub_resource type="StyleBoxFlat" id="gear_box"]
 content_margin_left = 6.0
@@ -20,6 +25,11 @@ content_margin_right = 6.0
 content_margin_bottom = 0.0
 bg_color = Color(0.95, 0.65, 0.16, 1)
 skew = Vector2(0.18, 0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
 
 [sub_resource type="FontVariation" id="label"]
 variation_embolden = 0.7
@@ -36,14 +46,19 @@ content_margin_right = 14.0
 content_margin_bottom = 2.0
 bg_color = Color(0.09, 0.075, 0.06, 0.82)
 skew = Vector2(0.22, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
 
 [sub_resource type="FontVariation" id="key"]
 variation_embolden = 0.6
 
-[node name="RacingHUD" type="CanvasLayer" unique_id=1159182253]
+[node name="RacingHUD" type="CanvasLayer" unique_id=1769659378]
 script = ExtResource("1")
 
-[node name="Root" type="Control" parent="." unique_id=470852402]
+[node name="Root" type="Control" parent="." unique_id=223443548]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +67,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SpeedPlate" type="PanelContainer" parent="Root" unique_id=1408511180]
+[node name="SpeedPlate" type="PanelContainer" parent="Root" unique_id=1468715667]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -68,30 +83,30 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("plate")
 
-[node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate" unique_id=108166879]
+[node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate" unique_id=121262815]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Line" type="HBoxContainer" parent="Root/SpeedPlate/Rows" unique_id=1503454595]
+[node name="Line" type="HBoxContainer" parent="Root/SpeedPlate/Rows" unique_id=1572335975]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 14
 
-[node name="GearBox" type="PanelContainer" parent="Root/SpeedPlate/Rows/Line" unique_id=512490849]
+[node name="GearBox" type="PanelContainer" parent="Root/SpeedPlate/Rows/Line" unique_id=870025216]
 custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("gear_box")
 
-[node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate/Rows/Line/GearBox" unique_id=1967781168]
+[node name="Rows" type="VBoxContainer" parent="Root/SpeedPlate/Rows/Line/GearBox" unique_id=181476013]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = -10
 
-[node name="Title" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows" unique_id=202289995]
+[node name="Title" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows" unique_id=1421912400]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.13, 0.1, 0.07, 1)
 theme_override_fonts/font = SubResource("label")
@@ -99,7 +114,7 @@ theme_override_font_sizes/font_size = 13
 text = "GEAR"
 horizontal_alignment = 1
 
-[node name="Gear" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows" unique_id=1327035382]
+[node name="Gear" type="Label" parent="Root/SpeedPlate/Rows/Line/GearBox/Rows" unique_id=1774554639]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.13, 0.1, 0.07, 1)
@@ -108,7 +123,7 @@ theme_override_font_sizes/font_size = 46
 text = "1"
 horizontal_alignment = 1
 
-[node name="Speed" type="Label" parent="Root/SpeedPlate/Rows/Line" unique_id=1225189544]
+[node name="Speed" type="Label" parent="Root/SpeedPlate/Rows/Line" unique_id=1221367943]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -119,21 +134,21 @@ theme_override_font_sizes/font_size = 84
 text = "0"
 horizontal_alignment = 2
 
-[node name="Units" type="VBoxContainer" parent="Root/SpeedPlate/Rows/Line" unique_id=1567378645]
+[node name="Units" type="VBoxContainer" parent="Root/SpeedPlate/Rows/Line" unique_id=526230244]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = -4
 alignment = 1
 
-[node name="Mph" type="Label" parent="Root/SpeedPlate/Rows/Line/Units" unique_id=208374686]
+[node name="Mph" type="Label" parent="Root/SpeedPlate/Rows/Line/Units" unique_id=623821383]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.72, 0.24, 1)
 theme_override_fonts/font = SubResource("label")
 theme_override_font_sizes/font_size = 30
 text = "MPH"
 
-[node name="SpeedMetric" type="Label" parent="Root/SpeedPlate/Rows/Line/Units" unique_id=1132366202]
+[node name="SpeedMetric" type="Label" parent="Root/SpeedPlate/Rows/Line/Units" unique_id=713220239]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.85)
@@ -141,12 +156,12 @@ theme_override_fonts/font = SubResource("label")
 theme_override_font_sizes/font_size = 17
 text = "0 km/h"
 
-[node name="Revs" type="HBoxContainer" parent="Root/SpeedPlate/Rows" unique_id=1094224416]
+[node name="Revs" type="HBoxContainer" parent="Root/SpeedPlate/Rows" unique_id=1251919216]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="RevBar" type="Control" parent="Root/SpeedPlate/Rows/Revs" unique_id=251213430]
+[node name="RevBar" type="Control" parent="Root/SpeedPlate/Rows/Revs" unique_id=28654999]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
@@ -156,7 +171,7 @@ script = ExtResource("2")
 value = 0.0
 hot_from = 0.86
 
-[node name="Rpm" type="Label" parent="Root/SpeedPlate/Rows/Revs" unique_id=1406849623]
+[node name="Rpm" type="Label" parent="Root/SpeedPlate/Rows/Revs" unique_id=249435221]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -167,7 +182,7 @@ theme_override_font_sizes/font_size = 15
 text = "700 rpm"
 horizontal_alignment = 2
 
-[node name="DrivePlate" type="PanelContainer" parent="Root" unique_id=1041782435]
+[node name="DrivePlate" type="PanelContainer" parent="Root" unique_id=601161529]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -183,13 +198,13 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("lamp_plate")
 
-[node name="Line" type="HBoxContainer" parent="Root/DrivePlate" unique_id=589015688]
+[node name="Line" type="HBoxContainer" parent="Root/DrivePlate" unique_id=658990081]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="DriveMode" type="Label" parent="Root/DrivePlate/Line" unique_id=1339595362]
+[node name="DriveMode" type="Label" parent="Root/DrivePlate/Line" unique_id=1105513715]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = SubResource("label")
@@ -197,7 +212,7 @@ theme_override_font_sizes/font_size = 17
 text = "2WD"
 horizontal_alignment = 1
 
-[node name="DiffLock" type="Label" parent="Root/DrivePlate/Line" unique_id=449549476]
+[node name="DiffLock" type="Label" parent="Root/DrivePlate/Line" unique_id=656849629]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.28)
 layout_mode = 2
@@ -206,7 +221,7 @@ theme_override_font_sizes/font_size = 17
 text = "DIFF LOCK"
 horizontal_alignment = 1
 
-[node name="HandbrakePlate" type="PanelContainer" parent="Root" unique_id=290044492]
+[node name="HandbrakePlate" type="PanelContainer" parent="Root" unique_id=1085171047]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -222,7 +237,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("lamp_plate")
 
-[node name="Handbrake" type="Label" parent="Root/HandbrakePlate" unique_id=1586800901]
+[node name="Handbrake" type="Label" parent="Root/HandbrakePlate" unique_id=1594248075]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.28)
 layout_mode = 2
@@ -231,7 +246,7 @@ theme_override_font_sizes/font_size = 17
 text = "HANDBRAKE"
 horizontal_alignment = 1
 
-[node name="Controls" type="PanelContainer" parent="Root" unique_id=738157983]
+[node name="Controls" type="PanelContainer" parent="Root" unique_id=1076899642]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -246,7 +261,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("plate")
 
-[node name="Keys" type="GridContainer" parent="Root/Controls" unique_id=525965642]
+[node name="Keys" type="GridContainer" parent="Root/Controls" unique_id=1867285001]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -254,139 +269,139 @@ theme_override_constants/h_separation = 22
 theme_override_constants/v_separation = 0
 columns = 2
 
-[node name="Key0" type="Label" parent="Root/Controls/Keys" unique_id=828660958]
+[node name="Key0" type="Label" parent="Root/Controls/Keys" unique_id=1578220869]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "W / Up"
 
-[node name="Text0" type="Label" parent="Root/Controls/Keys" unique_id=1609112086]
+[node name="Text0" type="Label" parent="Root/Controls/Keys" unique_id=1492057556]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Accelerate"
 
-[node name="Key1" type="Label" parent="Root/Controls/Keys" unique_id=1831125244]
+[node name="Key1" type="Label" parent="Root/Controls/Keys" unique_id=410048554]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "S / Down"
 
-[node name="Text1" type="Label" parent="Root/Controls/Keys" unique_id=855927247]
+[node name="Text1" type="Label" parent="Root/Controls/Keys" unique_id=155120705]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Brake, reverse"
 
-[node name="Key2" type="Label" parent="Root/Controls/Keys" unique_id=1792246040]
+[node name="Key2" type="Label" parent="Root/Controls/Keys" unique_id=763273783]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "A D / Left Right"
 
-[node name="Text2" type="Label" parent="Root/Controls/Keys" unique_id=2057419838]
+[node name="Text2" type="Label" parent="Root/Controls/Keys" unique_id=1146575482]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Steer"
 
-[node name="Key3" type="Label" parent="Root/Controls/Keys" unique_id=789393167]
+[node name="Key3" type="Label" parent="Root/Controls/Keys" unique_id=2075563648]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "Space"
 
-[node name="Text3" type="Label" parent="Root/Controls/Keys" unique_id=1481603867]
+[node name="Text3" type="Label" parent="Root/Controls/Keys" unique_id=404308599]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Handbrake"
 
-[node name="Key4" type="Label" parent="Root/Controls/Keys" unique_id=410324762]
+[node name="Key4" type="Label" parent="Root/Controls/Keys" unique_id=477795528]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "E"
 
-[node name="Text4" type="Label" parent="Root/Controls/Keys" unique_id=1296387179]
+[node name="Text4" type="Label" parent="Root/Controls/Keys" unique_id=1150776220]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "2WD / 4WD"
 
-[node name="Key5" type="Label" parent="Root/Controls/Keys" unique_id=982327248]
+[node name="Key5" type="Label" parent="Root/Controls/Keys" unique_id=894127231]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "Q"
 
-[node name="Text5" type="Label" parent="Root/Controls/Keys" unique_id=1298713261]
+[node name="Text5" type="Label" parent="Root/Controls/Keys" unique_id=1367088606]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Diff lock on / off"
 
-[node name="Key6" type="Label" parent="Root/Controls/Keys" unique_id=773422630]
+[node name="Key6" type="Label" parent="Root/Controls/Keys" unique_id=1533182227]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "R"
 
-[node name="Text6" type="Label" parent="Root/Controls/Keys" unique_id=344791606]
+[node name="Text6" type="Label" parent="Root/Controls/Keys" unique_id=467964507]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Reset truck"
 
-[node name="Key7" type="Label" parent="Root/Controls/Keys" unique_id=1579982297]
+[node name="Key7" type="Label" parent="Root/Controls/Keys" unique_id=2049904840]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "Backspace"
 
-[node name="Text7" type="Label" parent="Root/Controls/Keys" unique_id=218180217]
+[node name="Text7" type="Label" parent="Root/Controls/Keys" unique_id=297525199]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Restart stage"
 
-[node name="Key8" type="Label" parent="Root/Controls/Keys" unique_id=1931098244]
+[node name="Key8" type="Label" parent="Root/Controls/Keys" unique_id=917685349]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "T"
 
-[node name="Text8" type="Label" parent="Root/Controls/Keys" unique_id=1028917077]
+[node name="Text8" type="Label" parent="Root/Controls/Keys" unique_id=898825276]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Change truck"
 
-[node name="Key9" type="Label" parent="Root/Controls/Keys" unique_id=302510155]
+[node name="Key9" type="Label" parent="Root/Controls/Keys" unique_id=1243003529]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "I"
 
-[node name="Text9" type="Label" parent="Root/Controls/Keys" unique_id=291358613]
+[node name="Text9" type="Label" parent="Root/Controls/Keys" unique_id=1286967605]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Engine on / off"
 
-[node name="Key10" type="Label" parent="Root/Controls/Keys" unique_id=23124959]
+[node name="Key10" type="Label" parent="Root/Controls/Keys" unique_id=745395739]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.7, 0.22, 1)
 theme_override_fonts/font = SubResource("key")
 theme_override_font_sizes/font_size = 17
 text = "Esc"
 
-[node name="Text10" type="Label" parent="Root/Controls/Keys" unique_id=1321741997]
+[node name="Text10" type="Label" parent="Root/Controls/Keys" unique_id=1533305674]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Pause"
 
-[node name="Advice" type="PanelContainer" parent="Root" unique_id=657026508]
+[node name="Advice" type="PanelContainer" parent="Root" unique_id=495289472]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -400,11 +415,11 @@ offset_bottom = 120.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("plate")
 
-[node name="Rows" type="VBoxContainer" parent="Root/Advice" unique_id=1320138391]
+[node name="Rows" type="VBoxContainer" parent="Root/Advice" unique_id=1259300157]
 layout_mode = 2
 theme_override_constants/separation = -2
 
-[node name="AdviceTitle" type="Label" parent="Root/Advice/Rows" unique_id=1190711393]
+[node name="AdviceTitle" type="Label" parent="Root/Advice/Rows" unique_id=13271090]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.78, 0.22, 1)
@@ -413,7 +428,7 @@ theme_override_font_sizes/font_size = 34
 text = "DEEP MUD"
 horizontal_alignment = 1
 
-[node name="AdviceText" type="Label" parent="Root/Advice/Rows" unique_id=1136130306]
+[node name="AdviceText" type="Label" parent="Root/Advice/Rows" unique_id=904792319]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = SubResource("key")
@@ -421,7 +436,7 @@ theme_override_font_sizes/font_size = 19
 text = "4WD, and enough speed."
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="Root" unique_id=1237061263]
+[node name="Message" type="Label" parent="Root" unique_id=916229014]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -440,7 +455,7 @@ theme_override_font_sizes/font_size = 44
 text = "The Rancher"
 horizontal_alignment = 1
 
-[node name="StuckHint" type="Label" parent="Root" unique_id=2021869847]
+[node name="StuckHint" type="Label" parent="Root" unique_id=1663354456]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

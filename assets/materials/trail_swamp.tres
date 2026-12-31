@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://deewptsnah21r"]
+
+[ext_resource type="Shader" uid="uid://cda3ddrctbifu" path="res://assets/materials/trail_swamp.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://k1cxtq50f3ao" path="res://assets/textures/grass.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmpflr7pailfy" path="res://assets/textures/dirt.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bdfjjt6l7qke5" path="res://assets/textures/dirt_normal.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://hitq28vrgq2h" path="res://assets/textures/grass_normal.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b6smtao7i7tcp" path="res://assets/textures/ground_patterns.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://7blynq8eqq8s" path="res://assets/textures/land_florida.png" id="7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/grass_texture = ExtResource("2")
+shader_parameter/dirt_texture = ExtResource("3")
+shader_parameter/dirt_normal = ExtResource("4")
+shader_parameter/grass_normal = ExtResource("5")
+shader_parameter/grass_tint = Color(0.92, 0.92, 0.92, 1)
+shader_parameter/dry_tint = Color(1.08, 1.04, 1, 1)
+shader_parameter/dirt_tint = Color(0.88, 0.88, 0.88, 1)
+shader_parameter/damp_tint = Color(0.8, 0.77, 0.71, 1)
+shader_parameter/patterns = ExtResource("6")
+shader_parameter/asphalt_tint = Color(0.36, 0.35, 0.34, 1)
+shader_parameter/line_tint = Color(0.78, 0.6, 0.18, 1)
+shader_parameter/land_map = ExtResource("7")
+shader_parameter/land_size = Vector2(1024, 704)
+shader_parameter/water_level = 2.1
+shader_parameter/sedge_tint = Color(0.515, 0.485, 0.265, 1)
+shader_parameter/green_tint = Color(0.385, 0.43, 0.2, 1)
+shader_parameter/marl_tint = Color(0.6, 0.565, 0.45, 1)
+shader_parameter/algae_tint = Color(0.52, 0.43, 0.25, 1)
+shader_parameter/pine_tint = Color(0.39, 0.34, 0.235, 1)
+shader_parameter/palmetto_tint = Color(0.33, 0.4, 0.19, 1)
+shader_parameter/litter_tint = Color(0.265, 0.222, 0.168, 1)
+shader_parameter/peat_tint = Color(0.17, 0.135, 0.1, 1)
+shader_parameter/lime_tint = Color(0.7, 0.672, 0.585, 1)
+shader_parameter/mud_dark = Color(0.33, 0.3, 0.235, 1)
+shader_parameter/mud_light = Color(0.56, 0.525, 0.43, 1)
+shader_parameter/sand_tint = Color(0.8, 0.77, 0.67, 1)
+shader_parameter/rock_tint = Color(0.66, 0.63, 0.54, 1)

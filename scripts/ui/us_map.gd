@@ -6,6 +6,9 @@ extends Control
 const BORDER := Color(0.20, 0.15, 0.09, 0.55)
 const REGION_BORDER := Color(0.36, 0.17, 0.03, 0.95)
 const REGION_TINT := Color(0.80, 0.36, 0.08, 0.20)
+const LOCKED_TINT := Color(0.22, 0.22, 0.21, 0.42)
+const LOCKED_BORDER := Color(0.12, 0.12, 0.11, 0.9)
+const CHOSEN_LOCKED_TINT := Color(0.30, 0.29, 0.27, 0.62)
 const CHOSEN_TINT := Color(1.0, 0.62, 0.12, 0.42)
 const CHOSEN_BORDER := Color(1.0, 0.86, 0.48)
 const INK := Color(0.86, 0.80, 0.68)
@@ -17,6 +20,12 @@ const SCALE_MILES := 500.0
 var regions: Array[RallyRegion]:
 	set(new_regions):
 		regions = new_regions
+		queue_redraw()
+
+## Regions that are not open yet.
+var locked := []:
+	set(new_regions):
+		locked = new_regions
 		queue_redraw()
 
 var chosen: RallyRegion:
@@ -47,9 +56,10 @@ func _draw() -> void:
 		_outline(to_screen * ring, BORDER, 1.0)
 	for region in regions:
 		if region != chosen:
-			_draw_state(region, to_screen, REGION_TINT, REGION_BORDER, 1.6)
+			var is_locked := region in locked
+			_draw_state(region, to_screen, LOCKED_TINT if is_locked else REGION_TINT, LOCKED_BORDER if is_locked else REGION_BORDER, 1.6)
 	if chosen:
-		_draw_state(chosen, to_screen, CHOSEN_TINT, CHOSEN_BORDER, 2.6)
+		_draw_state(chosen, to_screen, CHOSEN_LOCKED_TINT if chosen in locked else CHOSEN_TINT, CHOSEN_BORDER, 2.6)
 	_draw_scale(to_screen)
 	_draw_compass(to_screen * Vector2(900.0, 470.0), 26.0)
 

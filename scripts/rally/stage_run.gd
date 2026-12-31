@@ -8,6 +8,8 @@ extends RefCounted
 signal checkpoint_passed(index: int)
 signal checkpoint_missed(index: int)
 signal finished
+## The time limit of a special challenge was reached first.
+signal time_ran_out
 
 const MISSED_AFTER := 12.0  ## Metres past a checkpoint where it counts as missed.
 const POST_MARGIN := 1.0  ## A wheel outside the posts is still through, metres.
@@ -27,9 +29,11 @@ var _last_nose := Vector3.ZERO
 var _wrong_time := 0.0
 
 
-func _init(route: StageRoute, truck_name: String, nose: Vector3) -> void:
+## `time_limit` is for a special challenge: 0 = as long as it takes.
+func _init(route: StageRoute, truck_name: String, nose: Vector3, time_limit := 0.0) -> void:
 	_route = route
 	result.truck = truck_name
+	result.time_limit = time_limit
 	_last_nose = nose
 
 
@@ -61,9 +65,12 @@ func advance(nose: Vector3, velocity: Vector3, delta: float) -> void:
 			_pass_gate(false)
 			if not is_finished:
 				result.driving_time += delta * (1.0 - share)
+				_watch_limit()
 			return
 	if progress > gate.distance + MISSED_AFTER:
 		_pass_gate(true)
+	if not is_finished:
+		_watch_limit()
 
 
 ## Adds the penalty for a reset. Call it before the truck is moved.
@@ -85,6 +92,8 @@ func _pass_gate(is_missed: bool) -> void:
 	if is_missed:
 		result.missed += 1
 	if _route.gates[index].is_finish:
+		if _watch_limit():
+			return  # Too late, or driven past beside the arch, and the penalty was too much.
 		is_finished = true
 		is_wrong_way = false
 	else:
@@ -96,6 +105,19 @@ func _pass_gate(is_missed: bool) -> void:
 		checkpoint_passed.emit(index)
 	if is_finished:
 		finished.emit()
+
+
+## Ends a challenge whose time is used up. The time has to be more than zero at the finish line.
+func _watch_limit() -> bool:
+	if result.time_limit <= 0.0 or result.total() < result.time_limit:
+		return false
+	is_finished = true
+	is_lost = false
+	is_wrong_way = false
+	result.is_time_up = true
+	result.metres_left = maxi(ceili(_route.length() - progress), 0)
+	time_ran_out.emit()
+	return true
 
 
 func _watch_direction(velocity: Vector3, delta: float) -> void:

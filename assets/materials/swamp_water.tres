@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://o6qfx8bkubm7"]
+
+[ext_resource type="Shader" uid="uid://dn11ebbvgewj5" path="res://assets/materials/swamp_water.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://br33k3sq6uewi" path="res://assets/textures/water_normal.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://d1oo07q66mojw" path="res://assets/textures/sky_florida.png" id="3"]
+
+[resource]
+render_priority = -1
+shader = ExtResource("1")
+shader_parameter/ripples = ExtResource("2")
+shader_parameter/sky = ExtResource("3")
+shader_parameter/tea = Color(0.088, 0.066, 0.036, 1)
+shader_parameter/clearness = 0.55
+shader_parameter/roughness = 0.05
+shader_parameter/overgrown = 0.34
+shader_parameter/screen_scale = 1.0
+shader_parameter/sky_energy = 1.12
+shader_parameter/sun_way = Vector3(-0.8, 0.52, 0.3)
+shader_parameter/sun_colour = Color(1, 0.93, 0.8, 1)

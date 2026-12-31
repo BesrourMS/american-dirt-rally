@@ -4,8 +4,9 @@
 // _steppe versions define STEPPE: sagebrush, red beds, hay meadow and granite, from a map. The
 // _canyon versions define CANYON: a farmed tableland, and below its edge canyon walls in layers.
 // The _desert versions define DESERT: gravel plains, a dry lake, clay badlands and granite, from a map.
+// The _swamp versions define SWAMP: flooded sawgrass prairie, pine islands, hammocks and cypress, from a map.
 // UV2.x = metres past the road edge (negative on the road), UV2.y = metres from the centre line,
-// UV.x = half the road's width, UV.y = how soupy soft ground is. COLOR = the kind of ground, see Ground.paint:
+// UV.x = half the road's width, UV.y = how soupy soft ground is, or -1 on a road. COLOR = the kind of ground, see Ground.paint:
 // red mud, green sand, blue rock, alpha asphalt.
 uniform sampler2D grass_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D dirt_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -72,6 +73,20 @@ uniform vec3 granite_tint : source_color = vec3(0.47, 0.355, 0.275);
 uniform vec3 verbena_tint : source_color = vec3(0.72, 0.46, 0.62);
 uniform vec3 sunflower_tint : source_color = vec3(0.86, 0.68, 0.22);
 uniform vec2 layer_tilt = vec2(0.10, -0.07); // The layers are not level: metres up per metre east and south.
+#endif
+#ifdef SWAMP
+uniform sampler2D land_map : filter_linear, repeat_disable; // Red: pines. Green: hammock. Blue: cypress.
+uniform vec2 land_size = vec2(1024.0, 704.0);
+uniform float water_level = 2.1; // Keep in step with the stage's Floodwater.
+uniform vec3 sedge_tint : source_color = vec3(0.515, 0.485, 0.265); // Sawgrass, straw and green.
+uniform vec3 green_tint : source_color = vec3(0.385, 0.43, 0.20);
+uniform vec3 marl_tint : source_color = vec3(0.60, 0.565, 0.45); // Grey mud that settles out of the hard water ...
+uniform vec3 algae_tint : source_color = vec3(0.52, 0.43, 0.25); // ... and the brown mats that grow over it.
+uniform vec3 pine_tint : source_color = vec3(0.39, 0.34, 0.235);
+uniform vec3 palmetto_tint : source_color = vec3(0.33, 0.40, 0.19);
+uniform vec3 litter_tint : source_color = vec3(0.265, 0.222, 0.168);
+uniform vec3 peat_tint : source_color = vec3(0.17, 0.135, 0.10);
+uniform vec3 lime_tint : source_color = vec3(0.70, 0.672, 0.585); // Crushed limestone, of which all roads are made here.
 #endif
 #ifdef TRAIL
 uniform vec3 mud_dark : source_color = vec3(0.17, 0.11, 0.07);
@@ -245,6 +260,23 @@ void fragment() {
 	grass = mix(grass, lake, smoothstep(0.35, 0.65, region.r));
 #endif
 
+#ifdef SWAMP
+	vec3 region = texture(land_map, (ground + (vec2(detail, patches) - 0.38) * 34.0) / land_size + 0.5).rgb;
+	float light_and_shade = 0.55 + 1.15 * dot(grass, vec3(0.35, 0.58, 0.07));
+	float distant = smoothstep(16.0, 70.0, length(VERTEX)); // From here on no blades are drawn, only their colour.
+	float blades = smoothstep(0.34, 0.52, texture(grass_texture, ground * 0.155).g * 0.55 + texture(grass_texture, ground * 0.083).g * 0.45);
+	float above_water = height - water_level;
+	vec3 sedge = mix(green_tint, sedge_tint, smoothstep(0.30, 0.48, patches * 0.6 + detail * 0.4)) * (0.86 + 0.26 * blades);
+	vec3 wet_floor = mix(marl_tint, algae_tint, smoothstep(0.06, -0.08, above_water + (detail - 0.38) * 0.5));
+	grass = mix(wet_floor, sedge, mix(0.30 + 0.45 * blades, 0.96, distant));
+	grass = mix(grass, green_tint * (0.74 + 0.42 * blades), 0.85 * smoothstep(0.05, 0.28, above_water + (detail - 0.38) * 0.4)); // Short grass on the shoulders of the road.
+	grass = mix(grass, mix(pine_tint, palmetto_tint, mix(0.45 * blades, 0.70, distant)), smoothstep(0.3, 0.7, region.r));
+	grass = mix(grass, green_tint * (0.74 + 0.42 * blades), 0.7 * region.r * smoothstep(6.5, 3.0, edge + ragged));
+	grass = mix(grass, mix(litter_tint, palmetto_tint * 0.8, 0.35 * blades), smoothstep(0.3, 0.7, region.g));
+	grass = mix(grass, peat_tint * (0.8 + 0.5 * blades), smoothstep(0.3, 0.7, region.b));
+	grass *= light_and_shade * mix(0.68, 1.0, smoothstep(-0.02, 0.22, above_water)); // Wet earth is darker.
+#endif
+
 	float pebbles = 1.0;
 	vec3 fine = texture(dirt_texture, ground * 0.21).rgb;
 	// The second, stretched layer breaks up the tiling. Reading it blurred (+3) keeps its pebbles from
@@ -262,6 +294,16 @@ void fragment() {
 	pebbles = 1.0 - smoothstep(0.35, 0.65, region.r); // The clay of the lake is as smooth as a floor.
 	dirt = mix(lake * vec3(0.93, 0.92, 0.91), dirt, pebbles);
 #endif
+#ifdef SWAMP
+	vec3 earth = lime_tint * 1.05;
+#ifdef TRAIL
+	// Nobody has brought stone for the trail: it is made of the land it crosses.
+	earth = mix(mix(marl_tint * 1.10, pine_tint, region.r), litter_tint * 1.2, smoothstep(0.3, 0.7, region.g));
+	earth = mix(earth, peat_tint * 1.3, smoothstep(0.3, 0.7, region.b));
+	earth = mix(earth, lime_tint * 1.05, smoothstep(0.0, -1.0, UV.y));
+#endif
+	dirt = dot(dirt, vec3(0.4, 0.5, 0.1)) * earth * 2.05 * mix(0.80, 1.0, smoothstep(-0.02, 0.25, above_water));
+#endif
 	// Two packed wheel tracks that wander a little, with loose gravel thrown up beside them.
 	float wander = (detail - 0.38) * 1.4;
 	float tracks = 1.0 - smoothstep(0.22, 0.72, abs(side - 1.05 + wander * 0.5));
@@ -276,6 +318,14 @@ void fragment() {
 	vec4 pattern = texture(patterns, ground * 0.19);
 	float shine = 0.0;
 	float plain = 1.0;
+#ifdef SWAMP
+#ifndef TRAIL
+	// Puddles left by the last shower, where the wheels have pressed the road down.
+	float pool = smoothstep(0.43, 0.47, patches * 0.45 + detail * 0.50 + tracks * 0.035) * smoothstep(0.9994, 0.99985, normalize(normal_up).y) * smoothstep(-0.4, -1.4, edge + ragged * 0.4);
+	dirt = mix(dirt, dirt * 0.45 + vec3(0.17, 0.18, 0.18), pool);
+	shine = pool * 0.95;
+#endif
+#endif
 	float asphalt = smoothstep(0.35, 0.65, COLOR.a + ragged * 0.22 * (1.0 - abs(COLOR.a * 2.0 - 1.0)));
 	if (asphalt > 0.0) {
 		vec3 tar = asphalt_tint * (0.45 + pattern.a) * (0.86 + 0.5 * patches);
@@ -300,6 +350,9 @@ void fragment() {
 	float level_ground = smoothstep(0.988, 0.9995, normalize(normal_up).y);
 	float puddle = mud * smoothstep(0.52, 0.86, UV.y + ragged * 0.22 + (pattern.r - 0.5) * 0.2) * level_ground;
 	vec3 slop = mix(mud_dark, mud_light, pattern.r) * mix(1.2, 0.95, COLOR.r);
+#ifdef SWAMP
+	slop *= mix(vec3(1.0), vec3(0.34, 0.29, 0.25), smoothstep(0.3, 0.7, max(region.b, region.g))); // Black peat under trees.
+#endif
 	dirt = mix(dirt, mix(slop, mud_dark * 0.8, puddle), mud);
 	shine = max(mud * mix(0.40, 0.15, pattern.r), puddle * 0.85);
 	plain *= (1.0 - sand) * (1.0 - rock) * (1.0 - mud);

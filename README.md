@@ -1,13 +1,15 @@
 # American Dirt Rally
 
 Arcade rally game for Godot 4: old-school pickup trucks on the dirt roads of the American West and beyond.
-**Current state: Phase 2: the US map with four regions, Colorado, Wyoming, Texas and California. Florida follows.**
+**Current state: five regions on the US map, opened one after the other by timed special challenges, an intro, music and volume settings.**
 
 ## Launch
 
 1. Install Godot 4.4 or newer (standard build, no .NET needed).
 2. In the Project Manager choose **Import** and pick `project.godot`.
 3. Press **F5**.
+
+The intro takes about twenty seconds. Any key, click, touch or gamepad button skips it.
 
 The first open imports the assets and takes a few seconds. `Import > Use Multiple Threads` is off on purpose: with it on, the
 Godot 4.8 editor sometimes crashed during that first import.
@@ -34,8 +36,10 @@ Change any of them in Project Settings > Input Map.
 
 ## The map
 
-The game opens on a map of the United States. Pick a pin to see its region: the landscape, the stage, whether you have completed it, and
-your best time with each truck. A green pin means completed. Grey pins are regions whose stages are still to come.
+After the intro the game opens on a map of the United States. Pick a pin to see its region: the landscape, the stage, its special
+challenge, and the time limit and your best time for each truck. Amber = open, green = challenge won, grey with a padlock = locked.
+
+At first only Colorado and the practice stage are open. The regions open in this order: Colorado, Wyoming, Texas, California, Florida.
 
 - **Colorado: Lost Lode Pass**, 2.4 km, about two and a half minutes. Up a valley, along an old wagon road with two creek crossings, a
   bog, a rockslide and a steep climb, then past a silver mine and over the pass to a lake.
@@ -45,6 +49,9 @@ your best time with each truck. A green pin means completed. Grey pins are regio
   sorghum, over the edge of the plain and down a canyon wall, up a red river with three fords, then a climb to the opposite rim.
 - **California: Borrasca Wash**, 2.6 km, about two and a half minutes. Flat out over a dry lake at sunrise, along a ridge with a drop on
   both sides, up a sandy wash and through a narrow gorge to a palm spring, then up hairpins to a view over the lake.
+- **Florida: Limpkin Strand**, 2.7 km, about two and a half minutes. A white road beside a canal, straight towards a thunderstorm, over a
+  plank bridge and through a pine island, then into the swamp: flooded prairie, a cypress strand in water up to the hubs, the ties of an
+  old logging railway, black muck, an alligator's pond, and home on the bed of the railway.
 - **Practice: Pine Hollow**, 3.3 km, about three minutes. One lap of a road, then an off-road trail and a fast run to the finish.
 
 **What is real and what is not.** The state borders come from the US Census Bureau, and every pin lies where its landscape lies. The
@@ -70,9 +77,57 @@ landscapes are modelled on real ones:
   [Geological Gems, California State Parks](https://www.parks.ca.gov/pages/734/files/GeoGem%20Note%2054%20Anza%20Borrego%20Desert%20State%20Park.pdf),
   [Borrego Palm Canyon](https://www.parks.ca.gov/pages/638/files/bpc%20trail%20guide%20final%20pms%20336.pdf) and
   [Clark's Dry Lake](https://en.wikipedia.org/wiki/Field_Clark%27s_Dry_Lake).
+- Limpkin Strand on Big Cypress, west of Miami, on a summer afternoon in the wet season: land where a hand's breadth of height decides what
+  grows. Cypress strands and domes in the hollows, dwarf cypress and sawgrass on flooded marl, slash pine and saw palmetto on limestone,
+  hammocks of gumbo-limbo and cabbage palms, limestone roads beside a canal, solution holes, the traces of the cypress loggers, a hunting
+  camp on stilts, a swamp buggy, and the storm that builds up in the afternoon. Read more:
+  [Ecology of Big Cypress, USGS](https://www.usgs.gov/geology-and-ecology-of-national-parks/ecology-big-cypress-national-preserve),
+  [Fire Ecology, National Park Service](https://www.nps.gov/bicy/fire-ecology.htm) and
+  [Turner River Road](https://www.nps.gov/thingstodo/turner-river-wagonwheel-birdon-scenic-drive.htm). In the real preserve, racing and
+  mudding are [not allowed](https://www.nps.gov/bicy/planyourvisit/designated-trail-implementation.htm).
 
 The stages themselves are invented. They are not real roads, no real trails run like them, and their heights were drawn by hand, not taken
 from survey data. Heights and distances are squeezed: the real mountains climb far more, and the real landscapes lie much further apart.
+
+## Special challenges
+
+Every region has a special challenge: drive its stage before the time runs out. **Each truck has a time limit of its own.** Winning with
+either truck opens the next region.
+
+- Pick **Special challenge** in the stage menu. Its card shows the limit of the truck you are in; *Truck* changes it.
+- The limit starts to run at "GO!" and is shown at the top right. It turns amber for the last 30 seconds and red for the last 10,
+  which are also counted aloud. Pausing stops it.
+- Penalties come out of the time that is left: a reset costs 5 s, a missed checkpoint 10 s.
+- At zero the challenge is lost: the truck is stopped, and nothing is saved. The finish counts only with time left.
+- Backspace, *Restart challenge* and *Try again* start it again from the line with the whole limit. The truck cannot be changed during
+  a run.
+- *Start stage* is the same stage without a limit. It counts for the best times, but opens nothing.
+
+A won challenge is saved at once in `progress.cfg` in the project's user folder, and losing it later takes nothing away. To start over,
+delete that file.
+
+### Setting the time limits
+
+Open `assets/challenges/<region>.tres` in the Godot editor. Under **Limits** there is one entry per truck: open it and change
+**Seconds**. The menus, the map and the display follow by themselves. In a text editor it is the line `seconds = 185.0` below the
+truck's name.
+
+| Challenge | The Rancher | The Classic | A test driver needed |
+| --- | --- | --- | --- |
+| `colorado.tres` | 185 s | 180 s | 137 to 146 s |
+| `wyoming.tres` | 190 s | 180 s | 139 to 157 s |
+| `texas.tres` | 215 s | 210 s | 165 to 182 s |
+| `california.tres` | 205 s | 200 s | 160 to 176 s |
+| `florida.tres` | 200 s | 190 s | 155 to 170 s |
+
+The test driver is a script that presses the driving keys, once flat out and once carefully, without a single mistake. People make some, so
+the limits leave room for them. Lower the seconds to make a challenge harder.
+
+- **New truck:** add an entry to `Limits` in every challenge, with the truck's file from `assets/vehicles`. Without one, the button is
+  off for that truck, and the Output panel says which limit is missing.
+- **Other stage or no challenge:** `Stage` in the same file says which stage is driven; a region whose `Challenge` is empty does not hold
+  up the next one.
+- **To try stages out:** switch on `All Regions Open` on the root of `Main.tscn`. Exported release builds ignore it.
 
 ## Rally rules
 
@@ -91,6 +146,12 @@ Driving tips:
 
 - Keep steering into a slide to hold it, let go to straighten up. The truck is loose in slow corners and steadier when fast.
 - For hairpins, brake, turn in and pull the handbrake for about half a second, then accelerate out.
+
+## Sound
+
+**Sound** on the map and in the pause menu opens the volume sliders: master, engine, vehicle (tyres, gears, handbrake, knocks),
+environment (wind, animals, water, thunder) and music. They work at once, play a sample of what they change, and are saved in
+`settings.cfg` in the user folder. Music plays in the intro and the menus, not while driving, so that the engine can be heard.
 
 ## Trucks
 
@@ -129,6 +190,11 @@ straight runs along the canyon's edge, without a guard rail.
 which the truck floats. The clay hills need the diff lock: without it even 4WD digs in. The mud at the palm spring needs 4WD at any
 speed.
 
+**Limpkin Strand:** water brakes harder the deeper it is and the faster the truck goes. The two floods across the first straight are taken at
+full speed, but the cypress strand holds the truck to about 30 km/h in 4WD and 20 km/h in 2WD. The buggy ruts and the black muck need
+4WD. The solution holes, which the water hides, go much faster with the diff lock. The first bridge comes right after a square corner:
+whoever misses it lands in the canal, and only a reset helps.
+
 **Pine Hollow:** gravel, a stretch of old asphalt, and grass beside it. On the trail, in this order:
 
 | Obstacle | How to take it |
@@ -161,11 +227,19 @@ speed.
 | `scenes/tracks/SagehenRim.tscn` | Wyoming |
 | `scenes/tracks/QuitasolBreaks.tscn` | Texas |
 | `scenes/tracks/BorrascaWash.tscn` | California |
-| `scenes/props/` | Mine buildings, cabin, rockslide, ranch gate, snow fence, windpump, sheep wagon, grain elevator, oil pump, irrigation machine, cotton, hoodoos, trailer, water tank |
+| `scenes/tracks/LimpkinStrand.tscn` | Florida |
+| `scenes/props/` | Mine buildings, cabin, rockslide, ranch gate, snow fence, windpump, sheep wagon, grain elevator, oil pump, irrigation machine, cotton, hoodoos, trailer, water tank, stilt camp, swamp buggy, boiler, alligator |
 | `scripts/rally/stage_run.gd` | The rules: clock, checkpoints, penalties, finish |
 | `scripts/rally/stage_route.gd` | The course: legs, checkpoints, closed ways |
 | `scripts/rally/rally_director.gd` | Menu, countdown, run, results |
 | `scripts/rally/stage_records.gd` | Best times on disk |
+| `assets/challenges/*.tres` | The special challenge of each region, with the time limit of each truck |
+| `scripts/rally/region_progress.gd` | Which challenges are won, which regions are open; on disk |
+| `scenes/intro/Intro.tscn`, `scripts/intro/` | The intro: its shots, cameras and words; `IntroValley.tscn` is its canyon |
+| `scenes/ui/GameLogo.tscn` | The title |
+| `scenes/ui/SoundMenu.tscn`, `scripts/audio/sound_settings.gd` | Volume sliders; the settings on disk |
+| `scripts/audio/music.gd` | Plays the two pieces of music |
+| `scripts/vehicles/truck_driver.gd` | Who drives a truck: the player, or in the intro `scripts/intro/road_pilot.gd` |
 | `scenes/rally/` | Flags, arch and barriers |
 | `scenes/ui/StageHUD.tscn`, `StageMenus.tscn` | Clock and splits; start, pause and results menus |
 | `scenes/tracks/RallyStage01.tscn` | Pine Hollow; its `Scenery` node holds plants, farms, fences and signs |
@@ -179,33 +253,41 @@ speed.
 | `scripts/terrain/stage_terrain.gd` | The land, and what a tyre finds at any point of it |
 | `scripts/terrain/fine_ground.gd` | The trail's surface in 25 cm squares, with wheel tracks |
 | `scripts/terrain/land_style.gd` | How hilly and rugged a stage is |
-| `scripts/terrain/pond.gd`, `stream.gd` | Ponds and lakes; running water |
+| `scripts/terrain/pond.gd`, `stream.gd`, `floodwater.gd` | Ponds and lakes; running water; one level of water over all low land |
+| `scripts/terrain/bridge.gd` | Plank bridges that carry a road over water |
 | `scripts/terrain/bluff.gd` | Long cliffs, canyon walls in steps, and buttes |
-| `scripts/terrain/playa.gd`, `badlands.gd`, `dry_wash.gd` | Dry lakes, clay ridges and gullies, dry river beds |
+| `scripts/terrain/playa.gd`, `badlands.gd`, `swell.gd`, `dry_wash.gd` | Dry lakes, clay ridges and gullies, hollows and low islands, dry river beds and canals |
+| `assets/materials/swamp_water.gdshader` | Dark water that mirrors what is on the screen |
 | `scripts/terrain/surroundings.gd` | Land beyond the border, as far as the haze, for flat country |
 | `scripts/gameplay/prop_line.gd` | Fences and power lines drawn as a line |
-| `scripts/terrain/trail_obstacles.gd` | Rocks, the fallen tree and the signs |
+| `scripts/terrain/trail_obstacles.gd` | Rocks, the fallen tree, railway ties and the signs |
 | `scripts/vehicles/truck_wheel.gd` | One wheel: how it climbs over edges, sinks in and digs |
 | `scripts/vehicles/truck_engine.gd` | Engine revs, starter and ignition |
 | `scripts/vehicles/drivetrain.gd` | 2WD, 4WD, differentials and wheel speeds |
-| `scripts/audio/stage_ambience.gd` | Breeze, insects, birds and running water; set per stage on its `Ambience` node |
+| `scripts/audio/stage_ambience.gd` | Breeze, insects, birds, running water and thunder; set per stage on its `Ambience` node |
 | `scenes/vehicles/VehicleAudio.tscn` | All sounds of a truck: engine, tyres, chassis |
 | `assets/audio/v6_truck.tres` | The V6: which loop plays at which revs |
-| `default_bus_layout.tres` | Volume of engine, tyres, chassis, nature and interface |
-| `tools/generate_sounds.py` | Source of every sound; not needed to play |
-| `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py` | Source of the models and textures; not needed to play |
+| `default_bus_layout.tres` | The mix: volume of engine, tyres, chassis, nature, music and interface |
+| `tools/generate_sounds.py`, `generate_music.py` | Source of every sound and of the music; not needed to play |
+| `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py`, `generate_florida_assets.py` | Source of the models and textures; not needed to play |
 | `tools/build_us_map.py` | Source of the map; not needed to play |
 
 **Tune a truck:** open its file in `assets/vehicles` and edit it in the inspector. Hover a property for its description.
 
-**Change the sound:** the **Audio** tab at the bottom of the editor has one fader each for Engine, Tyres, Chassis, Nature and Interface. Every truck
+**Change the sound:** the **Audio** tab at the bottom of the editor has one fader each for Engine, Tyres, Chassis, Gearbox, Nature, Music and Interface.
+That is the game's own mix: the player's 100 % is what these faders say. Every truck
 has its own `Engine Tone`, idle and redline in its file in `assets/vehicles`. To use real recordings, replace the WAV files in
 `assets/audio/engine` with seamless loops recorded at the revs in their names, or make a new `EngineVoice` resource and give it
 to the truck as its `Engine Voice`. All sounds are synthesised by `tools/generate_sounds.py`, so there is nothing to license. Add new
 sounds through a `SoundSource` (`scripts/audio/sound_source.gd`) instead of a player of their own; the file explains why.
 
+**Change the intro:** open `scenes/intro/Intro.tscn`; every entry in `Shots` on the root has its length, words, camera and truck speed. The lengths
+add up to the music: the title lands 12 seconds after the first picture. To start without the intro, switch off `With Intro` on the
+root of `Main.tscn`.
+
 **Add a truck:** right-click `PickupTruck.tscn` and choose *New Inherited Scene*. Change the `Body` mesh, the four wheels, the two
-collision boxes, `Mass`, `Center of Mass`, `Inertia` and `Specs`, then add the scene to the `Trucks` list on the root of `Main.tscn`.
+collision boxes, `Mass`, `Center of Mass`, `Inertia` and `Specs`, then add the scene to the `Trucks` list on the root of `Main.tscn`,
+and a time limit for it to every file in `assets/challenges`.
 Put each wheel at the height `wheel radius + suspension length - 0.129`, so the tyres just touch the ground (for a suspension
 frequency of 1.55). Keep the centre of mass low: a truck tips over at `half the track width / centre of mass height`, which should
 stay well above `front_grip`.
@@ -218,12 +300,14 @@ the asset generator). The driving does not change either: the truck's `Inertia` 
 `Trail` is optional, and any further `TrackPath` is a side road. A `Stream` is a creek. The markers under `Landmarks` pull the land up or
 down to them: that is how mountains are placed. A `Bluff` is a cliff: draw its upper edge, and
 the land falls away on the right of the line. With more `Tiers` it goes down like stairs, and a line that closes anticlockwise is a
-butte. `Playa` and `Badlands` nodes shape the land within an ellipse, a `DryWash` along a line. A `Surroundings` node adds land beyond the border, and a `PropLine` is a fence or a power line. Things under `Buildings` are set down on the land. `Land` on the root says how hilly and
+butte. `Playa` and `Badlands` nodes shape the land within an ellipse, a `DryWash` along a line. For flat, wet country switch on `Is Flat` in `Land`, add `Swell` nodes for hollows and islands, and put a
+`Floodwater` node at the height of the water. A `Bridge` carries a road over what lies below it. A `Surroundings` node adds land beyond the border, and a `PropLine` is a fence or a power line. Things under `Buildings` are set down on the land. `Land` on the root says how hilly and
 rugged it is. Then make a `StageInfo` in `assets/stages`, give it to the stage's `Route`, and add it to a region. When its length or number of
 checkpoints is wrong, the stage says so in the Output panel.
 
 **Add a region:** make a `RallyRegion` in `assets/regions` and add it to the `Regions` list on the root of `Main.tscn`. Its pin follows from
-its longitude and latitude.
+its longitude and latitude, and is grey until the region has a stage. It opens when the challenges of all regions before it in the list are
+won; make its own `RegionChallenge` in `assets/challenges`.
 
 **Reshape the track:** open the stage scene, select `Road` (press **F** to frame it), move its curve points, then select the
 root node and press **Rebuild Stage**. Road width along the lap is the `Width` curve on the `Road` node. The same goes for `Trail`.
@@ -233,7 +317,7 @@ metres along that road or trail. `Closures` are the barriers. The penalties are 
 times only count for the route they were driven on, so they start afresh when its length or number of checkpoints changes.
 
 **Change an obstacle:** select `Trail` and open `Sections` in the inspector. Each entry says where it starts and ends (metres along the
-trail), which ground it has, its shape (ruts, humps, tilt, rocks, log, whoops, ledges) and how high that is. Add an entry for a new one; its sign and
+trail), which ground it has, its shape (ruts, humps, tilt, rocks, log, whoops, ledges, ties) and how high that is. Add an entry for a new one; its sign and
 its advice on screen come from `Title` and `Advice`. Keep entries from overlapping, and mud and sand on the trail: the road has no
 fine surface to sink into.
 
@@ -241,10 +325,10 @@ fine surface to sink into.
 `Stickiness` how hard that holds it back. All tyre sounds of a ground are set there too.
 
 **Change the scenery:** select `Scenery` in the stage scene. Each entry in `Plants` is one kind of plant with its
-mesh, spacing, distance from the road and colours; add an entry for a new kind. `In Rows` makes it a crop. Then press **Rebuild Stage** on the root node.
+mesh, spacing, distance from the road and colours; add an entry for a new kind. `In Rows` makes it a crop, `Wades` lets it stand in water, and `Floats` lays it on top. Then press **Rebuild Stage** on the root node.
 
 **On a slow PC:** in Project Settings turn down `MSAA 3D` first, then `Anisotropic Filtering Level`. After that, lower the
-sun's `Max Distance` for shadows, then raise the `Spacing` of the grass entries in `Plants` (higher means fewer).
+sun's `Max Distance` for shadows, then (for Florida) `STEPS` in `swamp_water.gdshader`, then raise the `Spacing` of the grass entries in `Plants` (higher means fewer).
 
 **Change the mood:** the `WorldEnvironment` and `Sun` nodes in the stage scene hold all the lighting. Keep `Ambient Light > Color`
 set: without a colour, Godot ignores the ambient `Energy` value.

@@ -32,6 +32,8 @@ const AXLE_MASS := 90.0  ## One wheel with its half of the axle, kg.
 ## Set by the main scene. Without one, the truck finds dry gravel everywhere.
 var terrain: StageTerrain
 
+## Who sits at the wheel: the player, until somebody else gets in.
+var driver := TruckDriver.new()
 var pedals := Pedals.DRIVER
 var throttle := 0.0
 var brake := 0.0
@@ -124,7 +126,7 @@ func _show_effort() -> void:
 				dust = 0.0
 				clods = 0.0
 				mark = 0.0
-		wheel.dust.show_effort(wheel.contact, wheel.ground, dust, clods, splash)
+		wheel.dust.show_effort(wheel.contact, wheel.ground, dust, clods, splash, wheel.water)
 		_skid_marks.mark(wheel, wheel.contact - wheel.normal * wheel.sink, wheel.normal, mark)
 	brake_lamp.emission_energy_multiplier = 3.0 if brake > 0.0 or handbrake else 0.2
 	reverse_lamp.emission_energy_multiplier = 1.8 if gear < 0 else 0.0
@@ -170,8 +172,9 @@ func wheels() -> Array[TruckWheel]:
 
 
 func _read_controls(delta: float) -> void:
-	var forward := Input.get_action_strength("accelerate")
-	var backward := Input.get_action_strength("brake")
+	driver.drive(self)
+	var forward := driver.accelerator
+	var backward := driver.brake
 	# The brake key brakes while rolling forward, then reverses; and vice versa.
 	var speed := forward_speed()
 	_free_revs = 0.0
@@ -195,10 +198,10 @@ func _read_controls(delta: float) -> void:
 		if forward > 0.0 or _free_revs > 0.0:
 			engine.start()  # Pressing the pedal is enough to get going again.
 		throttle = 0.0
-	handbrake = Input.is_action_pressed("handbrake") and pedals == Pedals.DRIVER
+	handbrake = driver.handbrake and pedals == Pedals.DRIVER
 	_rear_loose = 1.0 if handbrake else move_toward(_rear_loose, 0.0, delta / specs.handbrake_release)
 
-	var target := Input.get_axis("steer_right", "steer_left")
+	var target := driver.wheel
 	var is_returning := absf(target) < absf(steer_input) or target * steer_input < 0.0
 	var rate := lerpf(specs.steer_rate_slow, specs.steer_rate_fast, clampf(absf(speed) * 3.6 / specs.top_speed_kmh, 0.0, 1.0))
 	steer_input = move_toward(steer_input, target, rate * (1.7 if is_returning else 1.0) * delta)

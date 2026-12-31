@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c3ax2slvmklm0"]
+[gd_scene format=3 uid="uid://bbppxj3i3m5ma"]
 
 [ext_resource type="Script" uid="uid://byl32ry54b502" path="res://scripts/audio/vehicle_audio.gd" id="1"]
 [ext_resource type="Script" uid="uid://dj35a4flosi5r" path="res://scripts/audio/engine_audio.gd" id="2"]
@@ -30,42 +30,48 @@
 [ext_resource type="AudioStream" uid="uid://cr6pn4pn44hjl" path="res://assets/audio/tyres/splash_2.wav" id="42"]
 [ext_resource type="AudioStream" uid="uid://bamkh66a8gjy4" path="res://assets/audio/tyres/splash_3.wav" id="43"]
 
-[node name="VehicleAudio" type="Node3D" unique_id=995061683]
+[node name="VehicleAudio" type="Node3D" unique_id=990047070]
 script = ExtResource("1")
 
-[node name="Engine" type="Node3D" parent="." unique_id=2085559006]
+[node name="Engine" type="Node3D" parent="." unique_id=186859166]
 script = ExtResource("2")
 shift_sounds = Array[AudioStream]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
 four_wheel_sound = ExtResource("9")
 diff_lock_sound = ExtResource("10")
 
-[node name="Exhaust" type="Node3D" parent="Engine" unique_id=1459219808]
+[node name="Exhaust" type="Node3D" parent="Engine" unique_id=209063025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.55, 1.9)
 script = ExtResource("5")
 bus = &"Exhaust"
 
-[node name="Hood" type="Node3D" parent="Engine" unique_id=259841642]
+[node name="Hood" type="Node3D" parent="Engine" unique_id=733852521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
 script = ExtResource("5")
 bus = &"Hood"
 voices = 12
 
-[node name="Tyres" type="Node3D" parent="." unique_id=1058276335]
+[node name="Gearbox" type="Node3D" parent="Engine" unique_id=757370951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
+script = ExtResource("5")
+bus = &"Gearbox"
+voices = 6
+
+[node name="Tyres" type="Node3D" parent="." unique_id=536180045]
 script = ExtResource("3")
 wade_sound = ExtResource("40")
 splash_sounds = Array[AudioStream]([ExtResource("41"), ExtResource("42"), ExtResource("43")])
 
-[node name="Front" type="Node3D" parent="Tyres" unique_id=1333682656]
+[node name="Front" type="Node3D" parent="Tyres" unique_id=1388835836]
 script = ExtResource("5")
 bus = &"FrontTyres"
 voices = 12
 
-[node name="Rear" type="Node3D" parent="Tyres" unique_id=1879011646]
+[node name="Rear" type="Node3D" parent="Tyres" unique_id=506426760]
 script = ExtResource("5")
 bus = &"RearTyres"
 voices = 12
 
-[node name="Chassis" type="Node3D" parent="." unique_id=612569954]
+[node name="Chassis" type="Node3D" parent="." unique_id=552915682]
 script = ExtResource("4")
 suspension_sounds = Array[AudioStream]([ExtResource("17"), ExtResource("18"), ExtResource("19")])
 bottom_sounds = Array[AudioStream]([ExtResource("20"), ExtResource("21")])
@@ -74,12 +80,12 @@ crash_sounds = Array[AudioStream]([ExtResource("28"), ExtResource("29")])
 handbrake_on = ExtResource("30")
 handbrake_off = ExtResource("31")
 
-[node name="Cab" type="Node3D" parent="Chassis" unique_id=734166897]
+[node name="Cab" type="Node3D" parent="Chassis" unique_id=465454028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 script = ExtResource("5")
 bus = &"Cab"
 voices = 4
 
-[node name="Floor" type="Node3D" parent="Chassis" unique_id=1677978189]
+[node name="Floor" type="Node3D" parent="Chassis" unique_id=1873902092]
 script = ExtResource("5")
 bus = &"Floor"

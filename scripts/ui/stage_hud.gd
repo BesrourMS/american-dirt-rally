@@ -1,16 +1,20 @@
 class_name StageHUD
 extends CanvasLayer
 ## Display of a timed run: clock, checkpoints, penalties, the countdown, and the difference to
-## the best time at every checkpoint.
+## the best time at every checkpoint. In a special challenge also the time that is left.
 
 const FASTER := Color(0.42, 0.90, 0.40)
 const SLOWER := Color(1.0, 0.42, 0.30)
 const AMBER := Color(1.0, 0.78, 0.22)
+const CALM := Color(0.96, 0.92, 0.85)
+const HURRY_FROM := 30.0  ## Seconds left from where the time turns amber,
+const ALARM_FROM := 10.0  ## and red, with a beat every second.
 
 var _run: StageRun
 var _gate_count := 0
 var _count_fade: Tween
 var _flash_fade: Tween
+var _limit_colour := CALM
 
 @onready var _plate: Control = %RunPlate
 @onready var _title: Label = %StageTitle
@@ -24,6 +28,9 @@ var _flash_fade: Tween
 @onready var _split_value: Label = %SplitValue
 @onready var _count: Label = %Count
 @onready var _warning: Label = %Warning
+@onready var _limit_plate: Control = %LimitPlate
+@onready var _time_left: Label = %TimeLeft
+@onready var _limit_bar: ProgressBar = %LimitBar
 
 
 func _ready() -> void:
@@ -33,7 +40,14 @@ func _ready() -> void:
 func show_run(route: StageRoute, run: StageRun, best: StageResult) -> void:
 	_run = run
 	_gate_count = route.gates.size() - 1
-	_title.text = route.info.title
+	var is_challenge := run.result.time_limit > 0.0
+	_title.text = "SPECIAL CHALLENGE" if is_challenge else route.info.title
+	_limit_plate.visible = is_challenge
+	_limit_plate.scale = Vector2.ONE
+	_limit_colour = Color.TRANSPARENT  # Sets the colours anew.
+	_limit_bar.max_value = maxf(run.result.time_limit, 1.0)
+	# The two plates share a corner: the splits move down when the time limit needs it.
+	_split_plate.position.y = _limit_plate.position.y + (_limit_plate.size.y + 12.0 if is_challenge else 0.0)
 	_best_time.text = "BEST  %s" % (StageResult.clock(best.total()) if best else "-:--.--")
 	_split_plate.hide()
 	_count.hide()
@@ -45,14 +59,32 @@ func show_run(route: StageRoute, run: StageRun, best: StageResult) -> void:
 func hide_run() -> void:
 	_run = null
 	set_process(false)
-	for part: Control in [_plate, _split_plate, _count, _warning]:
+	for part: Control in [_plate, _split_plate, _count, _warning, _limit_plate]:
 		part.hide()
 
 
-func show_finish() -> void:
+func show_finish(is_challenge_won := false) -> void:
 	_process(0.0)
 	_warning.hide()
-	show_count("FINISH")
+	if is_challenge_won:
+		PanelMotion.pop(_limit_plate)
+		show_count("YOU WON!", FASTER)
+	else:
+		show_count("FINISH")
+
+
+func show_time_up() -> void:
+	_process(0.0)
+	_warning.hide()
+	PanelMotion.pop(_limit_plate)
+	show_count("TIME UP", SLOWER)
+
+
+## The last seconds of a time limit: a number in the middle, and the plate beats with it.
+func show_last_second(seconds: int) -> void:
+	PanelMotion.pop(_limit_plate)
+	if seconds > 0:
+		show_count(str(seconds), SLOWER)
 
 
 func _process(_delta: float) -> void:
@@ -64,11 +96,24 @@ func _process(_delta: float) -> void:
 	var is_last := _run.next_gate >= _gate_count
 	_distance.text = "%s  %d m" % ["FINISH" if is_last else "NEXT", ceili(_run.metres_to_checkpoint() / 10.0) * 10]
 	_warning.visible = not _run.is_finished and (_run.is_lost or _run.is_wrong_way)
+	if result.time_limit > 0.0:
+		_show_time_left(result.time_left())
 	_warning.text = "OFF COURSE\n%s: back to the course" % KeyNames.of("reset_vehicle") if _run.is_lost else "WRONG WAY"
 
 
+func _show_time_left(seconds: float) -> void:
+	_time_left.text = StageResult.clock(seconds)
+	_limit_bar.value = seconds
+	var colour := SLOWER if seconds <= ALARM_FROM else (AMBER if seconds <= HURRY_FROM else CALM)
+	if colour != _limit_colour:
+		_limit_colour = colour
+		_time_left.add_theme_color_override("font_color", colour)
+		_limit_bar.self_modulate = AMBER if colour == CALM else colour
+
+
 ## Big text in the middle: the countdown, "GO!" and "FINISH".
-func show_count(text: String) -> void:
+func show_count(text: String, colour := AMBER) -> void:
+	_count.add_theme_color_override("font_color", colour)
 	if _count_fade:
 		_count_fade.kill()
 	_count.text = text
@@ -91,7 +136,8 @@ func flash_split(number: int, time: float, best: float) -> void:
 
 
 func flash_penalty(seconds: float, reason: String) -> void:
-	_flash(reason, "+%d s" % roundi(seconds), SLOWER)
+	# In a challenge the penalty is taken from the time that is left.
+	_flash(reason, "%s%d s" % ["-" if _run.result.time_limit > 0.0 else "+", roundi(seconds)], SLOWER)
 
 
 func _flash(title: String, value: String, colour: Color) -> void:

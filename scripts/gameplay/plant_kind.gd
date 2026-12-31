@@ -39,6 +39,10 @@ extends Resource
 ## Keeps this far away from a stream, a pond or a dry river bed, in metres. Off by default: plants
 ## stand in dry beds too.
 @export var shore_gap := -100.0
+## The deepest water it stands in, in metres. 0 = only on dry land.
+@export var wades := 0.0
+## Floats on the water instead of standing on its bed, like water lilies.
+@export var floats := false
 ## Chance of growing at a candidate spot, inside and outside of its groves.
 @export_range(0.0, 1.0) var density_in_groves := 0.8
 @export_range(0.0, 1.0) var density_outside := 0.06

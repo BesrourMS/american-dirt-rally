@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cir2b58c6uxue"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://l334cm5pxr3n"]
 
-[ext_resource type="Texture2D" uid="uid://hw1ymbwau7or" path="res://assets/textures/dust_puff.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dfo80thjsvrt4" path="res://assets/textures/water_spray.png" id="1"]
 
 [resource]
 transparency = 1
