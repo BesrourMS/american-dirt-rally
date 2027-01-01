@@ -3,8 +3,9 @@ extends Node3D
 ## the truck, camera, displays and menus, and turns keys and menu buttons into actions.
 ## RallyDirector decides what the timed stage allows, RegionProgress which stages are open.
 
-## The trucks to choose from. The first one is there at the start.
+## The trucks to choose from. The first one is there until the player picks another.
 @export var trucks: Array[PackedScene]
+@export var garage: PackedScene
 @export var intro: PackedScene
 ## Without it, the game opens on the map.
 @export var with_intro := true
@@ -14,13 +15,17 @@ extends Node3D
 ## Opens every region without its challenge, to try stages out. Exported games ignore it.
 @export var all_regions_open := false
 
+## Where the picked truck is kept. Empty = nowhere, for tests.
+var garage_file := TruckChoice.FILE
+
 ## What to do in the next physics step. Teleporting has to happen there: done from the input
 ## step, the camera would still see the truck at its old position and fly across the map.
 var _request := Callable()
 
 var _stage: RallyStage  ## Null while the map is open.
 var _truck: PickupTruck  ## There only while a stage is.
-var _truck_choice := 0
+var _choice: TruckChoice
+var _garage: Garage  ## Null while it is closed.
 var _last_stage: StageInfo
 var _is_loading := false
 var _volumes: SoundSettings
@@ -33,6 +38,8 @@ var _volumes: SoundSettings
 @onready var _menus: StageMenus = $StageMenus
 @onready var _map: MapMenu = $MapMenu
 @onready var _loading: LoadingScreen = $LoadingScreen
+@onready var _mini_map: MiniMap = $MiniMap
+@onready var _map_screen: MapScreen = $MapScreen
 @onready var _sound_menu: SoundMenu = $SoundMenu
 @onready var _music: Music = $Music
 
@@ -42,6 +49,7 @@ func _ready() -> void:
 	_volumes = SoundSettings.new()
 	_rally.progress.regions = regions
 	_rally.progress.is_all_open = all_regions_open and OS.is_debug_build()
+	_choice = TruckChoice.new(_truck_names(), garage_file)
 	_check_limits()
 	_guide.hud = _hud
 	_rally.results_ready.connect(_show_results)
@@ -51,14 +59,19 @@ func _ready() -> void:
 	_menus.free_drive_picked.connect(_ask.bind(_drive_freely))
 	_menus.menu_picked.connect(_ask.bind(_open_menu))
 	_menus.truck_picked.connect(_ask.bind(_switch_truck))
+	_menus.garage_picked.connect(_open_garage)
 	_menus.map_picked.connect(_ask.bind(_open_map))
 	_menus.resume_picked.connect(_set_paused.bind(false))
 	_menus.sound_picked.connect(_open_sound_menu)
+	_menus.stage_map_picked.connect(_open_stage_map)
+	_map_screen.closed.connect(_on_stage_map_closed)
 	_menus.quit_picked.connect(_quit)
 	_map.stage_picked.connect(func(info: StageInfo) -> void: _ask(_open_stage.bind(info)))
 	_map.sound_picked.connect(_open_sound_menu)
+	_map.garage_picked.connect(_open_garage)
 	_map.quit_picked.connect(_quit)
 	_map.setup(regions, practice, _truck_specs())
+	_map.truck = _truck_specs()[_choice.index]
 	_sound_menu.closed.connect(_on_sound_menu_closed)
 	if with_intro and intro:
 		_play_intro()
@@ -67,11 +80,14 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _stage or _is_loading:
+	if not _stage or _is_loading or _garage:
 		return
 	if event.is_action_pressed("pause"):
 		if _rally.mode in [RallyDirector.Mode.COUNTDOWN, RallyDirector.Mode.RUNNING, RallyDirector.Mode.FREE]:
 			_set_paused(not get_tree().paused)
+	elif event.is_action_pressed("stage_map"):
+		if _rally.mode != RallyDirector.Mode.FINISHED:
+			_open_stage_map()
 	elif get_tree().paused:
 		return
 	elif event.is_action_pressed("reset_vehicle"):
@@ -83,6 +99,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_ask(_switch_truck)
 		else:
 			_hud.show_message("Change trucks in the stage menu")
+	elif event.is_action_pressed("minimap_mode"):
+		if _hud.visible:
+			_hud.show_message(_mini_map.switch_mode())
 	elif event.is_action_pressed("toggle_four_wheel"):
 		_truck.drivetrain.toggle_four_wheel(_truck.specs)
 	elif event.is_action_pressed("toggle_diff_lock"):
@@ -126,6 +145,7 @@ func _quit() -> void:
 func _set_paused(is_paused: bool) -> void:
 	get_tree().paused = is_paused
 	_hud.set_paused(is_paused)
+	_mini_map.set_driving(not is_paused)
 	if is_paused:
 		_menus.open_pause(_rally.mode != RallyDirector.Mode.FREE, _rally.challenged != null)
 	else:
@@ -145,6 +165,62 @@ func _on_sound_menu_closed() -> void:
 		_menus.refocus_pause()
 	else:
 		_map.refocus()
+
+
+## The garage opens over the map or over the menu before the start.
+func _open_garage() -> void:
+	if _garage:
+		return
+	var info := _stage.route().info if _stage else _map.stage_ahead()
+	_garage = garage.instantiate()
+	_garage.setup(trucks, _truck_specs(), _choice.index, info, _rally.progress.region_of(info), _rally.records)
+	_garage.closed.connect(_close_garage)
+	_garage.chosen.connect(_on_truck_chosen)
+	get_tree().paused = true
+	add_child(_garage)
+
+
+func _close_garage() -> void:
+	get_tree().paused = false
+	remove_child(_garage)
+	_garage.queue_free()
+	_garage = null
+	if _stage:
+		_menus.refocus_garage()
+	else:
+		_map.refocus_garage()
+
+
+func _on_truck_chosen(index: int) -> void:
+	_close_garage()
+	if _stage:
+		_ask(_use_truck.bind(index))
+	else:
+		_choice.pick(index)
+		_map.truck = _truck_specs()[index]
+
+
+## The large map of the stage. The race waits while it is open.
+func _open_stage_map() -> void:
+	get_tree().paused = true
+	_map_screen.open()
+
+
+func _on_stage_map_closed() -> void:
+	if _menus.is_open():
+		get_tree().paused = _rally.mode != RallyDirector.Mode.MENU  # Over the pause menu it still waits.
+		_menus.refocus_stage_map()
+	else:
+		get_tree().paused = false
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+## The displays of the truck, which are there only while somebody drives.
+func _show_displays(is_driving: bool) -> void:
+	_hud.visible = is_driving
+	_mini_map.set_driving(is_driving)
+	if is_driving:
+		_hud.show_controls(_mini_map.mode != MiniMap.Mode.OFF)
 
 
 # ----------------------------------------------------------- intro, map and loading
@@ -191,6 +267,8 @@ func _open_stage(info: StageInfo) -> void:
 		await _stage.built
 	_guide.stage = _stage
 	_rally.setup(_stage, _stage_hud, _guide)
+	_mini_map.setup(_stage, _rally)
+	_map_screen.setup(_stage, _rally)
 	await get_tree().physics_frame  # The new ground has to exist for the truck.
 	_add_truck()
 	_open_menu()
@@ -201,9 +279,11 @@ func _open_stage(info: StageInfo) -> void:
 ## Takes the stage and the truck away.
 func _leave_stage() -> void:
 	_menus.close()
-	_hud.hide()
+	_show_displays(false)
 	if not _stage:
 		return
+	_mini_map.clear()
+	_map_screen.clear()
 	_guide.stage = null
 	_hud.hide_advice()
 	_remove_truck()
@@ -219,7 +299,7 @@ func _open_menu() -> void:
 	_rally.open_menu()
 	_stage.restore()
 	_place_truck(_rally.start_spot())
-	_hud.hide()
+	_show_displays(false)
 	_music.play_piece(_music.menu)
 	_show_menu()
 
@@ -250,8 +330,7 @@ func _start_run(region: RallyRegion) -> void:
 	_place_truck(_rally.start_spot())
 	_rally.begin(region)
 	_hud.reset_cost = " (%s%d s)" % ["-" if region else "+", roundi(StageResult.RESET_PENALTY)]
-	_hud.show()
-	_hud.show_controls()
+	_show_displays(true)
 
 
 func _drive_freely() -> void:
@@ -259,12 +338,11 @@ func _drive_freely() -> void:
 	_music.fade_out()
 	_rally.drive_freely()
 	_hud.reset_cost = ""
-	_hud.show()
-	_hud.show_controls()
+	_show_displays(true)
 
 
 func _show_results(result: StageResult, best_before: StageResult) -> void:
-	_hud.hide()
+	_show_displays(false)
 	_stage_hud.hide_run()
 	_music.play_piece(_music.menu, 3.0)
 	_menus.open_results(result, best_before, _rally.opened)
@@ -285,10 +363,16 @@ func _reset_truck() -> void:
 
 ## Swaps in the next truck at the same place.
 func _switch_truck() -> void:
+	_use_truck(_choice.index + 1)
+
+
+## Puts another truck where the old one is.
+func _use_truck(index: int) -> void:
 	var spot := _stage.recovery_transform(_truck.global_position)
 	_remove_truck()
-	_truck_choice = (_truck_choice + 1) % trucks.size()
+	_choice.pick(index)
 	_add_truck()
+	_map.truck = _truck.specs
 	if _rally.mode == RallyDirector.Mode.MENU:
 		_place_truck(_rally.start_spot())
 		_show_menu()
@@ -298,7 +382,7 @@ func _switch_truck() -> void:
 
 
 func _add_truck() -> void:
-	_truck = trucks[_truck_choice].instantiate()
+	_truck = trucks[_choice.index].instantiate()
 	_truck.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_truck)
 	_truck.terrain = _stage.terrain

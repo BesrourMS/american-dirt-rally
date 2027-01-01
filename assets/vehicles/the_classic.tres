@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/audio/v6_truck.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/trucks/the_classic.webp" id="picture"]
 
 [resource]
 script = ExtResource("1")
 display_name = "The Classic"
+description = "The one to learn with. It pulls hard, turns well and has no bad habits, only a front axle without a lock."
+engine_name = "V6, bored out"
+picture = ExtResource("picture")
+body_style = "Late-seventies pickup"
+steepest_climb = 31
+turning_circle = 11.1
+cornering = 0.93
+zero_to_sixty = 5.3
+engine_power = 240
 top_speed_kmh = 135.0
 reverse_speed_kmh = 35.0
 acceleration = 6.2

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vehicles/PickupTruck.tscn" id="1"]
+[ext_resource type="Resource" path="res://assets/vehicles/the_homesteader.tres" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/truck_homesteader.obj" id="3"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_paint.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_stripe.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_trim.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_bright.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/trucks/plate.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_glass.tres" id="9"]
+[ext_resource type="Material" path="res://assets/materials/trucks/rubber.tres" id="10"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_bed.tres" id="11"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_chassis.tres" id="12"]
+[ext_resource type="Material" path="res://assets/materials/trucks/interior.tres" id="13"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_seat.tres" id="14"]
+[ext_resource type="Material" path="res://assets/materials/trucks/reflector.tres" id="15"]
+[ext_resource type="Material" path="res://assets/materials/trucks/lamp_glass.tres" id="16"]
+[ext_resource type="Material" path="res://assets/materials/trucks/dial.tres" id="17"]
+[ext_resource type="Material" path="res://assets/materials/trucks/mirror.tres" id="18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wheel_homesteader.obj" id="19"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_tyre.tres" id="20"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_wheel.tres" id="21"]
+[ext_resource type="Material" path="res://assets/materials/trucks/wheel_chrome.tres" id="22"]
+[ext_resource type="Material" path="res://assets/materials/trucks/hole.tres" id="23"]
+[ext_resource type="Material" path="res://assets/materials/trucks/homesteader_tread.tres" id="24"]
+
+[sub_resource type="BoxShape3D" id="chassis"]
+size = Vector3(1.86, 0.68, 4.86)
+
+[sub_resource type="BoxShape3D" id="cab"]
+size = Vector3(1.42, 0.6, 1.14)
+
+[node name="PickupTruck" instance=ExtResource("1")]
+mass = 1350.0
+center_of_mass = Vector3(0, 0.58, -0.05)
+inertia = Vector3(2405, 2511, 663)
+specs = ExtResource("2")
+
+[node name="Body" parent="." index="0"]
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("4")
+surface_material_override/1 = ExtResource("5")
+surface_material_override/2 = ExtResource("6")
+surface_material_override/3 = ExtResource("7")
+surface_material_override/6 = ExtResource("8")
+surface_material_override/7 = ExtResource("9")
+surface_material_override/8 = ExtResource("10")
+surface_material_override/9 = ExtResource("11")
+surface_material_override/12 = ExtResource("12")
+surface_material_override/13 = ExtResource("13")
+surface_material_override/14 = ExtResource("14")
+surface_material_override/15 = ExtResource("15")
+surface_material_override/16 = ExtResource("16")
+surface_material_override/17 = ExtResource("17")
+surface_material_override/18 = ExtResource("18")
+
+[node name="LampLeft" parent="Body" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, -0.69, 0.888, -2.4)
+
+[node name="LampRight" parent="Body" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.99756, 0.06976, 0, -0.06976, 0.99756, 0.69, 0.888, -2.4)
+
+[node name="RearAxle" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 1.42)
+
+[node name="ChassisShape" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -0.03)
+shape = SubResource("chassis")
+
+[node name="CabShape" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.03)
+shape = SubResource("cab")
+
+[node name="FrontLeft" parent="Wheels" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.656, -1.5)
+target_position = Vector3(0, -0.77, 0)
+
+[node name="Mesh" parent="Wheels/FrontLeft" index="1"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.266, 0)
+mesh = ExtResource("19")
+surface_material_override/0 = ExtResource("20")
+surface_material_override/1 = ExtResource("21")
+surface_material_override/2 = ExtResource("22")
+surface_material_override/3 = ExtResource("23")
+surface_material_override/4 = ExtResource("24")
+
+[node name="FrontRight" parent="Wheels" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.656, -1.5)
+target_position = Vector3(0, -0.77, 0)
+
+[node name="Mesh" parent="Wheels/FrontRight" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.266, 0)
+mesh = ExtResource("19")
+surface_material_override/0 = ExtResource("20")
+surface_material_override/1 = ExtResource("21")
+surface_material_override/2 = ExtResource("22")
+surface_material_override/3 = ExtResource("23")
+surface_material_override/4 = ExtResource("24")
+
+[node name="RearLeft" parent="Wheels" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.656, 1.42)
+target_position = Vector3(0, -0.77, 0)
+
+[node name="Mesh" parent="Wheels/RearLeft" index="1"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.266, 0)
+mesh = ExtResource("19")
+surface_material_override/0 = ExtResource("20")
+surface_material_override/1 = ExtResource("21")
+surface_material_override/2 = ExtResource("22")
+surface_material_override/3 = ExtResource("23")
+surface_material_override/4 = ExtResource("24")
+
+[node name="RearRight" parent="Wheels" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.656, 1.42)
+target_position = Vector3(0, -0.77, 0)
+
+[node name="Mesh" parent="Wheels/RearRight" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.266, 0)
+mesh = ExtResource("19")
+surface_material_override/0 = ExtResource("20")
+surface_material_override/1 = ExtResource("21")
+surface_material_override/2 = ExtResource("22")
+surface_material_override/3 = ExtResource("23")
+surface_material_override/4 = ExtResource("24")

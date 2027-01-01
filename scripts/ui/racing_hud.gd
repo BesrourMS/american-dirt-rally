@@ -6,8 +6,13 @@ extends CanvasLayer
 const KMH_TO_MPH := 0.621371
 ## Input actions in the same order as the rows of the key list.
 const KEY_ROWS := [["accelerate"], ["brake"], ["steer_left", "steer_right"], ["handbrake"],
-	["toggle_four_wheel"], ["toggle_diff_lock"], ["reset_vehicle"], ["restart_stage"], ["switch_truck"],
-	["ignition"], ["pause"]]
+	["toggle_four_wheel"], ["toggle_diff_lock"], ["stage_map"], ["minimap_mode"], ["reset_vehicle"],
+	["restart_stage"], ["switch_truck"], ["ignition"], ["pause"]]
+
+## Comes after advice to use 4WD, on a truck that has none.
+const NO_FOUR_WHEEL := "This truck has no 4WD: lock the diff and keep it moving."
+const CORNER := 30.0  ## From the left edge to the key list, pixels,
+const BESIDE_MAP := 300.0  ## and to its place next to the small map.
 
 const LAMP_OFF := UiColours.DIM
 const LAMP_ON := UiColours.BAD
@@ -91,28 +96,30 @@ func _way_out() -> String:
 	return "Rock it: back a little, then full throttle.  %s" % reset
 
 
-## Shows or hides the key list for good.
+## Shows or hides the key list for good. It takes the corner where the small map is otherwise.
 func set_paused(is_paused: bool) -> void:
 	_stop_fade()
 	_controls.visible = is_paused
+	_controls.position.x = CORNER
 
 
-## Shows the key list, then fades it out after a few seconds.
-func show_controls() -> void:
+## Shows the key list, beside the small map if that is there, then fades it out after a few seconds.
+func show_controls(is_beside_map := false) -> void:
 	_stop_fade()
 	_controls.show()
+	_controls.position.x = BESIDE_MAP if is_beside_map else CORNER
 	_fade = create_tween()
 	_fade.tween_interval(6.0)
 	_fade.tween_property(_controls, "modulate:a", 0.0, 0.8)
 	_fade.tween_callback(_controls.hide)
 
 
-## Shows what lies ahead and how to take it, until `hide_advice` is called. {four_wheel} and
-## {diff_lock} in the text become the keys on this keyboard.
+## Shows what lies ahead and how to take it, until `hide_advice` is called.
 func show_advice(title: String, text: String) -> void:
 	_advice_title.text = title
-	_advice_text.text = text.format({
-		"four_wheel": KeyNames.of("toggle_four_wheel"), "diff_lock": KeyNames.of("toggle_diff_lock") })
+	_advice_text.text = KeyNames.fill_in(text)
+	if truck and not truck.specs.has_four_wheel_drive and "4WD" in text:
+		_advice_text.text += "\n" + NO_FOUR_WHEEL
 	_advice_text.visible = text != ""
 	_advice.show()
 

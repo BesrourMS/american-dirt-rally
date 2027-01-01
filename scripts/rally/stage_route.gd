@@ -15,6 +15,14 @@ class Gate:
 	var is_finish := false
 
 
+## A stretch of the route that is announced to the driver, such as deep mud.
+class Stretch:
+	var title := ""
+	var advice := ""
+	var from := 0.0  ## Metres since the start,
+	var to := 0.0
+
+
 const STEP := 2.0  ## Spacing of the points of the line, metres.
 const RUN_OUT := 40.0  ## Metres of the line behind the finish.
 const BEHIND := 40.0  ## How far back and ahead `locate` looks for the truck.
@@ -68,6 +76,40 @@ func length() -> float:
 func point(distance: float) -> Vector3:
 	var at := clampf(distance / STEP, 0.0, _line.size() - 1.001)
 	return _line[int(at)].lerp(_line[int(at) + 1], at - int(at))
+
+
+## The middle of the route between two distances.
+func line(from: float, to: float) -> PackedVector3Array:
+	var points := PackedVector3Array([point(from)])
+	for i in range(floori(from / STEP) + 1, ceili(to / STEP)):
+		points.append(_line[clampi(i, 0, _line.size() - 1)])
+	points.append(point(to))
+	return points
+
+
+## The parts of the route that lead over the trail: x = where they begin, y = where they end.
+func trail_parts() -> PackedVector2Array:
+	var parts := PackedVector2Array()
+	for i in legs.size():
+		if _path(legs[i].path) == _stage.trail():
+			parts.append(Vector2(_starts[i], _starts[i] + legs[i].to - legs[i].from))
+	return parts
+
+
+## Everything on the way that the driver is told about, in driving order.
+func stretches() -> Array[Stretch]:
+	var found: Array[Stretch] = []
+	for i in legs.size():
+		var leg := legs[i]
+		for section in _path(leg.path).sections:
+			if section.title and section.to > leg.from and section.from < leg.to:
+				var stretch := Stretch.new()
+				stretch.title = section.title
+				stretch.advice = section.advice
+				stretch.from = _starts[i] + maxf(section.from, leg.from) - leg.from
+				stretch.to = _starts[i] + minf(section.to, leg.to) - leg.from
+				found.append(stretch)
+	return found
 
 
 func direction(distance: float) -> Vector3:

@@ -5,6 +5,23 @@ extends Resource
 
 @export var display_name := "Pickup"
 
+@export_group("Garage")
+## What kind of truck it is, in a few words.
+@export var body_style := ""
+@export_multiline var description := ""
+@export var engine_name := ""
+## Made by tools/picture_trucks.gd.
+@export var picture: Texture2D
+
+@export_group("Measured")
+## What the physics make of the settings below. Do not type these in: run
+## tools/measure_trucks.gd after changing a truck.
+@export var engine_power := 0  ## The most that reaches the wheels, in horsepower.
+@export var zero_to_sixty := 0.0  ## Seconds to 60 mph on gravel.
+@export var cornering := 0.0  ## Sideways grip on gravel, in g.
+@export var turning_circle := 0.0  ## Its diameter at walking pace, metres.
+@export var steepest_climb := 0  ## Degrees, on gravel from a standstill, with all it has engaged.
+
 @export_group("Engine and brakes")
 @export var top_speed_kmh := 135.0
 @export var reverse_speed_kmh := 35.0
@@ -90,3 +107,19 @@ extends Resource
 @export_group("Camera")
 ## Raises the chase camera, in metres, so a tall cab does not hide the road.
 @export_range(0.0, 1.5, 0.05) var camera_lift := 0.0
+
+
+## How well it takes corners, from 0 to 1: grip, a small turning circle, and quick steering.
+func handling() -> float:
+	return clampf(0.35 * _share(cornering, 0.86, 1.08) + 0.25 * _share(turning_circle, 15.0, 7.0) + 0.40 * _share(steer_rate_slow, 3.0, 6.5), 0.05, 1.0)
+
+
+## How far it gets where there is no road, from 0 to 1: what it climbs, which wheels pull, how
+## far they follow the ground, and how big they are.
+func off_road() -> float:
+	var pull := (0.20 if has_four_wheel_drive else 0.0) + (0.14 if has_rear_lock else 0.0) + (0.09 if has_front_lock else 0.0)
+	return clampf(pull + 0.25 * _share(steepest_climb, 14.0, 42.0) + 0.20 * _share(suspension_length, 0.30, 0.60) + 0.12 * _share(wheel_radius, 0.36, 0.50), 0.05, 1.0)
+
+
+func _share(value: float, none: float, full: float) -> float:
+	return clampf(inverse_lerp(none, full, value), 0.0, 1.0)

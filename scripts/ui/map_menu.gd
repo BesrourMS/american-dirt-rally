@@ -6,6 +6,7 @@ extends CanvasLayer
 
 signal stage_picked(info: StageInfo)
 signal sound_picked
+signal garage_picked
 signal quit_picked
 
 const NOT_DRIVEN := UiColours.MUTED
@@ -15,6 +16,14 @@ const CLOSED := Color(0.30, 0.32, 0.34)  ## Dims the picture of a region that is
 const UNLOCK_AFTER := 0.7  ## Seconds before a newly opened region unlocks, so that it is seen.
 
 @export var pictures: StagePictures
+
+## The truck that the player drives.
+var truck: VehicleSpecs:
+	set(new_truck):
+		truck = new_truck
+		%GarageButton.text = "GARAGE:  %s" % truck.display_name.to_upper()
+		if visible:
+			_show_challenge(_map.chosen)
 
 var _regions: Array[RallyRegion]
 var _practice: StageInfo
@@ -40,6 +49,7 @@ func _ready() -> void:
 	_practice_button.mouse_entered.connect(_practice_button.grab_focus)
 	(%KeyButton as Button).pressed.connect(func() -> void: _marker_of(_key_region).grab_focus())
 	(%SoundButton as Button).pressed.connect(sound_picked.emit)
+	(%GarageButton as Button).pressed.connect(garage_picked.emit)
 	(%QuitButton as Button).pressed.connect(quit_picked.emit)
 	_map.resized.connect(_place_markers)
 
@@ -87,6 +97,18 @@ func open(records: StageRecords, progress: RegionProgress, last: StageInfo, open
 ## Gives the focus back after another panel has covered the map.
 func refocus() -> void:
 	%SoundButton.grab_focus()
+
+
+func refocus_garage() -> void:
+	%GarageButton.grab_focus()
+
+
+## The stage on the card, or the one that has to be won next.
+func stage_ahead() -> StageInfo:
+	if _shown:
+		return _shown
+	var next := _next_to_win()
+	return next.stages[0] if next.stages else _practice
 
 
 ## Where a player who comes back tomorrow goes on.
@@ -201,8 +223,8 @@ func _show_stage(info: StageInfo) -> void:
 	%Ground.text = info.ground
 
 
-## The challenge of a region and what it opens, and the times of every truck: its limit there,
-## and its best so far.
+## The challenge of a region and what it opens, and the times of the player's truck: its limit
+## there, and its best so far. If another truck was faster, that one too.
 func _show_challenge(region: RallyRegion) -> void:
 	var challenge := region.challenge if region else null
 	%ChallengeCard.visible = challenge != null
@@ -222,21 +244,39 @@ func _show_challenge(region: RallyRegion) -> void:
 		return
 	_times.columns = 3 if challenge else 2
 	_add_times("", "LIMIT" if challenge else "-", "BEST", NOT_DRIVEN, 14)
-	for truck in _trucks:
-		var limit := challenge.limit_for(truck) if challenge else 0.0
-		var best := _records.best(_shown, truck.display_name)
-		_add_times(truck.display_name, StageResult.clock(limit) if challenge and limit > 0.0 else "-", StageResult.clock(best.total()) if best else "-:--.--", Color.WHITE, 18)
+	_add_times_of(truck, challenge, Color.WHITE)
+	var fastest := _fastest_on(_shown)
+	if fastest and fastest != truck:
+		_add_times_of(fastest, challenge, NOT_DRIVEN)
 
 
-func _add_times(truck: String, limit: String, best: String, colour: Color, letters: int) -> void:
-	for text: String in [truck, limit, best] if _times.columns == 3 else [truck, best]:
+func _add_times_of(specs: VehicleSpecs, challenge: RegionChallenge, colour: Color) -> void:
+	var limit := challenge.limit_for(specs) if challenge else 0.0
+	var best := _records.best(_shown, specs.display_name)
+	_add_times(specs.display_name, StageResult.clock(limit) if limit > 0.0 else "-", StageResult.clock(best.total()) if best else "-:--.--", colour, 18)
+
+
+## The truck with the best time on a stage, or null if none has driven it.
+func _fastest_on(info: StageInfo) -> VehicleSpecs:
+	var fastest: VehicleSpecs
+	var time := INF
+	for specs in _trucks:
+		var best := _records.best(info, specs.display_name)
+		if best and best.total() < time:
+			time = best.total()
+			fastest = specs
+	return fastest
+
+
+func _add_times(first: String, limit: String, best: String, colour: Color, letters: int) -> void:
+	for text: String in [first, limit, best] if _times.columns == 3 else [first, best]:
 		var cell := Label.new()
 		cell.text = text
 		cell.modulate = colour
 		cell.theme_type_variation = &"Times"
 		cell.add_theme_font_size_override("font_size", letters)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		if text != truck:
+		if text != first:
 			cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_times.add_child(cell)
 

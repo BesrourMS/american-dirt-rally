@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the two trucks of the game as they are drawn: bodies, wheels and rear axles.
+"""Builds the trucks of the game as they are drawn: bodies, wheels and rear axles. The Classic and The Rancher are described here,
+each later truck in a file of its own.
 
-    python3 tools/generate_trucks.py [classic|rancher|wheels ...]      (needs numpy, scipy, shapely, mapbox_earcut, bpy)
+    python3 tools/generate_trucks.py [classic|rancher|homesteader|wheels ...]      (needs numpy, scipy, shapely, mapbox_earcut, bpy)
 
-Both are designs of our own; they show no maker's name, badge or shape. Their size, their wheelbase and the places of their
+All are designs of our own; they show no maker's name, badge or shape. Their size, their wheelbase and the places of their
 wheels are those of the collision shapes in scenes/vehicles, which are not touched here.
 
 Model space: -Z is forward, y = 0 is the ground at rest, metres. The number of a surface is its place in SLOTS: the scenes give
@@ -929,15 +930,12 @@ def rancher():
 
 
 # --------------------------------------------------------------------------- wheels
-def wheel(name, r, w, rim, holes, dark):
-    """Outer face towards +X, origin at the hub. A cross-ply tyre with blocks of rubber on a pressed steel rim."""
-    m = Model(WHEEL_SLOTS)
-    n = 72
+def tyre(m, r, w, rim, pitch=30, n=72):
+    """A cross-ply tyre with blocks of rubber. Its outer side looks towards +X."""
     base = r * .955
     side = [(w * .84, rim + .006), (w * .945, rim + .012), (w * .985, rim + .032), (w * 1.0, r * .765), (w * 1.02, r * .775), (w * 1.02, r * .790), (w * 1.003, r * .80), (w * .995, r * .855), (w * .965, r * .905), (w * .90, r * .94), (w * .74, base)]
     m.turned("tyre", [(-x, q) for x, q in side] + [(0, base + .002)] + side[::-1], (0, 0, 0), X, n, crease=32)
     m.turned("tyre", [(-w * .84, rim + .006), (-w * .30, rim - .02), (-w * .30, 0)][::-1], (0, 0, 0), X, 32)
-    pitch = 30
     lanes = ((-.985, -.560, .16, .0, .315, True), (-.500, -.045, -.20, .5, .345, False), (.045, .500, .20, .0, .345, False), (.560, .985, -.16, .5, .315, True))
     P = lambda x, q, t: V(x, math.sin(t) * q, math.cos(t) * q)
     for i in range(pitch):
@@ -973,6 +971,13 @@ def wheel(name, r, w, rim, holes, dark):
                 m.loft("tyre", [q, q2], lambda c, q=q: c - sum(q) / 4, closed=True, crease=30)
                 nn = np.cross(q2[1] - q2[0], q2[2] - q2[0])
                 m.add("tyre", q2, [(0, 1, 2, 3)] if nn[0] * sx > 0 else [(3, 2, 1, 0)], crease=30)
+
+
+def wheel(name, r, w, rim, holes, dark):
+    """Outer face towards +X, origin at the hub. A tyre on a pressed steel rim."""
+    m = Model(WHEEL_SLOTS)
+    n = 72
+    tyre(m, r, w, rim)
     # Rim: flange, well, and a dished disc with holes punched through it.
     m.turned("rim", [(-w * .84, rim + .008), (-w * .92, rim + .010), (-w * .93, rim), (-w * .80, rim - .012), (-w * .30, rim - .030), (w * .10, rim - .034), (w * .62, rim - .026), (w * .82, rim - .014), (w * .925, rim - .004), (w * .955, rim + .006), (w * .945, rim + .013), (w * .905, rim + .012)][::-1], (0, 0, 0), X, n, crease=45)
     face = spline([0, .045, .060, .095, .125, rim - .075, rim - .040, rim - .028], [w * .42, w * .42, w * .40, w * .40, w * .53, w * .47, w * .34, w * .20])
@@ -1003,6 +1008,80 @@ def wheel(name, r, w, rim, holes, dark):
     m.write(name, ground=-9, reach=.25)
 
 
+def rim(m, r, w, rim_, disc, cuts, deep=.012, start=0.0):
+    """The rim of a wheel, with a disc in it: `disc` = how far out it lies at each distance from the hub."""
+    m.turned("rim", [(-w * .84, rim_ + .008), (-w * .92, rim_ + .010), (-w * .93, rim_), (-w * .80, rim_ - .012), (-w * .30, rim_ - .030), (w * .10, rim_ - .034), (w * .62, rim_ - .026), (w * .82, rim_ - .014), (w * .925, rim_ - .004), (w * .955, rim_ + .006), (w * .945, rim_ + .013), (w * .905, rim_ + .012)][::-1], (0, 0, 0), X, 72, crease=45)
+    m.panel("rim", circle(rim_ - .029, 72), lambda a, b: (disc(np.hypot(a, b)), a, b), X, holes=cuts, r=.004, depth=deep, grid=.026, crease=45)
+    m.turned("hole", [(-w * .25, rim_ - .035), (-w * .25, 0)][::-1], (0, 0, 0), X, 32)
+    m.turned("chrome", [(-w * .10, rim_ * .66), (-w * .02, rim_ * .66), (-w * .02, .07)][::-1], (0, 0, 0), X, 48)
+    m.tube("hole", [(w * .60, math.sin(.4) * (rim_ - .036), math.cos(.4) * (rim_ - .036)), (w * .82, math.sin(.4) * (rim_ - .050), math.cos(.4) * (rim_ - .050))], .0045, 8)
+
+
+def around(count, far, start=0.0):
+    return [(math.cos(t) * far, math.sin(t) * far) for t in start + np.arange(count) / count * 2 * math.pi]
+
+
+def wheel_homesteader():
+    """Narrow, with a chrome cap and a ring round a painted steel rim."""
+    m, r, w, q = Model(WHEEL_SLOTS), .39, .112, .205
+    tyre(m, r, w, q, 34)
+    face = spline([0, .06, .105, .130, q - .060, q - .036, q - .028], [w * .45, w * .45, w * .42, w * .56, w * .46, w * .30, w * .18])
+    rim(m, r, w, q, face, [fillet([(math.cos(t + d) * k, math.sin(t + d) * k) for k, d in ((.143, -.17), (.143, .17), (.160, .16), (.160, -.16))], .007, 4) for t in np.arange(12) / 12 * 2 * math.pi])
+    m.turned("chrome", [(w * .44, .122), (w * .56, .124), (w * .66, .119), (w * .78, .104), (w * .90, .078), (w * .96, .050), (w * .955, .046), (w * 1.02, .038), (w * 1.05, .020), (w * 1.055, 0)], (0, 0, 0), X, 48, crease=50)
+    m.turned("chrome", [(w * .945, q + .015), (w * .990, q + .009), (w * .995, q - .006), (w * .95, q - .020), (w * .70, q - .034), (w * .66, q - .036)], (0, 0, 0), X, 72, crease=60)
+    m.write("wheel_homesteader", ground=-9, reach=.25)
+
+
+def wheel_roustabout(name, twin):
+    """Steel wheels with eight round holes. The front ones bulge outwards; the rear ones are twins, and hollow."""
+    m, r, w, q = Model(WHEEL_SLOTS), .45, .118, .220
+    if twin:
+        for far in (-.138, .138):
+            one = Model(WHEEL_SLOTS)
+            tyre(one, r, w, q, 32)
+            m.parts += [(mat, v + (far, 0, 0), f, crease, dark) for mat, v, f, crease, dark in one.parts]
+        face = spline([0, .075, .105, .165, q - .034, q - .028], [.012, .012, .018, .042, .105, .125])
+        one = Model(WHEEL_SLOTS)
+        rim(one, r, w, q, lambda d: face(d) - .138, [circle(.020, 18, c) for c in around(8, .150)])
+        m.parts += [(mat, v + (.138, 0, 0), f, crease, dark) for mat, v, f, crease, dark in one.parts if mat != "hole" or v[:, 0].mean() > 0]
+        m.turned("hole", [(-.02, q - .035), (-.02, 0)][::-1], (0, 0, 0), X, 32)
+        base = .012
+        hub = [(base, .078), (.050, .076), (.105, .070), (.125, .066), (.170, .062), (.180, .054), (.180, 0)]
+    else:
+        tyre(m, r, w, q, 32)
+        face = spline([0, .080, .105, .165, q - .034, q - .028], [w * 1.02, w * 1.02, w * .96, w * .60, w * .22, w * .16])
+        rim(m, r, w, q, face, [circle(.020, 18, c) for c in around(8, .150)])
+        base = w * 1.02
+        hub = [(base, .066), (base + .030, .064), (base + .038, .056), (base + .060, .050), (base + .066, .042), (base + .066, 0)]
+    m.turned("chrome", hub, (0, 0, 0), X, 36, crease=40)
+    for y, z in around(8, .0955, .2):
+        m.bolt((base, y, z), X, .0125)
+        m.turned("chrome", [(0, .006), (.026, .006), (.028, 0)], (base, y, z), X, 8)
+    m.turned("chrome", [(0, .012), (.006, .010), (.007, 0)], (hub[-1][0], 0, 0), X, 6, crease=25)
+    m.write(name, ground=-9, reach=.25)
+
+
+def wheel_jackrabbit():
+    """Wide desert tyres, clamped to a cast wheel by a ring with two dozen bolts."""
+    m, r, w, q = Model(WHEEL_SLOTS), .49, .165, .225
+    tyre(m, r, w, q, 26)
+    face = spline([0, .070, .100, q - .070, q - .040, q - .028], [w * .50, w * .50, w * .44, w * .34, w * .26, w * .20])
+    cuts = []
+    for t in np.arange(8) / 8 * 2 * math.pi:  # Openings that become wider outwards leave eight tapered spokes.
+        cuts.append(fillet([(math.cos(t + d) * k, math.sin(t + d) * k) for k, d in ((.100, -.16), (.100, .16), (.178, .285), (.184, 0), (.178, -.285))], (.012, .012, .016, .02, .016), 5))
+    rim(m, r, w, q, face, cuts, .034)
+    m.turned("chrome", [(w * .93, q - .030), (w * .99, q - .028), (w * 1.035, q - .020), (w * 1.05, q - .006), (w * 1.05, q + .022), (w * 1.02, q + .034), (w * .96, q + .036)][::-1], (0, 0, 0), X, 72, crease=40)
+    for y, z in around(24, q + .008):
+        m.bolt((w * 1.048, y, z), X, .0068)
+    for y, z in around(12, q - .020, .13):
+        m.turned("hole", [(0, .006), (.0008, 0)], (w * 1.036, y, z), X, 10)
+    m.turned("chrome", [(w * .48, .058), (w * .72, .056), (w * .76, .050), (w * .76, .040), (w * .95, .037), (w * .98, .030), (w * .98, 0)], (0, 0, 0), X, 32, crease=35)
+    for y, z in around(6, .076, .3):
+        m.bolt((w * .49, y, z), X, .0115)
+        m.turned("chrome", [(0, .006), (.022, .006), (.024, 0)], (w * .49, y, z), X, 8)
+    m.write("wheel_jackrabbit", ground=-9, reach=.25)
+
+
 def rear_axle():
     """A live axle with its springs, centred between the rear hubs. It moves with them."""
     m = Model(("steel",))
@@ -1018,6 +1097,21 @@ def rear_axle():
     m.write("rear_axle", ground=-9, reach=.5)
 
 
+def rear_axle_jackrabbit():
+    """A wide axle without leaf springs: a housing with a truss over it, held by the arms and dampers of the truck."""
+    m = Model(("chassis",))
+    m.turned("chassis", [(-.80, 0), (-.80, .046), (-.26, .050), (-.18, .085), (-.12, .150), (-.04, .172), (.06, .172), (.13, .145), (.18, .084), (.26, .050), (.80, .046), (.80, 0)][::-1], (0, 0, 0), X, 28, crease=45)
+    m.turned("chassis", [(0, .162), (.022, .160), (.040, .130), (.070, .060), (.072, 0)], (0, 0, .13), Z, 28)
+    for t in np.arange(12) / 12 * 2 * math.pi:
+        m.bolt((math.cos(t) * .144, math.sin(t) * .144, .153), Z, .007, "chassis")
+    m.turned("chassis", [(0, .066), (.10, .058), (.14, .048), (.22, .046), (.22, 0)], (0, .02, -.13), -Z, 20)
+    m.tube("chassis", bent([(-.66, .05, 0), (-.36, .185, 0), (.36, .185, 0), (.66, .05, 0)], .08, 6), .018, 12, 0)
+    for x in (.14, .30, .46):
+        m.tube("chassis", [(x, .04, 0), (x - .06, .175, 0)], .012, 8, mirror=True)
+    m.turned("chassis", [(-.03, .125), (.05, .125), (.06, .100), (.06, 0)], (.72, 0, 0), X, 28, mirror=True)
+    m.write("rear_axle_jackrabbit", ground=-9, reach=.5)
+
+
 def wheels():
     wheel("wheel_classic", .42, .150, .232, "slots", False)
     wheel("wheel_rancher", .47, .150, .258, "round", True)
@@ -1025,6 +1119,12 @@ def wheels():
 
 
 if __name__ == "__main__":
-    WORK = {"classic": classic, "rancher": rancher, "wheels": wheels}
+    from truck_homesteader import homesteader
+    from truck_jackrabbit import jackrabbit
+    from truck_roustabout import roustabout
+
+    WORK = {"classic": classic, "rancher": rancher, "wheels": wheels, "homesteader": homesteader, "roustabout": roustabout, "jackrabbit": jackrabbit,
+            "wheel_homesteader": wheel_homesteader, "wheel_jackrabbit": lambda: (wheel_jackrabbit(), rear_axle_jackrabbit()),
+            "wheels_roustabout": lambda: (wheel_roustabout("wheel_roustabout", False), wheel_roustabout("wheel_roustabout_twin", True))}
     for name in sys.argv[1:] or WORK:
         WORK[name]()

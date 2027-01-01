@@ -9,5 +9,6 @@ title = "LIMPKIN STRAND"
 description = "A white road beside a canal with a storm ahead, then through a cypress swamp in water up to the hubs, and home on an old logging railway."
 ground = "Crushed limestone, plank bridges, marl, flooded cypress, railway ties and peat"
 scene = "res://scenes/tracks/LimpkinStrand.tscn"
+map = "res://assets/maps/stages/limpkin_strand.webp"
 length = 2688
 checkpoints = 16

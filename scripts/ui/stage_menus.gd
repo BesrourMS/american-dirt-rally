@@ -12,6 +12,8 @@ signal free_drive_picked
 signal resume_picked
 signal menu_picked
 signal map_picked
+signal stage_map_picked
+signal garage_picked
 signal sound_picked
 signal quit_picked
 
@@ -19,9 +21,10 @@ const GOOD := UiColours.GOOD
 const BAD := UiColours.BAD
 const PLAIN := UiColours.ACCENT_LETTERS
 const EDGE := Color(1.0, 1.0, 1.0, 0.08)  ## Of a panel that has nothing special to say.
-const FASTEST := 160.0  ## Full bars on the truck card: km/h,
-const STRONGEST := 9.0  ## m/s² when pulling away in first gear,
-const FIRMEST := 13.0  ## and m/s² when braking.
+const FASTEST := 165.0  ## Full bars on the truck card: km/h,
+const FIRMEST := 13.0  ## m/s² when braking,
+const QUICKEST_SPRINT := 3.6  ## and seconds to 60 mph.
+const SLOWEST_SPRINT := 9.0  ## An empty bar.
 const KMH_TO_MPH := 0.621371
 const METRES_TO_INCHES := 39.37
 
@@ -42,6 +45,9 @@ func _ready() -> void:
 	%FreeButton.pressed.connect(free_drive_picked.emit)
 	for button: Button in [%StartMapButton, _map_button]:
 		button.pressed.connect(map_picked.emit)
+	for button: Button in [%StageMapButton, %PauseMap]:
+		button.pressed.connect(stage_map_picked.emit)
+	%GarageButton.pressed.connect(garage_picked.emit)
 	%PauseSound.pressed.connect(sound_picked.emit)
 	%ResumeButton.pressed.connect(resume_picked.emit)
 	for button: Button in [%AgainButton, _restart_button]:
@@ -74,7 +80,7 @@ func open_start(info: StageInfo, records: StageRecords, truck: VehicleSpecs, tru
 		lines.append("%s   %s" % [StageResult.clock(best.total()) if best else "-:--.--", truck_name])
 	%StartRecords.text = "\n".join(lines)
 	var was_open := _start.visible
-	%TruckButton.text = "TRUCK:  %s" % truck.display_name.to_upper()
+	%GarageButton.text = "GARAGE:  %s" % truck.display_name.to_upper()
 	var is_open_task := _show_challenge(truck, region, progress)
 	_show_truck(truck)
 	if was_open:
@@ -84,12 +90,11 @@ func open_start(info: StageInfo, records: StageRecords, truck: VehicleSpecs, tru
 
 ## The card of the truck that waits at the start line.
 func _show_truck(truck: VehicleSpecs) -> void:
-	var pull := truck.acceleration * truck.gear_pull[0]
 	%TruckName.text = truck.display_name.to_upper()
 	%TopSpeed.text = "%d mph" % roundi(truck.top_speed_kmh * KMH_TO_MPH)
 	%TopSpeedBar.value = truck.top_speed_kmh / FASTEST
-	%Pull.text = "%.1f m/s²" % pull
-	%PullBar.value = pull / STRONGEST
+	%Sprint.text = "%.1f s" % truck.zero_to_sixty
+	%SprintBar.value = inverse_lerp(SLOWEST_SPRINT, QUICKEST_SPRINT, truck.zero_to_sixty)
 	%Brakes.text = "%.1f m/s²" % truck.braking
 	%BrakesBar.value = truck.braking / FIRMEST
 	%Tyres.text = "%d in" % roundi(truck.wheel_radius * 2.0 * METRES_TO_INCHES)
@@ -133,6 +138,15 @@ func open_pause(is_timed: bool, is_challenge: bool) -> void:
 ## Gives the focus back after another panel has covered the pause menu.
 func refocus_pause() -> void:
 	%PauseSound.grab_focus()
+
+
+func refocus_garage() -> void:
+	%GarageButton.grab_focus()
+
+
+## The same after the large map, over whichever menu it was open.
+func refocus_stage_map() -> void:
+	(%PauseMap if _pause.visible else %StageMapButton).grab_focus()
 
 
 ## `opened` is the region that this run has opened, or null.

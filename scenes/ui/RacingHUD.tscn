@@ -309,7 +309,7 @@ anchor_right = 0
 anchor_bottom = 1
 offset_left = 30.0
 offset_top = -60.0
-offset_right = 330.0
+offset_right = 290.0
 offset_bottom = -26.0
 grow_vertical = 0
 mouse_filter = 2
@@ -393,53 +393,75 @@ text = "Diff lock on / off"
 layout_mode = 2
 theme_type_variation = &"Key"
 size_flags_horizontal = 0
-text = "R"
+text = "M"
 
 [node name="Text6" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Body"
-text = "Reset truck"
+text = "Stage map"
 
 [node name="Key7" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Key"
 size_flags_horizontal = 0
-text = "Backspace"
+text = "N"
 
 [node name="Text7" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Body"
-text = "Restart stage"
+text = "Small map"
 
 [node name="Key8" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Key"
 size_flags_horizontal = 0
-text = "T"
+text = "R"
 
 [node name="Text8" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Body"
-text = "Change truck"
+text = "Reset truck"
 
 [node name="Key9" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Key"
 size_flags_horizontal = 0
-text = "I"
+text = "Backspace"
 
 [node name="Text9" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Body"
-text = "Engine on / off"
+text = "Restart stage"
 
 [node name="Key10" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Key"
 size_flags_horizontal = 0
-text = "Esc"
+text = "T"
 
 [node name="Text10" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_type_variation = &"Body"
+text = "Change truck"
+
+[node name="Key11" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_type_variation = &"Key"
+size_flags_horizontal = 0
+text = "I"
+
+[node name="Text11" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_type_variation = &"Body"
+text = "Engine on / off"
+
+[node name="Key12" type="Label" parent="Root/Controls/Keys"]
+layout_mode = 2
+theme_type_variation = &"Key"
+size_flags_horizontal = 0
+text = "Esc"
+
+[node name="Text12" type="Label" parent="Root/Controls/Keys"]
 layout_mode = 2
 theme_type_variation = &"Body"
 text = "Pause"

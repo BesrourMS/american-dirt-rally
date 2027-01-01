@@ -12,11 +12,12 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/map.svg" id="10"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="11"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/cone.svg" id="12"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="13"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="14"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="15"]
-[ext_resource type="Script" path="res://scripts/audio/interface_audio.gd" id="16"]
-[ext_resource type="AudioStream" path="res://assets/audio/interface/unlock.wav" id="17"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/truck.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="15"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="16"]
+[ext_resource type="Script" path="res://scripts/audio/interface_audio.gd" id="17"]
+[ext_resource type="AudioStream" path="res://assets/audio/interface/unlock.wav" id="18"]
 
 [sub_resource type="Gradient" id="over_picture_stops"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -72,7 +73,6 @@ grow_vertical = 2
 color = Color(0.063, 0.078, 0.094, 1)
 
 [node name="Game" parent="Root" instance=ExtResource("5")]
-layout_mode = 0
 offset_left = -232.0
 offset_top = -104.0
 offset_right = 668.0
@@ -203,7 +203,7 @@ size_flags_vertical = 3
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 16
 
 [node name="Rows" type="VBoxContainer" parent="Root/Panel/All/Margin"]
 layout_mode = 2
@@ -374,11 +374,18 @@ text = "PRACTICE:  PINE HOLLOW"
 icon = ExtResource("12")
 alignment = 0
 
+[node name="GarageButton" type="Button" parent="Root/Panel/All/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GARAGE:  THE RANCHER"
+icon = ExtResource("13")
+alignment = 0
+
 [node name="PictureButton" type="Button" parent="Root/Panel/All/Margin/Rows" groups=["picture_quality"]]
 unique_name_in_owner = true
 layout_mode = 2
 text = "GRAPHICS:  AUTO"
-icon = ExtResource("13")
+icon = ExtResource("14")
 alignment = 0
 
 [node name="Bottom" type="HBoxContainer" parent="Root/Panel/All/Margin/Rows"]
@@ -390,7 +397,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SOUND"
-icon = ExtResource("14")
+icon = ExtResource("15")
 alignment = 0
 
 [node name="QuitButton" type="Button" parent="Root/Panel/All/Margin/Rows/Bottom"]
@@ -398,11 +405,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "QUIT"
-icon = ExtResource("15")
+icon = ExtResource("16")
 alignment = 0
 
 [node name="Sounds" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 bus = &"Interface"
-script = ExtResource("16")
-unlock = ExtResource("17")
+script = ExtResource("17")
+unlock = ExtResource("18")

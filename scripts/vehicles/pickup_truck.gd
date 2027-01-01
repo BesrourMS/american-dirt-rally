@@ -160,6 +160,16 @@ func place_at(target: Transform3D) -> void:
 	placed.emit()
 
 
+## For a truck that is only looked at, with its processing off: puts the wheels where they are
+## when it stands on level ground at the height of its origin. `raised` lifts the body off them.
+func pose_at_rest(steering := 0.0, raised := 0.0) -> void:
+	steer_angle = steering
+	for wheel in _wheels:
+		wheel.hub_drop = clampf(wheel.ray.position.y + raised - specs.wheel_radius, 0.0, specs.suspension_length)
+		_update_wheel_mesh(wheel, 0.0)
+	_pose_rear_axle()
+
+
 ## The middle of the front bumper, on which crossing a line is judged.
 func nose() -> Vector3:
 	var box := _chassis_shape.shape as BoxShape3D

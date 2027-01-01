@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EngineVoice" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/engine_voice.gd" id="voice"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_580.wav" id="pull_580"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_850.wav" id="pull_850"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_1250.wav" id="pull_1250"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_1850.wav" id="pull_1850"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_2700.wav" id="pull_2700"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_pull_3900.wav" id="pull_3900"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_580.wav" id="coast_580"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_850.wav" id="coast_850"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_1250.wav" id="coast_1250"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_1850.wav" id="coast_1850"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_2700.wav" id="coast_2700"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/big_coast_3900.wav" id="coast_3900"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/bay_800.wav" id="bay_800"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/bay_1600.wav" id="bay_1600"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/bay_2800.wav" id="bay_2800"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/bay_4400.wav" id="bay_4400"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/starter.wav" id="starter"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine/stop.wav" id="stop"]
+
+[resource]
+script = ExtResource("voice")
+rpms = PackedFloat32Array(580, 850, 1250, 1850, 2700, 3900)
+pull = Array[AudioStream]([ExtResource("pull_580"), ExtResource("pull_850"), ExtResource("pull_1250"), ExtResource("pull_1850"), ExtResource("pull_2700"), ExtResource("pull_3900")])
+coast = Array[AudioStream]([ExtResource("coast_580"), ExtResource("coast_850"), ExtResource("coast_1250"), ExtResource("coast_1850"), ExtResource("coast_2700"), ExtResource("coast_3900")])
+bay_rpms = PackedFloat32Array(800, 1600, 2800, 4400)
+bay = Array[AudioStream]([ExtResource("bay_800"), ExtResource("bay_1600"), ExtResource("bay_2800"), ExtResource("bay_4400")])
+starter = ExtResource("starter")
+stop = ExtResource("stop")

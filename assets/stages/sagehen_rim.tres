@@ -9,5 +9,6 @@ title = "SAGEHEN RIM"
 description = "Flat out across the sagebrush, down an old wagon grade through the red cliffs, then up to a lake below the peaks."
 ground = "Fast ranch roads with jumps, sandstone ledges, sand, wet clay and a creek"
 scene = "res://scenes/tracks/SagehenRim.tscn"
+map = "res://assets/maps/stages/sagehen_rim.webp"
 length = 2774
 checkpoints = 15

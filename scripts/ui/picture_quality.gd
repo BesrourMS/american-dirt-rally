@@ -5,12 +5,14 @@ extends Node
 ## down a level by itself when the picture stutters.
 ##
 ## Every button in the group "picture_quality" shows the choice and changes it. The stages do not
-## know about this: their light and air are adjusted as they enter the game.
+## know about this: their light and air are adjusted as they enter the game. A SubViewport in the
+## group "picture_view", like the one of the garage, gets the same sharpness as the game itself.
 
 enum Level { LOW, MEDIUM, HIGH }
 
 const FILE := "user://picture.cfg"
 const BUTTONS := &"picture_quality"
+const VIEWS := &"picture_view"
 const FULL := &"full_picture"
 const AUTO := 3  ## Comes after the levels when a button is pressed.
 const NAMES := ["LOW", "MEDIUM", "HIGH"]
@@ -107,6 +109,10 @@ func _on_button_pressed() -> void:
 
 ## The light of a stage that enters the game. Its own script sets things up first.
 func _on_node_added(node: Node) -> void:
+	if node.is_in_group(VIEWS):
+		_apply.call_deferred()
+	if node.get_viewport() != get_viewport():
+		return  # The garage has its own light.
 	if node is WorldEnvironment:
 		_air = node
 		_apply.call_deferred()
@@ -118,12 +124,12 @@ func _on_node_added(node: Node) -> void:
 func _apply() -> void:
 	for button: Button in get_tree().get_nodes_in_group(BUTTONS):
 		button.text = "GRAPHICS:  %s" % (NAMES[choice] if choice != AUTO else "AUTO" if level == Level.HIGH else "AUTO, %s" % NAMES[level])
-	var view := get_viewport()
-	view.msaa_3d = [Viewport.MSAA_DISABLED, mini(_smoothing, Viewport.MSAA_2X), _smoothing][level]
-	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if level == Level.HIGH else Viewport.SCALING_3D_MODE_FSR
-	view.scaling_3d_scale = SHARPNESS[level]
-	view.fsr_sharpness = 0.7  # Leaves would sparkle with more.
-	view.mesh_lod_threshold = [4.0, 2.0, 1.0][level]
+	for view: Viewport in [get_viewport()] + get_tree().get_nodes_in_group(VIEWS):
+		view.msaa_3d = [Viewport.MSAA_DISABLED, mini(_smoothing, Viewport.MSAA_2X), _smoothing][level]
+		view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if level == Level.HIGH else Viewport.SCALING_3D_MODE_FSR
+		view.scaling_3d_scale = SHARPNESS[level]
+		view.fsr_sharpness = 0.7  # Leaves would sparkle with more.
+		view.mesh_lod_threshold = [4.0, 2.0, 1.0][level]
 	RenderingServer.directional_shadow_atlas_set_size(roundi(_shadow_size * SHADOW_SIZE[level]), true)
 	if is_instance_valid(_air) and is_instance_valid(_sun):
 		_light_stage(_air.environment)

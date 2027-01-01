@@ -9,5 +9,6 @@ title = "LOST LODE PASS"
 description = "Up the valley, along an old wagon road, past the mine and over the pass to the lake."
 ground = "Mountain road, two creek crossings, a bog, a rockslide and a steep climb"
 scene = "res://scenes/tracks/LostLodePass.tscn"
+map = "res://assets/maps/stages/lost_lode_pass.webp"
 length = 2351
 checkpoints = 14

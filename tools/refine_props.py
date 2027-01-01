@@ -53,6 +53,15 @@ def usual(c):
     return PAINT
 
 
+def exactly(*colours):
+    """For props whose colours were chosen to say what they are made of."""
+    return lambda c: min(np.abs(c - np.array(q)).max() for q in colours) < .012
+
+
+# What tools/generate_workshop.py means by its colours. The rest is paint.
+WORKSHOP = [(exactly((.375, .290, .205), (.520, .405, .270)), WOOD), (exactly((.560, .565, .560)), SHEET), (exactly((.330, .335, .345), (.620, .625, .630)), STEEL),
+            (exactly((.420, .235, .140)), RUST), (exactly((.060, .060, .065)), RUBBER), (exactly((.560, .440, .310)), PLAIN), (lambda c: True, PAINT)]
+
 # For each prop: (which colours, what it is made of), the first that fits counts. Then `usual` decides.
 RULES = {
     "barn": [(like(.5, .15, .1, by=.12), PAINTED_BOARDS), (lambda c: c.max() > .8, PAINTED_WOOD), (lambda c: .3 < c.max() <= .8 and like(.68, .67, .639)(c), CONCRETE), (lambda c: like(.45, .43, .4, by=.02)(c) and c.max() > .4, CONCRETE), (lambda c: True, SHEET)],
@@ -87,6 +96,9 @@ RULES = {
     "great_egret": [(lambda c: True, PLAIN)],
     "corner_sign": [(like(.36, .25, .16), WOOD), (lambda c: True, PAINT)],
     "corner_sign_arrows": [(lambda c: True, PLAIN)],
+    "workshop_barn": [(exactly((.415, .345, .270)), BOARDS), (exactly((.620, .120, .085)), PAINTED_BOARDS), (exactly((.800, .760, .640)), PAINTED_WOOD)] + WORKSHOP,
+    "workshop_bench": WORKSHOP,
+    "workshop_stock": WORKSHOP,
 }
 EXACT = {"tram_tie"}
 NO_BEVEL = {"alligator", "blue_heron", "great_egret", "fallen_tree", "center_pivot", "corner_sign_arrows", "cotton_module"}

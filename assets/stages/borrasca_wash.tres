@@ -9,5 +9,6 @@ title = "BORRASCA WASH"
 description = "Flat out over a dry lake at sunrise, along a ridge in the badlands, up a narrow gorge to a palm spring, then a granite mountain."
 ground = "Dry lake bed, gravel, blow sand, whoops, stone steps and a muddy spring"
 scene = "res://scenes/tracks/BorrascaWash.tscn"
+map = "res://assets/maps/stages/borrasca_wash.webp"
 length = 2648
 checkpoints = 15

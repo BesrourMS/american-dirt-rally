@@ -9,5 +9,6 @@ title = "PINE HOLLOW"
 description = "One lap of the road, then the off-road trail and a fast run to the finish."
 ground = "Gravel road, mud, rocks, a ford, a steep hill and a fallen tree"
 scene = "res://scenes/tracks/RallyStage01.tscn"
+map = "res://assets/maps/stages/pine_hollow.webp"
 length = 3337
 checkpoints = 14

@@ -7,13 +7,14 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/flag.svg" id="5"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/truck.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/road.svg" id="7"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/map.svg" id="8"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/route.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/map.svg" id="9"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/restart.svg" id="10"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="11"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="12"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/menu.svg" id="13"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sound.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/monitor.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/menu.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/quit.svg" id="15"]
 
 [sub_resource type="Gradient" id="rail_stops"]
 offsets = PackedFloat32Array(0, 0.62, 1)
@@ -210,10 +211,10 @@ text = "START STAGE"
 icon = ExtResource("5")
 alignment = 0
 
-[node name="TruckButton" type="Button" parent="Root/Start/Rows"]
+[node name="GarageButton" type="Button" parent="Root/Start/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "TRUCK:  THE RANCHER"
+text = "GARAGE:  THE RANCHER"
 icon = ExtResource("6")
 alignment = 0
 
@@ -229,12 +230,19 @@ text = "FREE DRIVE"
 icon = ExtResource("7")
 alignment = 0
 
-[node name="StartMapButton" type="Button" parent="Root/Start/Rows/Bottom"]
+[node name="StageMapButton" type="Button" parent="Root/Start/Rows/Bottom"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "US MAP"
+text = "STAGE MAP"
 icon = ExtResource("8")
+alignment = 0
+
+[node name="StartMapButton" type="Button" parent="Root/Start/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "US MAP"
+icon = ExtResource("9")
 alignment = 0
 
 [node name="Note" type="Label" parent="Root/Start/Rows"]
@@ -301,24 +309,24 @@ step = 0.001
 value = 0.7
 show_percentage = false
 
-[node name="PullLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
+[node name="SprintLine" type="HBoxContainer" parent="Root/TruckCard/Rows"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Name" type="Label" parent="Root/TruckCard/Rows/PullLine"]
+[node name="Name" type="Label" parent="Root/TruckCard/Rows/SprintLine"]
 layout_mode = 2
 theme_type_variation = &"Caption"
 size_flags_horizontal = 3
-text = "PULLING AWAY"
+text = "0 TO 60 MPH"
 
-[node name="Pull" type="Label" parent="Root/TruckCard/Rows/PullLine"]
+[node name="Sprint" type="Label" parent="Root/TruckCard/Rows/SprintLine"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Caption"
 theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
-text = "7.3 m/s²"
+text = "5.6 s"
 
-[node name="PullBar" type="ProgressBar" parent="Root/TruckCard/Rows"]
+[node name="SprintBar" type="ProgressBar" parent="Root/TruckCard/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 3)
@@ -411,6 +419,13 @@ theme_type_variation = &"Caption"
 theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
 text = "FRONT + REAR"
 
+[node name="TruckButton" type="Button" parent="Root/TruckCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NEXT TRUCK"
+icon = ExtResource("10")
+alignment = 0
+
 [node name="Pause" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
@@ -445,7 +460,14 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "CONTINUE"
-icon = ExtResource("9")
+icon = ExtResource("11")
+alignment = 0
+
+[node name="PauseMap" type="Button" parent="Root/Pause/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "STAGE MAP"
+icon = ExtResource("8")
 alignment = 0
 
 [node name="PauseRestart" type="Button" parent="Root/Pause/Rows"]
@@ -459,28 +481,28 @@ alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "SOUND"
-icon = ExtResource("11")
+icon = ExtResource("12")
 alignment = 0
 
 [node name="PausePicture" type="Button" parent="Root/Pause/Rows" groups=["picture_quality"]]
 unique_name_in_owner = true
 layout_mode = 2
 text = "GRAPHICS:  AUTO"
-icon = ExtResource("12")
+icon = ExtResource("13")
 alignment = 0
 
 [node name="PauseMenuButton" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "STAGE MENU"
-icon = ExtResource("13")
+icon = ExtResource("14")
 alignment = 0
 
 [node name="PauseQuit" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT"
-icon = ExtResource("14")
+icon = ExtResource("15")
 alignment = 0
 
 [node name="Results" type="PanelContainer" parent="Root"]
@@ -677,7 +699,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "US MAP"
-icon = ExtResource("8")
+icon = ExtResource("9")
 alignment = 0
 
 [node name="AgainButton" type="Button" parent="Root/Results/Rows"]
@@ -691,5 +713,5 @@ alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "STAGE MENU"
-icon = ExtResource("13")
+icon = ExtResource("14")
 alignment = 0

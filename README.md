@@ -1,7 +1,7 @@
 # American Dirt Rally
 
 Arcade rally game for Godot 4: old-school pickup trucks on the dirt roads of the American West and beyond.
-**Current state: five regions on the US map, opened one after the other by timed special challenges, an intro, music and volume settings. Version 0.11 is a new look for all of it: the driving is the same as in 0.10.**
+**Current state: five regions on the US map, opened one after the other by timed special challenges, five trucks in a garage, a map of every stage, an intro, music and volume settings. Version 0.12 adds the garage, three trucks and the stage map; the first two trucks drive exactly as before.**
 
 ## Launch
 
@@ -24,12 +24,16 @@ Godot 4.8 editor sometimes crashed during that first import.
 | Space | Handbrake |
 | E | 2WD / 4WD |
 | Q | Differential lock on / off |
+| M | Large map of the stage. The clock waits while it is open |
+| N | Small map: follows the truck, whole stage, off |
 | R | Reset the truck on the road, or on the trail before the obstacle that stopped it. Costs 5 s in a timed stage |
 | Backspace | Start or restart the stage |
-| T | Change truck (in the stage menu and in free drive) |
+| T | Next truck (in the stage menu and in free drive); the garage shows them all |
 | I | Engine on / off (accelerating also starts it) |
 | Escape | Pause menu |
 | Enter, arrow keys | Use the map and the menus; the mouse works too |
+
+On the large map and in the garage, W A S D and Q E move, turn and zoom, like dragging and the mouse wheel or two fingers.
 
 Keys are bound by position, so on AZERTY the letters are Z, S, Q and D to drive, and A for the differential lock.
 Change any of them in Project Settings > Input Map.
@@ -37,7 +41,7 @@ Change any of them in Project Settings > Input Map.
 ## The map
 
 After the intro the game opens on a map of the United States. Pick a pin to see its region: the landscape, the stage, its special
-challenge, and the time limit and your best time for each truck. Orange = open, green = challenge won, grey with a padlock = locked.
+challenge, and the time limit and your best time for the truck you have. If another truck was faster, it is named below. Orange = open, green = challenge won, grey with a padlock = locked.
 
 At first only Colorado and the practice stage are open. The regions open in this order: Colorado, Wyoming, Texas, California, Florida.
 
@@ -89,12 +93,24 @@ landscapes are modelled on real ones:
 The stages themselves are invented. They are not real roads, no real trails run like them, and their heights were drawn by hand, not taken
 from survey data. Heights and distances are squeezed: the real mountains climb far more, and the real landscapes lie much further apart.
 
+## The map of a stage
+
+- **Small map**, bottom left while you drive. It turns with the truck, so what lies ahead is at the top. The route is orange where you still
+  have to go, dashed where it leaves the road, and pale where you have been. The next checkpoint pulses; when it is outside the picture, an
+  arrow at the edge points to it. The strip below is the whole route pulled straight: checkpoints, trail and finish.
+- **Large map**, with M, or *Stage map* in the menus. The whole route on a map with relief, contour lines, water and woods, and a list of
+  everything on the way: start, checkpoints, every named stretch of the trail with the advice for it, and the finish. Drag it or turn the wheel, or pick
+  an entry to go there. *Truck* follows the truck, *Whole* shows everything again.
+- Checkpoints: white ring = to come, white = next, green = passed, red = missed.
+
+The clock waits while the large map is open. N changes the small one, and the choice is kept in `map.cfg` in the user folder.
+
 ## Special challenges
 
 Every region has a special challenge: drive its stage before the time runs out. **Each truck has a time limit of its own.** Winning with
-either truck opens the next region.
+any truck opens the next region.
 
-- Pick **Special challenge** in the stage menu. Its card shows the limit of the truck you are in; *Truck* changes it.
+- Pick **Special challenge** in the stage menu. Its card shows the limit of the truck you are in; *Garage* or T changes the truck.
 - The limit starts to run at "GO!" and is shown at the top right. It turns amber for the last 30 seconds and red for the last 10,
   which are also counted aloud. Pausing stops it.
 - Penalties come out of the time that is left: a reset costs 5 s, a missed checkpoint 10 s.
@@ -112,15 +128,15 @@ Open `assets/challenges/<region>.tres` in the Godot editor. Under **Limits** the
 **Seconds**. The menus, the map and the display follow by themselves. In a text editor it is the line `seconds = 185.0` below the
 truck's name.
 
-| Challenge | The Rancher | The Classic | A test driver needed |
-| --- | --- | --- | --- |
-| `colorado.tres` | 185 s | 180 s | 137 to 146 s |
-| `wyoming.tres` | 190 s | 180 s | 139 to 157 s |
-| `texas.tres` | 215 s | 210 s | 165 to 182 s |
-| `california.tres` | 205 s | 200 s | 160 to 176 s |
-| `florida.tres` | 200 s | 190 s | 155 to 170 s |
+| Challenge | Rancher | Classic | Homesteader | Roustabout | Jackrabbit | A test driver needed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `colorado.tres` | 185 s | 180 s | 190 s | 185 s | 180 s | 134 to 146 s |
+| `wyoming.tres` | 190 s | 180 s | 195 s | 190 s | 180 s | 136 to 157 s |
+| `texas.tres` | 215 s | 210 s | 220 s | 215 s | 205 s | 161 to 182 s |
+| `california.tres` | 205 s | 200 s | 210 s | 205 s | 200 s | 156 to 176 s |
+| `florida.tres` | 200 s | 190 s | 205 s | 200 s | 200 s | 155 to 170 s |
 
-The test driver is a script that presses the driving keys, once flat out and once carefully, without a single mistake. People make some, so
+The test driver is a script that presses the driving keys, with every truck once flat out and once carefully, without a single mistake. People make some, so
 the limits leave room for them. Lower the seconds to make a challenge harder.
 
 - **New truck:** add an entry to `Limits` in every challenge, with the truck's file from `assets/vehicles`. Without one, the button is
@@ -166,20 +182,29 @@ when the picture stutters for five seconds; the button shows it. *High*, *Medium
 | Reflections of the surroundings, contact shadows | yes | yes | no |
 | Shadows | as the stage says | a little nearer | half as far, half as fine |
 
-## Trucks
+## The garage and the trucks
 
-| | The Rancher | The Classic |
-| --- | --- | --- |
-| Look | Silver work truck: raked cab with an interior, wide flares, steel flatbed | Red late-1970s pickup, long hood |
-| Drive | 2WD or 4WD, locks both axles | 2WD or 4WD, locks the rear axle |
-| Character | Calmer: higher top speed, slower steering | Livelier: slides wide under power |
+**Garage** on the map and in the stage menu opens the barn. The arrow keys or a click put a truck on the turntable, Enter or a second click takes it.
+Turn it, come nearer, or use the buttons for the front, side, rear, wheels, cab and bed. The panel compares it with the truck you have: white marks
+on the bars. The choice is kept in `garage.cfg` in the user folder, and every stage starts with that truck. All trucks are there from the beginning.
 
-The game starts with the first truck in the `Trucks` list on the root of `Main.tscn`.
+| | The Rancher | The Classic | The Homesteader | The Roustabout | The Jackrabbit |
+| --- | --- | --- | --- | --- | --- |
+| Look | Silver work truck, steel flatbed | Red late-1970s pickup, long hood | Green and cream short pickup of the early 1950s, running boards, sun visor, stake sides | Blue crew cab with twin rear wheels, stacks, brush guard | Orange desert racer, wide fenders, light bar, spare wheels in the bed |
+| Engine | V6, 223 hp | V6, 240 hp | Straight six, 145 hp | Big V8, 298 hp | Small V8, 315 hp |
+| Top speed | 90 mph | 84 mph | 73 mph | 82 mph | 99 mph |
+| 0 to 60 mph | 5.6 s | 5.3 s | 6.7 s | 6.1 s | 4.2 s |
+| Weight | 1650 kg | 1700 kg | 1350 kg | 2600 kg | 1650 kg |
+| Drive | 4x4, both axles lock | 4x4, rear lock | 4x4, rear lock | 4x4, rear lock | Rear wheels only, rear lock |
+| Character | Goes nearly everywhere; loose at the tail | Livelier, no bad habits | Turns on a dime, runs out of breath | Climbs like a tractor, slow to turn in | Long soft springs, fastest; needs momentum in mud |
+
+Power, 0 to 60, cornering, turning circle and the steepest climb are measured, not made up: `tools/measure_trucks.gd` drives every truck over a test
+ground and writes the numbers into its file. *Handling* and *Off-road* are worked out from them in `scripts/vehicles/vehicle_specs.gd`.
 
 ## Drivetrain
 
 - **2WD:** only the rear wheels pull. Turns tightest and slides under power; the choice for fast dirt.
-- **4WD:** all wheels pull. Climbs far steeper and pulls out of corners with little wheelspin, but pushes wide when you overdo it
+- **4WD:** all wheels pull (not on The Jackrabbit, which has no front drive). Climbs far steeper and pulls out of corners with little wheelspin, but pushes wide when you overdo it
   and has a slightly lower top speed.
 - **Diff lock:** both wheels of an axle turn together. Without it, one wheel on slippery ground or in the air holds back the other.
   On firm ground the locked wheels fight each other, so the truck turns much wider: switch it off again.
@@ -241,6 +266,12 @@ whoever misses it lands in the canal, and only a reset helps.
 | `scenes/tracks/QuitasolBreaks.tscn` | Texas |
 | `scenes/tracks/BorrascaWash.tscn` | California |
 | `scenes/tracks/LimpkinStrand.tscn` | Florida |
+| `scenes/garage/Garage.tscn`, `scripts/garage/garage.gd` | The garage: cards, panel, buttons |
+| `scenes/garage/Workshop.tscn`, `scripts/garage/workshop.gd` | The barn with the turntable, its light and its camera |
+| `scripts/garage/truck_choice.gd` | Which truck the player has; on disk |
+| `scripts/ui/stage_map.gd` | Draws the map of a stage, small and large |
+| `scenes/ui/MiniMap.tscn`, `MapScreen.tscn`, `scripts/ui/route_strip.gd` | The small map, the large one with its list, and the strip |
+| `assets/maps/stages/` | The land of every stage from above |
 | `scenes/props/` | Mine buildings, cabin, rockslide, ranch gate, snow fence, windpump, sheep wagon, grain elevator, oil pump, irrigation machine, cotton, hoodoos, trailer, water tank, stilt camp, swamp buggy, boiler, alligator |
 | `scripts/rally/stage_run.gd` | The rules: clock, checkpoints, penalties, finish |
 | `scripts/rally/stage_route.gd` | The course: legs, checkpoints, closed ways |
@@ -260,10 +291,10 @@ whoever misses it lands in the canal, and only a reset helps.
 | `scenes/ui/StageHUD.tscn`, `StageMenus.tscn` | Clock and splits; start, pause and results menus |
 | `scenes/tracks/RallyStage01.tscn` | Pine Hollow; its `Scenery` node holds plants, farms, fences and signs |
 | `scenes/vehicles/PickupTruck.tscn` | The Classic, and the base every other truck inherits from |
-| `scenes/vehicles/Rancher.tscn` | The Rancher: its own body, wheels, weight, collision boxes |
+| `scenes/vehicles/Rancher.tscn`, `Homesteader.tscn`, `Roustabout.tscn`, `Jackrabbit.tscn` | The other trucks: each its own body, wheels, weight, collision boxes |
 | `scenes/vehicles/WheelDust.tscn` | Dust and flying dirt from one tyre |
 | `scenes/ui/RacingHUD.tscn` | Speed, gear, revs, drive mode, advice and hints |
-| `assets/vehicles/*.tres` | All handling numbers, one file per truck |
+| `assets/vehicles/*.tres` | All numbers and words of a truck, one file each |
 | `assets/ground/*.tres` | Every kind of ground: grip, softness, dust, sounds and paint |
 | `scripts/terrain/track_section.gd` | A stretch of road or trail with its own ground, shape or obstacle |
 | `scripts/terrain/stage_terrain.gd` | The land, and what a tyre finds at any point of it |
@@ -282,14 +313,19 @@ whoever misses it lands in the canal, and only a reset helps.
 | `scripts/vehicles/drivetrain.gd` | 2WD, 4WD, differentials and wheel speeds |
 | `scripts/audio/stage_ambience.gd` | Breeze, insects, birds, running water and thunder; set per stage on its `Ambience` node |
 | `scenes/vehicles/VehicleAudio.tscn` | All sounds of a truck: engine, tyres, chassis |
-| `assets/audio/v6_truck.tres` | The V6: which loop plays at which revs |
+| `assets/audio/*_truck.tres` | The engines, a V6, a straight six and two V8s: which loop plays at which revs |
 | `default_bus_layout.tres` | The mix: volume of engine, tyres, chassis, nature, music and interface |
 | `tools/generate_sounds.py`, `generate_music.py` | Source of every sound and of the music; not needed to play |
 | `tools/generate_ground_textures.py`, `generate_skies.py`, `generate_plants.py`, `generate_rocks.py`, `generate_prop_textures.py`, `refine_props.py`, `generate_horizons.py`, `generate_trucks.py`, `generate_effect_textures.py` | Source of the look since version 0.11; not needed to play |
 | `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py`, `generate_florida_assets.py` | Source of the simple shapes that the look was built on, and of the collision shapes; do not run them, they would overwrite the finer models |
-| `tools/build_us_map.py` | Source of the map; not needed to play |
+| `tools/build_us_map.py` | Source of the US map; not needed to play |
+| `tools/bake_stage_maps.gd` | Draws the land for the stage maps. Run it after changing a stage |
+| `tools/measure_trucks.gd` | Measures the trucks for the garage. Run it after changing a truck; with `-- --check` it only compares |
+| `tools/picture_trucks.gd` | Photographs the trucks for the cards in the garage |
+| `tools/generate_workshop.py` | Source of the barn; not needed to play |
 
-**Tune a truck:** open its file in `assets/vehicles` and edit it in the inspector. Hover a property for its description.
+**Tune a truck:** open its file in `assets/vehicles` and edit it in the inspector. Hover a property for its description. Then run
+`godot --headless --fixed-fps 120 --path . -s tools/measure_trucks.gd`, so that the garage tells the truth.
 
 **Change the sound:** the **Audio** tab at the bottom of the editor has one fader each for Engine, Tyres, Chassis, Gearbox, Nature, Music and Interface.
 That is the game's own mix: the player's 100 % is what these faders say. Every truck
@@ -304,7 +340,8 @@ root of `Main.tscn`.
 
 **Add a truck:** right-click `PickupTruck.tscn` and choose *New Inherited Scene*. Change the `Body` mesh, the four wheels, the two
 collision boxes, `Mass`, `Center of Mass`, `Inertia` and `Specs`, then add the scene to the `Trucks` list on the root of `Main.tscn`,
-and a time limit for it to every file in `assets/challenges`.
+and a time limit for it to every file in `assets/challenges`. It is in the garage then; `tools/measure_trucks.gd` and `tools/picture_trucks.gd` make its
+numbers and its picture, and its words are under **Garage** in its specs.
 Put each wheel at the height `wheel radius + suspension length - 0.129`, so the tyres just touch the ground (for a suspension
 frequency of 1.55). Keep the centre of mass low: a truck tips over at `half the track width / centre of mass height`, which should
 stay well above `front_grip`.
@@ -319,7 +356,8 @@ down to them: that is how mountains are placed. A `Bluff` is a cliff: draw its u
 the land falls away on the right of the line. With more `Tiers` it goes down like stairs, and a line that closes anticlockwise is a
 butte. `Playa` and `Badlands` nodes shape the land within an ellipse, a `DryWash` along a line. For flat, wet country switch on `Is Flat` in `Land`, add `Swell` nodes for hollows and islands, and put a
 `Floodwater` node at the height of the water. A `Bridge` carries a road over what lies below it. A `Surroundings` node adds land beyond the border, and a `PropLine` is a fence or a power line. Things under `Buildings` are set down on the land. `Land` on the root says how hilly and
-rugged it is. Then make a `StageInfo` in `assets/stages`, give it to the stage's `Route`, and add it to a region. When its length or number of
+rugged it is. Then make a `StageInfo` in `assets/stages`, give it to the stage's `Route`, and add it to a region. `godot --path . -s tools/bake_stage_maps.gd -- <id>` draws its map; enter the picture there as `Map`. Without one the map shows
+only the roads. When its length or number of
 checkpoints is wrong, the stage says so in the Output panel.
 
 **Add a region:** make a `RallyRegion` in `assets/regions` and add it to the `Regions` list on the root of `Main.tscn`. Its pin follows from
@@ -368,6 +406,8 @@ elsewhere: the letters (Barlow, SIL Open Font License, see `assets/ui/fonts/OFL.
   they are; the drawn ones are `boulder_*_look.obj`.
 - **Trucks:** bodies, wheels, glass, lamps and cabs come from `tools/generate_trucks.py`. Each part has a material slot of its own; the paint is
   `truck_body.gdshader`, which also carries the dust and mud that `TruckMud` asks for.
+- **Garage:** the barn comes from `tools/generate_workshop.py`, its boards, steel and tyres have the same surfaces as the props of the stages, and the view
+  through its door is a picture of Sagehen Rim. The trucks in it are the ones that are driven.
 - **Interface:** colours, letters, buttons and panels are in `assets/ui/menu_theme.tres`, and the same colours for scripts in
   `scripts/ui/ui_colours.gd`. To restyle everything, start there. The pictures of the stages are in `assets/pictures`.
 

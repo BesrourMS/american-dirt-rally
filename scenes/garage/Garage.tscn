@@ -1,0 +1,767 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/garage/garage.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/garage/Workshop.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/four_wheel.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/diff_lock.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/check.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/menu.svg" id="8"]
+[ext_resource type="Script" path="res://scripts/audio/interface_audio.gd" id="9"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.047, 0.059, 0.071, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 26.0
+content_margin_top = 14.0
+content_margin_right = 26.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.047, 0.059, 0.071, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="card_hover"]
+bg_color = Color(0.1, 0.12, 0.14, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.3)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="card_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.961, 0.486, 0.122, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="lamp"]
+bg_color = Color(1, 1, 1, 0.06)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="Gradient" id="from_above_stops"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.047, 0.059, 0.071, 0.72, 0.047, 0.059, 0.071, 0)
+
+[sub_resource type="GradientTexture2D" id="from_above"]
+gradient = SubResource("from_above_stops")
+width = 8
+height = 64
+fill = 0
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="from_below_stops"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.047, 0.059, 0.071, 0, 0.047, 0.059, 0.071, 0.8)
+
+[sub_resource type="GradientTexture2D" id="from_below"]
+gradient = SubResource("from_below_stops")
+width = 8
+height = 64
+fill = 0
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="mine"]
+bg_color = Color(0.961, 0.486, 0.122, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 5.0
+content_margin_bottom = 1.0
+
+[node name="Garage" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+
+[node name="Sheet" type="SubViewport" parent="." groups=["picture_view"]]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+screen_space_aa = 1
+use_debanding = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Workshop" parent="Sheet" instance=ExtResource("3")]
+unique_name_in_owner = true
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="Picture" type="TextureRect" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+expand_mode = 1
+
+[node name="Above" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 130.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("from_above")
+expand_mode = 1
+
+[node name="Below" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -240.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("from_below")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 1
+theme_type_variation = &"Display"
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30.0
+offset_top = 14.0
+offset_right = 430.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 54
+text = "GARAGE"
+
+[node name="Hint" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+theme_type_variation = &"Body"
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 32.0
+offset_top = 72.0
+offset_right = 832.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+text = "Drag: turn"
+
+[node name="Views" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 28.0
+offset_top = -196.0
+offset_right = 840.0
+offset_bottom = -164.0
+grow_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="Front" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "FRONT"
+
+[node name="Side" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "SIDE"
+
+[node name="Rear" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "REAR"
+
+[node name="Wheel" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "WHEELS"
+
+[node name="Cab" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "CAB"
+
+[node name="Bed" type="Button" parent="Root/Views"]
+layout_mode = 2
+theme_type_variation = &"ListEntry"
+theme_override_styles/normal = SubResource("lamp")
+text = "BED"
+
+[node name="Trucks" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -156.0
+offset_right = -436.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Card" type="Button" parent="Root"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 0)
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("card")
+theme_override_styles/hover = SubResource("card_hover")
+theme_override_styles/pressed = SubResource("card_hover")
+theme_override_styles/focus = SubResource("card_focus")
+layout_mode = 0
+
+[node name="Face" type="Control" parent="Root/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -29.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Root/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Name" type="Label" parent="Root/Card"]
+layout_mode = 1
+theme_type_variation = &"Caption"
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "THE RANCHER"
+
+[node name="Mine" type="PanelContainer" parent="Root/Card"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("mine")
+
+[node name="Text" type="Label" parent="Root/Card/Mine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.07, 0.055, 0.04, 1)
+theme_override_font_sizes/font_size = 12
+text = "YOURS"
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -412.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TruckName" type="Label" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 46
+text = "THE RANCHER"
+
+[node name="Style" type="Label" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 16
+text = "Long-bed farm pickup"
+
+[node name="Description" type="Label" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+custom_minimum_size = Vector2(0, 70)
+autowrap_mode = 2
+text = "Raised a little."
+
+[node name="Line1" type="HSeparator" parent="Root/Panel/Rows"]
+layout_mode = 2
+
+[node name="PowerLine" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/PowerLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "ENGINE POWER"
+
+[node name="EngineName" type="Label" parent="Root/Panel/Rows/PowerLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_font_sizes/font_size = 14
+size_flags_vertical = 4
+text = "V6"
+
+[node name="Between" type="Control" parent="Root/Panel/Rows/PowerLine"]
+layout_mode = 2
+custom_minimum_size = Vector2(4, 0)
+mouse_filter = 2
+
+[node name="Power" type="Label" parent="Root/Panel/Rows/PowerLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "223 hp"
+
+[node name="PowerBar" type="Control" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="SpeedLine" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/SpeedLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "TOP SPEED"
+
+[node name="Speed" type="Label" parent="Root/Panel/Rows/SpeedLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "90 mph"
+
+[node name="SpeedBar" type="Control" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="SprintLine" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/SprintLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "ACCELERATION"
+
+[node name="Sprint" type="Label" parent="Root/Panel/Rows/SprintLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "5.6 s to 60 mph"
+
+[node name="SprintBar" type="Control" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="HandlingLine" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/HandlingLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "HANDLING"
+
+[node name="Handling" type="Label" parent="Root/Panel/Rows/HandlingLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "5.4"
+
+[node name="HandlingBar" type="Control" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="OffRoadLine" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/OffRoadLine"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+text = "OFF-ROAD"
+
+[node name="OffRoad" type="Label" parent="Root/Panel/Rows/OffRoadLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "8.0"
+
+[node name="OffRoadBar" type="Control" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Legend" type="Label" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.5, 0.535, 0.57, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+text = "White marks: The Rancher, your truck"
+
+[node name="Gap1" type="Control" parent="Root/Panel/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+mouse_filter = 2
+
+[node name="Drive" type="HBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FourWheel" type="PanelContainer" parent="Root/Panel/Rows/Drive"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("lamp")
+
+[node name="Line" type="VBoxContainer" parent="Root/Panel/Rows/Drive/FourWheel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="Root/Panel/Rows/Drive/FourWheel/Line"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/Drive/FourWheel/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "4X4"
+
+[node name="State" type="Label" parent="Root/Panel/Rows/Drive/FourWheel/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "YES"
+
+[node name="RearLock" type="PanelContainer" parent="Root/Panel/Rows/Drive"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("lamp")
+
+[node name="Line" type="VBoxContainer" parent="Root/Panel/Rows/Drive/RearLock"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="Root/Panel/Rows/Drive/RearLock/Line"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/Drive/RearLock/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "REAR LOCK"
+
+[node name="State" type="Label" parent="Root/Panel/Rows/Drive/RearLock/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "YES"
+
+[node name="FrontLock" type="PanelContainer" parent="Root/Panel/Rows/Drive"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("lamp")
+
+[node name="Line" type="VBoxContainer" parent="Root/Panel/Rows/Drive/FrontLock"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="Root/Panel/Rows/Drive/FrontLock/Line"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Root/Panel/Rows/Drive/FrontLock/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "FRONT LOCK"
+
+[node name="State" type="Label" parent="Root/Panel/Rows/Drive/FrontLock/Line"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "YES"
+
+[node name="Facts" type="GridContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 2
+columns = 4
+
+[node name="WeightName" type="Label" parent="Root/Panel/Rows/Facts"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 14
+text = "WEIGHT"
+
+[node name="Weight" type="Label" parent="Root/Panel/Rows/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "3,640 lb"
+
+[node name="TyresName" type="Label" parent="Root/Panel/Rows/Facts"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 14
+text = "TYRES"
+
+[node name="Tyres" type="Label" parent="Root/Panel/Rows/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "37 in"
+
+[node name="SpringsName" type="Label" parent="Root/Panel/Rows/Facts"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 14
+text = "SPRINGS"
+
+[node name="Springs" type="Label" parent="Root/Panel/Rows/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "17 in"
+
+[node name="CircleName" type="Label" parent="Root/Panel/Rows/Facts"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 14
+text = "TURNS IN"
+
+[node name="Circle" type="Label" parent="Root/Panel/Rows/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "39 ft"
+
+[node name="Times" type="PanelContainer" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel/Rows/Times"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StageName" type="Label" parent="Root/Panel/Rows/Times/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentCaption"
+theme_override_font_sizes/font_size = 14
+text = "LOST LODE PASS"
+
+[node name="Line" type="HBoxContainer" parent="Root/Panel/Rows/Times/Rows"]
+layout_mode = 2
+
+[node name="Limit" type="Label" parent="Root/Panel/Rows/Times/Rows/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "LIMIT  3:05.00"
+
+[node name="Best" type="Label" parent="Root/Panel/Rows/Times/Rows/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "BEST  -:--.--"
+
+[node name="Space" type="Control" parent="Root/Panel/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ChooseButton" type="Button" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "TAKE THIS TRUCK"
+icon = ExtResource("7")
+alignment = 0
+
+[node name="BackButton" type="Button" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BACK"
+icon = ExtResource("8")
+alignment = 0
+
+[node name="Sounds" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"Interface"
+script = ExtResource("9")

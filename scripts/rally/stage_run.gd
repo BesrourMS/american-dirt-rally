@@ -19,6 +19,7 @@ const WRONG_WAY_TIME := 1.2
 
 var result := StageResult.new()
 var next_gate := 0  ## Index in StageRoute.gates.
+var missed_gates: Array[int] = []
 var progress := 0.0  ## Metres of the route behind the truck.
 var is_finished := false
 var is_lost := false  ## Too far from the route: only a reset leads back.
@@ -91,6 +92,7 @@ func _pass_gate(is_missed: bool) -> void:
 	var index := next_gate
 	if is_missed:
 		result.missed += 1
+		missed_gates.append(index)
 	if _route.gates[index].is_finish:
 		if _watch_limit():
 			return  # Too late, or driven past beside the arch, and the penalty was too much.

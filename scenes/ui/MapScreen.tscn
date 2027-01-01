@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/map_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2"]
+[ext_resource type="Material" path="res://assets/ui/backdrop.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/stage_map.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/route_strip.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/route.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/truck.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/check.svg" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.047, 0.059, 0.071, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="CloserButton"]
+bg_color = Color(0.047, 0.059, 0.071, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="FartherButton"]
+bg_color = Color(0.047, 0.059, 0.071, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="MapScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+
+[node name="Shade" type="ColorRect" parent="Root"]
+layout_mode = 1
+material = ExtResource("3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 22.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = -20.0
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Columns" type="HBoxContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="View" type="Control" parent="Root/Panel/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Map" type="Control" parent="Root/Panel/Columns/View"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 13
+script = ExtResource("4")
+is_detailed = true
+is_movable = true
+
+[node name="Zoom" type="VBoxContainer" parent="Root/Panel/Columns/View"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -54.0
+offset_top = -102.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="CloserButton" type="Button" parent="Root/Panel/Columns/View/Zoom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_styles/normal = SubResource("CloserButton")
+text = "+"
+
+[node name="FartherButton" type="Button" parent="Root/Panel/Columns/View/Zoom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_styles/normal = SubResource("FartherButton")
+text = "-"
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(330, 0)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel/Columns/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 40
+text = "LOST LODE PASS"
+
+[node name="Progress" type="Label" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+text = "840 m driven, 1511 m to go"
+
+[node name="Strip" type="Control" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 26)
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Panel/Columns/Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Root/Panel/Columns/Margin/Rows/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Advice" type="Label" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+custom_minimum_size = Vector2(0, 66)
+theme_override_colors/font_color = Color(0.929, 0.937, 0.945, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+text = "DEEP MUD"
+
+[node name="Views" type="HBoxContainer" parent="Root/Panel/Columns/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WholeButton" type="Button" parent="Root/Panel/Columns/Margin/Rows/Views"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "WHOLE"
+icon = ExtResource("6")
+alignment = 0
+
+[node name="TruckViewButton" type="Button" parent="Root/Panel/Columns/Margin/Rows/Views"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TRUCK"
+icon = ExtResource("7")
+alignment = 0
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "CLOSE"
+icon = ExtResource("8")
+alignment = 0
+
+[node name="Hint" type="Label" parent="Root/Panel/Columns/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+theme_override_colors/font_color = Color(0.5, 0.535, 0.57, 1)
+theme_override_font_sizes/font_size = 14
+text = "WASD: move"

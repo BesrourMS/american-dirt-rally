@@ -9,5 +9,6 @@ title = "QUITASOL BREAKS"
 description = "Straight farm roads between cotton and sorghum, then over the edge of the plain into a red canyon, up its river and out along the rim."
 ground = "Caliche roads, sandstone ledges, quicksand, gullies and three fords"
 scene = "res://scenes/tracks/QuitasolBreaks.tscn"
+map = "res://assets/maps/stages/quitasol_breaks.webp"
 length = 2967
 checkpoints = 16

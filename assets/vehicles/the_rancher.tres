@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/audio/v6_truck.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/trucks/the_rancher.webp" id="picture"]
 
 [resource]
 script = ExtResource("1")
 display_name = "The Rancher"
+description = "Raised a little, with locks front and rear. It goes where the others turn back, and it is loose enough at the tail to be fun on the way there."
+engine_name = "V6 with a four-barrel"
+picture = ExtResource("picture")
+body_style = "Long-bed farm pickup"
+steepest_climb = 30
+turning_circle = 11.9
+cornering = 0.93
+zero_to_sixty = 5.6
+engine_power = 223
 top_speed_kmh = 145.0
 reverse_speed_kmh = 35.0
 acceleration = 5.6

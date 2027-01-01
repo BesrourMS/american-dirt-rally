@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="VehicleSpecs" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
+[ext_resource type="Resource" path="res://assets/audio/big_truck.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/trucks/the_roustabout.webp" id="picture"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Roustabout"
+description = "Two tonnes and a half off the oil fields, with six tyres on the ground. Slow to turn in and slow to stop, but no hill and no mud holds it."
+engine_name = "Big-block V8"
+picture = ExtResource("picture")
+body_style = "Crew-cab dually"
+steepest_climb = 34
+turning_circle = 11.5
+cornering = 0.94
+zero_to_sixty = 6.1
+engine_power = 298
+top_speed_kmh = 132.0
+reverse_speed_kmh = 30.0
+acceleration = 5.0
+braking = 9.0
+has_four_wheel_drive = true
+has_rear_lock = true
+has_front_lock = false
+rear_diff_bias = 2.8
+front_diff_bias = 1.5
+four_wheel_drag = 0.2
+engine_tone = 0.8
+engine_voice = ExtResource("2")
+idle_rpm = 580.0
+launch_rpm = 1500.0
+redline_rpm = 3900.0
+throttle_lag = 0.45
+brake_lag = 0.2
+gear_speeds_kmh = PackedFloat32Array(30, 56, 90, 141)
+gear_pull = PackedFloat32Array(2.0, 1.35, 1.02, 0.9)
+shift_time = 0.28
+front_grip = 0.99
+rear_grip = 1.08
+slide_grip = 0.84
+peak_slip_degrees = 8.0
+power_slide = 0.55
+handbrake_grip = 0.3
+handbrake_turn = 6.0
+handbrake_release = 0.55
+max_steer_degrees = 36.0
+steer_rate_slow = 3.5
+steer_rate_fast = 2.4
+counter_steer_assist = 0.6
+max_slide_degrees = 26.0
+fast_slide_share = 0.4
+slide_recovery = 8.0
+wheel_radius = 0.45
+suspension_length = 0.42
+suspension_frequency = 1.55
+suspension_damping = 0.45
+rebound_damping = 0.85
+body_roll = 1.0
+camera_lift = 0.4

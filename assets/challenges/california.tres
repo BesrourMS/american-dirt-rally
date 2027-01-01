@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="RegionChallenge" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="RegionChallenge" format=3]
 
 [ext_resource type="Script" path="res://scripts/rally/region_challenge.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/rally/truck_limit.gd" id="2"]
 [ext_resource type="Resource" path="res://assets/stages/borrasca_wash.tres" id="3"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_rancher.tres" id="4"]
 [ext_resource type="Resource" path="res://assets/vehicles/the_classic.tres" id="5"]
+[ext_resource type="Resource" path="res://assets/vehicles/the_homesteader.tres" id="the_homesteader_specs"]
+[ext_resource type="Resource" path="res://assets/vehicles/the_roustabout.tres" id="the_roustabout_specs"]
+[ext_resource type="Resource" path="res://assets/vehicles/the_jackrabbit.tres" id="the_jackrabbit_specs"]
 
 [sub_resource type="Resource" id="the_rancher"]
 script = ExtResource("2")
@@ -16,7 +19,22 @@ script = ExtResource("2")
 truck = ExtResource("5")
 seconds = 200.0
 
+[sub_resource type="Resource" id="the_homesteader"]
+script = ExtResource("2")
+truck = ExtResource("the_homesteader_specs")
+seconds = 210.0
+
+[sub_resource type="Resource" id="the_roustabout"]
+script = ExtResource("2")
+truck = ExtResource("the_roustabout_specs")
+seconds = 205.0
+
+[sub_resource type="Resource" id="the_jackrabbit"]
+script = ExtResource("2")
+truck = ExtResource("the_jackrabbit_specs")
+seconds = 200.0
+
 [resource]
 script = ExtResource("1")
 stage = ExtResource("3")
-limits = Array[ExtResource("2")]([SubResource("the_rancher"), SubResource("the_classic")])
+limits = Array[ExtResource("2")]([SubResource("the_rancher"), SubResource("the_classic"), SubResource("the_homesteader"), SubResource("the_roustabout"), SubResource("the_jackrabbit")])

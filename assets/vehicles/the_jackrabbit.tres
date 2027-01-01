@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="VehicleSpecs" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_specs.gd" id="1"]
+[ext_resource type="Resource" path="res://assets/audio/desert_truck.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/trucks/the_jackrabbit.webp" id="picture"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Jackrabbit"
+description = "Long springs, big tyres and no front drive at all. The fastest of them, as long as you never lift in the soft stuff."
+engine_name = "Small-block V8"
+picture = ExtResource("picture")
+body_style = "Desert prerunner"
+steepest_climb = 34
+turning_circle = 9.8
+cornering = 0.92
+zero_to_sixty = 4.2
+engine_power = 315
+top_speed_kmh = 160.0
+reverse_speed_kmh = 36.0
+acceleration = 7.0
+braking = 12.0
+has_four_wheel_drive = false
+has_rear_lock = true
+has_front_lock = false
+rear_diff_bias = 3.0
+front_diff_bias = 1.0
+four_wheel_drag = 0.0
+engine_tone = 1.08
+engine_voice = ExtResource("2")
+idle_rpm = 820.0
+launch_rpm = 2400.0
+redline_rpm = 5900.0
+throttle_lag = 0.15
+brake_lag = 0.1
+gear_speeds_kmh = PackedFloat32Array(48, 86, 124, 171)
+gear_pull = PackedFloat32Array(1.18, 1.06, 0.96, 0.88)
+shift_time = 0.14
+front_grip = 1.05
+rear_grip = 1.06
+slide_grip = 0.84
+peak_slip_degrees = 10.0
+power_slide = 0.9
+handbrake_grip = 0.25
+handbrake_turn = 7.0
+handbrake_release = 0.45
+max_steer_degrees = 36.0
+steer_rate_slow = 5.4
+steer_rate_fast = 3.2
+counter_steer_assist = 0.65
+max_slide_degrees = 36.0
+fast_slide_share = 0.5
+slide_recovery = 8.0
+wheel_radius = 0.49
+suspension_length = 0.58
+suspension_frequency = 1.35
+suspension_damping = 0.45
+rebound_damping = 0.85
+body_roll = 0.95
+camera_lift = 0.35

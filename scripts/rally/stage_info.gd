@@ -11,6 +11,9 @@ extends Resource
 @export var ground := ""
 ## Loaded only when the stage is opened.
 @export_file("*.tscn") var scene := ""
+## The land seen from above, two pixels per metre, made by tools/bake_stage_maps.gd. Loaded
+## together with the stage.
+@export_file("*.webp") var map := ""
 
 @export_group("Measured")
 @export var length := 0  ## From the start line to the finish, in whole metres.

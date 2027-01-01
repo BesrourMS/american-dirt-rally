@@ -3,8 +3,10 @@
 
     python3 tools/generate_sounds.py
 
-The engine is a 90-degree V6: six exhaust pulses per two turns of the crank, 108 and 132 degrees apart, sent through
+The first engine is a 90-degree V6: six exhaust pulses per two turns of the crank, 108 and 132 degrees apart, sent through
 two pipes of slightly different length. That uneven beat is what makes it sound like a truck and not like a racing car.
+The others differ in the same way as real ones do: in when the cylinders fire, in which pipe each one blows into, and in how
+long and how open those pipes are. See ENGINES.
 Loops are built on a circle (filters wrap around), so they repeat without a click.
 """
 import math
@@ -19,6 +21,25 @@ RATE = 44100
 RPMS = (700, 1000, 1400, 1900, 2500, 3200, 4000, 4900)  # keep in step with assets/audio/v6_truck.tres
 BAY_RPMS = (800, 1600, 2800, 4400)
 FIRING = np.concatenate([[0], np.cumsum([108, 132] * 3)[:-1]])  # crank degrees
+
+
+class Engine:
+    def __init__(self, rpms, firing, banks, pipes, open_=1.0, slow=1.0, body=(72, 165, 410), hiss=1.0):
+        """`banks` = the pipe that each pulse goes into, `pipes` = their lengths in metres, `open_` = how much of the high tones gets
+        out, `slow` = how long a pulse lasts (big cylinders empty slowly), `body` = where the exhaust system rings, in Hz."""
+        self.rpms, self.firing, self.banks, self.pipes = rpms, np.asarray(firing, float), banks, pipes
+        self.open, self.slow, self.body, self.hiss = open_, slow, body, hiss
+
+
+V6 = Engine(RPMS, FIRING, [0, 1] * 3, (2.15, 2.45))
+ENGINES = {  # Keep in step with assets/audio/*_truck.tres.
+    # A straight six fires evenly into one pipe: a soft hum.
+    "six": Engine((600, 900, 1400, 2100, 3000, 4300), np.arange(6) * 120, [0] * 6, (2.7, 2.7), .78, 1.10, (64, 138, 350), .7),
+    # The big V8 of a truck that pulls: slow, deep pulses in two tall stacks. The order of its cylinders gives the beat.
+    "big": Engine((580, 850, 1250, 1850, 2700, 3900), np.arange(8) * 90, [0, 1, 0, 0, 1, 0, 1, 1], (2.9, 3.35), .80, 1.45, (52, 118, 300), .9),
+    # A small V8 that likes to turn, with hardly a silencer on it.
+    "desert": Engine((820, 1300, 2000, 3000, 4300, 5900), np.arange(8) * 90, [0, 1, 0, 0, 1, 0, 1, 1], (1.45, 1.70), 1.55, .72, (88, 205, 520), 1.5),
+}
 
 
 # ------------------------------------------------------------------ helpers
@@ -83,35 +104,37 @@ def engine_cycles(rpm, seconds):
     return cycle, count, n, np.fft.rfftfreq(n, 1 / RATE), rpm / 5000
 
 
-def exhaust(rng, rpm, pulling):
+def exhaust(rng, rpm, pulling, engine=V6):
+    many = len(engine.firing)
     cycle, count, n, f, r = engine_cycles(rpm, 2.6)
     banks, flow, pops = np.zeros((2, n)), np.zeros(n), np.zeros(n)
-    strength = 1 + rng.normal(0, 0.07, 6)  # no two cylinders are quite alike
+    strength = 1 + rng.normal(0, 0.07, many)  # no two cylinders are quite alike
     rise = (0.00045 if pulling else 0.0006) * (1 - 0.35 * r)
-    fall = (0.0042 if pulling else 0.0030) * (1 - 0.45 * r)
+    fall = (0.0042 if pulling else 0.0030) * (1 - 0.45 * r) * engine.slow
     span = int(0.030 * RATE)
     t = np.arange(span) / RATE
     for c in range(count):
-        for k in range(6):
-            at = (c + FIRING[k] / 720) * cycle * RATE + rng.normal(0, 0.001 * RATE * (0.35 if pulling else 1) * math.sqrt(750 / rpm))
+        for k in range(many):
+            at = (c + engine.firing[k] / 720) * cycle * RATE + rng.normal(0, 0.001 * RATE * (0.35 if pulling else 1) * math.sqrt(750 / rpm))
             first = int(at)
             late = np.maximum(t - (at - first) / RATE, 0)
             a = strength[k] * (1 + rng.normal(0, 0.04 if pulling else 0.13))
             where = (first + np.arange(span)) % n
-            banks[k % 2][where] += a * (1 - np.exp(-late / rise)) * np.exp(-late / fall) - 0.45 * a * np.exp(-((late - 0.0075) / 0.0028) ** 2) * (1 - 0.4 * r)
+            banks[engine.banks[k]][where] += a * (1 - np.exp(-late / rise)) * np.exp(-late / fall) - 0.45 * a * np.exp(-((late - 0.0075) / 0.0028) ** 2) * (1 - 0.4 * r)
             flow[where] += a * np.exp(-late / (fall * 1.6)) * (1 - np.exp(-late / rise))
             if not pulling and rpm > 1700 and rng.random() < 0.10:  # burbles on a closed throttle
                 pops[(where + int(0.004 * RATE)) % n] += rng.normal(0, 1, span) * np.exp(-t / 0.004) * rng.uniform(0.5, 1.5)
     y = 0
-    for bank, pipe in zip(banks, (2.15, 2.45)):  # metres
+    for bank, pipe in zip(banks, engine.pipes):
         echo = np.exp(-2j * np.pi * f * 2 * pipe / 480)  # hot gas: sound runs at 480 m/s
         y = y + shape(bank, np.exp(-2j * np.pi * f * pipe / 480) / (1 + 0.62 * low(f, 900, 1) * echo))
-    y += shape(rng.normal(0, 1, n) * flow, low(f, 2600) * high(f, 250)) * (0.28 if pulling else 0.16) * (0.6 + 0.8 * r)
+    y += shape(rng.normal(0, 1, n) * flow, low(f, 2600) * high(f, 250)) * (0.28 if pulling else 0.16) * (0.6 + 0.8 * r) * engine.hiss
     y = np.tanh(level(y - y.mean()) * (1.15 if pulling else 1.0) * (1 + 0.4 * r))
+    deep, middle, bright = engine.body
     if pulling:
-        y = shape(y, low(f, 950 + 2300 * r, 1.5) * peak_at(f, 72, 1.6, 1.7) * peak_at(f, 165, 1.8, 1.9) * peak_at(f, 410, 2.2, 1.5) * high(f, 28, 2))
+        y = shape(y, low(f, (950 + 2300 * r) * engine.open, 1.5) * peak_at(f, deep, 1.6, 1.7) * peak_at(f, middle, 1.8, 1.9) * peak_at(f, bright, 2.2, 1.5) * high(f, 28, 2))
     else:
-        y = shape(y, low(f, 820 + 700 * r, 1.5) * peak_at(f, 165, 1.8, 1.9) * peak_at(f, 410, 2.2, 2.4) * high(f, 60, 2))
+        y = shape(y, low(f, (820 + 700 * r) * engine.open, 1.5) * peak_at(f, middle, 1.8, 1.9) * peak_at(f, bright, 2.2, 2.4) * high(f, 60, 2))
         y = level(y) + shape(pops, low(f, 1700) * high(f, 120)) * 1.1
     return y
 
@@ -685,12 +708,22 @@ def swamp(rng):
     save("tyres/crunch_planks", knocks(rng, n, 7, 85, 300) + knocks(rng, n, 4, 500, 1300) * 0.35 + hollow * 0.06, level=0.11, loop=True)
 
 
+def other_engines():
+    """Their air intake and valve gear are those of the V6: under a hood they hardly differ."""
+    for n, (name, engine) in enumerate(ENGINES.items()):
+        for i, rpm in enumerate(engine.rpms):
+            loud = 0.20 * (0.62 + 0.55 * (rpm / engine.rpms[-1]) ** 0.7)
+            save(f"engine/{name}_pull_{rpm}", exhaust(np.random.default_rng(1100 + 50 * n + i), rpm, True, engine), level=loud, loop=True)
+            save(f"engine/{name}_coast_{rpm}", exhaust(np.random.default_rng(2100 + 50 * n + i), rpm, False, engine), level=loud, loop=True)
+
+
 def main():
     for i, rpm in enumerate(RPMS):
         save(f"engine/pull_{rpm}", exhaust(np.random.default_rng(100 + i), rpm, True), level=0.20 * (0.62 + 0.55 * (rpm / 5000) ** 0.7), loop=True)
         save(f"engine/coast_{rpm}", exhaust(np.random.default_rng(200 + i), rpm, False), level=0.20 * (0.62 + 0.55 * (rpm / 5000) ** 0.7), loop=True)
     for i, rpm in enumerate(BAY_RPMS):
         save(f"engine/bay_{rpm}", engine_bay(np.random.default_rng(300 + i), rpm), level=0.16, loop=True)
+    other_engines()
     save("engine/starter", starter(np.random.default_rng(1)), peak=0.8)
     save("engine/stop", engine_stop(np.random.default_rng(2)), peak=0.8)
     ground_loops(np.random.default_rng(3))
