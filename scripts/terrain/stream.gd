@@ -14,10 +14,11 @@ const OVERLAP := 1.3  ## The surface reaches this far under its banks, metres.
 @export var material: Material
 
 
-## The height of the land beside or under the stream, given what it would be without one.
-func bed(level: float, edge: float, half_width: float, land: float) -> float:
+## The height of the land beside or under the stream, given what it would be without one. `reach` is
+## from the middle of the water to its edge.
+func bed(level: float, edge: float, reach: float, land: float) -> float:
 	if edge < 0.0:
-		var out := 1.0 + edge / half_width  # 0 in the middle, 1 at the edge.
+		var out := 1.0 + edge / reach  # 0 in the middle, 1 at the edge.
 		return level - deepest * (1.0 - out * out)
 	return lerpf(level + edge * 0.35, land, smoothstep(0.5, BANK, edge))
 
@@ -51,6 +52,7 @@ func build_surface(terrain: StageTerrain) -> MeshInstance3D:
 			for n: int in [i, i + POINTS_ACROSS, i + 1, i + 1, i + POINTS_ACROSS, i + POINTS_ACROSS + 1]:
 				tool.set_normal(Vector3.UP)
 				tool.set_color(colours[n])
+				@warning_ignore("integer_division")  # The row of the point: all across the water have the same.
 				tool.set_uv(Vector2((n % POINTS_ACROSS) / (POINTS_ACROSS - 1.0), (n / POINTS_ACROSS) * ALONG_STEP))
 				tool.add_vertex(points[n])
 	tool.index()

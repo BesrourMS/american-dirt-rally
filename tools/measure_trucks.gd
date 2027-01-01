@@ -50,9 +50,9 @@ func _run() -> void:
 		var specs := _truck.specs
 		print(specs.display_name)
 		for name: String in found:
-			var is_same := is_equal_approx(float(specs.get(name)), float(found[name]))
-			wrong += 0 if is_same else 1
-			print("    %-16s %8s%s" % [name, found[name], "" if is_same else "   was %s" % specs.get(name)])
+			var is_unchanged := is_equal_approx(float(specs.get(name)), float(found[name]))
+			wrong += 0 if is_unchanged else 1
+			print("    %-16s %8s%s" % [name, found[name], "" if is_unchanged else "   was %s" % specs.get(name)])
 		if not is_check:
 			_write(specs.resource_path, found)
 		_truck.free()
@@ -146,6 +146,7 @@ func _climb() -> int:
 	var low := 5
 	var high := 60
 	while high - low > 1:
+		@warning_ignore("integer_division")  # Whole degrees.
 		var tilt := (low + high) / 2
 		await _settle(tilt)
 		_driver.pedal = 1.0

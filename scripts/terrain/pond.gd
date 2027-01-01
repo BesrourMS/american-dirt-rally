@@ -67,6 +67,7 @@ func build_surface(terrain: StageTerrain) -> MeshInstance3D:
 				continue
 			for k: int in [i, i + 1, i + count, i + 1, i + count + 1, i + count]:
 				tool.set_color(Color(clampf(depths[k], 0.0, 1.0), 0.0, 0.0))
+				@warning_ignore("integer_division")  # The row of the point.
 				tool.add_vertex(Vector3((k % count) * grid - half, 0.0, (k / count) * grid - half))
 	tool.index()
 	var surface := MeshInstance3D.new()

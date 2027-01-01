@@ -49,8 +49,9 @@ func _ready() -> void:
 	_volumes = SoundSettings.new()
 	_rally.progress.regions = regions
 	_rally.progress.is_all_open = all_regions_open and OS.is_debug_build()
+	_rally.progress.catch_up(_rally.records)
 	_choice = TruckChoice.new(_truck_names(), garage_file)
-	_check_limits()
+	_check_challenges()
 	_guide.hud = _hud
 	_rally.results_ready.connect(_show_results)
 	_menus.start_picked.connect(_ask.bind(_start_run.bind(null)))
@@ -173,7 +174,7 @@ func _open_garage() -> void:
 		return
 	var info := _stage.route().info if _stage else _map.stage_ahead()
 	_garage = garage.instantiate()
-	_garage.setup(trucks, _truck_specs(), _choice.index, info, _rally.progress.region_of(info), _rally.records)
+	_garage.setup(trucks, _truck_specs(), _choice.index, info, _rally.progress.challenge_on(info), _rally.records)
 	_garage.closed.connect(_close_garage)
 	_garage.chosen.connect(_on_truck_chosen)
 	get_tree().paused = true
@@ -306,12 +307,12 @@ func _open_menu() -> void:
 
 func _show_menu() -> void:
 	var info := _stage.route().info
-	_menus.open_start(info, _rally.records, _truck.specs, _truck_names(), _rally.progress.region_of(info), _rally.progress)
+	_menus.open_start(info, _rally.records, _truck.specs, _truck_names(), _rally.progress.challenge_on(info), _rally.progress)
 
 
-## The special challenge of the region this stage is in.
+## The special challenge that is driven on this stage.
 func _start_challenge() -> void:
-	_start_run(_rally.progress.region_of(_stage.route().info))
+	_start_run(_rally.progress.challenge_on(_stage.route().info))
 
 
 ## Once more what was driven last: a challenge starts again as a challenge, with all its time.
@@ -345,7 +346,7 @@ func _show_results(result: StageResult, best_before: StageResult) -> void:
 	_show_displays(false)
 	_stage_hud.hide_run()
 	_music.play_piece(_music.menu, 3.0)
-	_menus.open_results(result, best_before, _rally.opened)
+	_menus.open_results(result, best_before, _rally.at_stake, _rally.opened, _rally.progress)
 
 
 # -------------------------------------------------------------------- truck
@@ -423,9 +424,18 @@ func _truck_specs() -> Array[VehicleSpecs]:
 	return all
 
 
-## A truck that was added to the game but not to a challenge could never win it.
-func _check_limits() -> void:
+## Mistakes in the region and challenge files that would leave a region closed for good: a truck
+## that was added to the game but not to a challenge, a challenge on a stage that the map does not
+## lead to, and two stages that share one id, and with it their times and wins.
+func _check_challenges() -> void:
+	var ids := {}
 	for region in regions:
+		for info in region.stages:
+			if ids.has(info.id):
+				push_warning("Two stages have the id %s." % info.id)
+			ids[info.id] = true
+		if region.challenge and (region.stages.is_empty() or region.challenge.stage != region.stages[0]):
+			push_warning("The challenge of %s is not on the stage that the map shows there." % region.title)
 		for specs in _truck_specs():
 			if region.challenge and region.challenge.limit_for(specs) <= 0.0:
 				push_warning("%s has no time limit in the challenge of %s." % [specs.display_name, region.title])

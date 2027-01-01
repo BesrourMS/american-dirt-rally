@@ -59,4 +59,5 @@ func _draw_marks(middle: Vector2, radius: float) -> void:
 		draw_line(middle + way * inner, middle + way * (inner + (6.0 if is_whole else 3.0)), mark_colour if is_whole else Color(mark_colour, 0.35), 2.0 if is_whole else 1.5, true)
 		if is_whole:
 			var place := middle + way * (radius - thickness - 9.0)
+			@warning_ignore("integer_division")  # An even number of half thousands.
 			draw_string(font, place + Vector2(-10.0, 5.0), str(i / 2), HORIZONTAL_ALIGNMENT_CENTER, 20.0, 14, hot_colour if share > hot_from else mark_colour)

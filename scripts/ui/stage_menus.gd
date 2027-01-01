@@ -69,7 +69,7 @@ func is_open() -> bool:
 	return _start.visible or _pause.visible or _results.visible
 
 
-## `region` is null for a stage without a special challenge.
+## `region` is the one whose special challenge is driven here, or null.
 func open_start(info: StageInfo, records: StageRecords, truck: VehicleSpecs, truck_names: Array[String], region: RallyRegion, progress: RegionProgress) -> void:
 	%StartTitle.text = info.title
 	%StartLength.text = info.summary()
@@ -149,17 +149,19 @@ func refocus_stage_map() -> void:
 	(%PauseMap if _pause.visible else %StageMapButton).grab_focus()
 
 
-## `opened` is the region that this run has opened, or null.
-func open_results(result: StageResult, best_before: StageResult, opened: RallyRegion) -> void:
+## `at_stake` is the region whose challenge was still to be won before this run, and `opened` the
+## one that the run has opened. Both can be null.
+func open_results(result: StageResult, best_before: StageResult, at_stake: RallyRegion, opened: RallyRegion, progress: RegionProgress) -> void:
 	var is_challenge := result.time_limit > 0.0
+	var has_won := not result.is_time_up and (is_challenge or (at_stake != null and progress.is_won(at_stake)))
 	var is_best := not result.is_time_up and (best_before == null or result.total() < best_before.total())
 	var title := "NEW BEST TIME" if is_best else "STAGE COMPLETE"
-	if is_challenge:
+	if is_challenge or has_won:
 		title = "TIME IS UP" if result.is_time_up else "CHALLENGE WON"
-	var mood := BAD if result.is_time_up else (GOOD if is_best or is_challenge else PLAIN)
+	var mood := BAD if result.is_time_up else (GOOD if is_best or has_won else PLAIN)
 	%ResultsTitle.text = title
 	%ResultsTitle.add_theme_color_override("font_color", mood)
-	(_results.get_theme_stylebox("panel") as StyleBoxFlat).border_color = mood if is_challenge else EDGE
+	(_results.get_theme_stylebox("panel") as StyleBoxFlat).border_color = mood if is_challenge or has_won else EDGE
 	%ResultsTruck.text = "%s   Special challenge" % result.truck if is_challenge else result.truck
 	%DrivingTime.text = StageResult.clock(result.driving_time)
 	%MissedName.text = _count("Missed checkpoint", "Missed checkpoints", result.missed)
@@ -170,29 +172,36 @@ func open_results(result: StageResult, best_before: StageResult, opened: RallyRe
 	%BeforeName.text = "Best before" if is_best else "Best time"
 	%BeforeTime.text = StageResult.clock(best_before.total()) if best_before else "none"
 	%Difference.text = StageResult.difference(result.total(), best_before.total()) if best_before and not result.is_time_up else ""
-	_show_verdict(result, opened)
+	_show_verdict(result, has_won, at_stake, opened, progress)
 	%AgainButton.text = "TRY AGAIN" if result.is_time_up else "DRIVE AGAIN"
-	_map_button.visible = is_challenge
+	_map_button.visible = is_challenge or has_won
 	_map_button.text = "ON TO %s" % opened.title if opened else "US MAP"
 	# What the player most likely wants next comes first.
 	_map_button.get_parent().move_child(_map_button, %ResultsMenuButton.get_index() - (2 if opened else 1))
 	_open(_results, _map_button if opened else %AgainButton)
 
 
-## The part of the results that only a special challenge has.
-func _show_verdict(result: StageResult, opened: RallyRegion) -> void:
-	%Verdict.visible = result.time_limit > 0.0
+## What the run means for the special challenge of the region. Plain runs show it too while the
+## challenge is still to be won, so that nobody has to guess why the next region is closed.
+func _show_verdict(result: StageResult, has_won: bool, at_stake: RallyRegion, opened: RallyRegion, progress: RegionProgress) -> void:
+	var limit := result.time_limit if result.time_limit > 0.0 or at_stake == null else at_stake.challenge.limit_of(result)
+	%Verdict.visible = limit > 0.0
 	if not %Verdict.visible:
 		return
-	%LimitName.text = "Time limit   %s" % StageResult.clock(result.time_limit)
+	var mood := BAD if result.is_time_up else (GOOD if has_won else PLAIN)
+	%LimitName.text = "Time limit   %s" % StageResult.clock(limit)
 	if result.is_time_up:
 		%LimitLeft.text = "%d m to go" % result.metres_left
 		%VerdictText.text = "Not this time. The next region stays closed until you win."
-	else:
-		%LimitLeft.text = "%s left" % StageResult.clock(result.time_left())
+	elif has_won:
+		%LimitLeft.text = "%s left" % StageResult.clock(limit - result.total())
 		%VerdictText.text = "%s is open now." % opened.title.capitalize() if opened else "Won within the time limit."
-	%LimitLeft.add_theme_color_override("font_color", BAD if result.is_time_up else GOOD)
-	(%Verdict.get_theme_stylebox("panel") as StyleBoxFlat).border_color = BAD if result.is_time_up else GOOD
+	else:
+		var next := progress.region_after(at_stake)
+		%LimitLeft.text = "%s over" % StageResult.clock(result.total() - limit)
+		%VerdictText.text = "Too slow to open %s. Finish within the limit." % next.title.capitalize() if next else "Too slow to win the challenge. Finish within the limit."
+	%LimitLeft.add_theme_color_override("font_color", mood)
+	(%Verdict.get_theme_stylebox("panel") as StyleBoxFlat).border_color = mood
 
 
 func _count(one: String, many: String, number: int) -> String:

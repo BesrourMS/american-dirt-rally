@@ -129,7 +129,9 @@ func shape(size: Vector2i, roads: Array[TrackPath], trail_path: TrackPath, strea
 
 ## Smooth large-scale height of the whole map, estimated from places with a known height.
 func _broad_heights(points: PackedVector3Array) -> Image:
+	@warning_ignore("integer_division")  # Pixels of an image.
 	var broad_columns := columns / COARSE
+	@warning_ignore("integer_division")
 	var broad_rows := rows / COARSE
 	var image := Image.create_empty(broad_columns, broad_rows, false, Image.FORMAT_RF)
 	for r in broad_rows:
@@ -153,6 +155,7 @@ func _broad_heights(points: PackedVector3Array) -> Image:
 ## Godot's cubic enlargement comes out too high along the first half cell of the left and upper
 ## borders. A rise at the border hides that; flat land needs it put right.
 func _repair_border(image: Image) -> void:
+	@warning_ignore("integer_division")  # Whole points of the grid.
 	const WRONG := COARSE / 2
 	for r in rows:
 		for c in WRONG:

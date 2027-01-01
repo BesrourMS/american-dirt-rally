@@ -137,10 +137,10 @@ func _apply() -> void:
 
 func _light_stage(air: Environment) -> void:
 	if not air.has_meta(FULL):  # What the stage itself says. The same air may come back with it.
-		var full := {}
+		var found := {}
 		for part: String in LEFT_OUT[Level.LOW]:
-			full[part] = air.get(part)
-		air.set_meta(FULL, full)
+			found[part] = air.get(part)
+		air.set_meta(FULL, found)
 	var full: Dictionary = air.get_meta(FULL)
 	for part: String in full:
 		air.set(part, full[part] and not part in LEFT_OUT[level])

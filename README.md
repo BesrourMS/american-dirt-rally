@@ -117,10 +117,11 @@ any truck opens the next region.
 - At zero the challenge is lost: the truck is stopped, and nothing is saved. The finish counts only with time left.
 - Backspace, *Restart challenge* and *Try again* start it again from the line with the whole limit. The truck cannot be changed during
   a run.
-- *Start stage* is the same stage without a limit. It counts for the best times, but opens nothing.
+- *Start stage* is the same stage, but the clock does not stop you at the limit. What wins is the time: finish within your truck's limit, penalties
+  included, and the challenge is won all the same. If you are slower, the results say by how much, and the run counts for the best times only.
 
-A won challenge is saved at once in `progress.cfg` in the project's user folder, and losing it later takes nothing away. To start over,
-delete that file.
+A won challenge is saved at once in `progress.cfg` in the project's user folder, and losing it later takes nothing away. When the game starts, it also
+looks at the best times in `records.cfg`: a time within the limit counts as a win. To start over, delete both files.
 
 ### Setting the time limits
 
@@ -153,7 +154,7 @@ the limits leave room for them. Lower the seconds to make a challenge harder.
 - Barriers close the wrong way at the fork. Whoever leaves the course is told so, and has to reset.
 - At each checkpoint the display shows the difference to your best run with the same truck, penalties included.
 - The best time of each truck is saved on this computer in `records.cfg`, in the project's user folder
-  (*Project > Open User Data Folder* in the editor). Delete the file to start over.
+  (*Project > Open User Data Folder* in the editor).
 
 **Free drive** has no clock, and every way is open. In Pine Hollow the road is a 2.4 km circuit; about 100 m after the start the trail
 leaves on the left and meets the road again 420 m later.

@@ -73,13 +73,13 @@ func _draw() -> void:
 	_draw_pin(tip, head, reach + 2.0, Color(INK, 0.95))
 	_draw_pin(tip, head, reach, colour)
 	draw_circle(head, reach - 2.6, colour if is_lit else INK, true, -1.0, true)
-	var sign := INK if is_lit else colour
+	var symbol := INK if is_lit else colour
 	if is_done:
-		draw_polyline(PackedVector2Array([head + Vector2(-4.4, 0.3), head + Vector2(-1.4, 3.4), head + Vector2(4.6, -3.6)]), sign, 2.4, true)
+		draw_polyline(PackedVector2Array([head + Vector2(-4.4, 0.3), head + Vector2(-1.4, 3.4), head + Vector2(4.6, -3.6)]), symbol, 2.4, true)
 	elif is_locked:
-		_draw_padlock(head, sign)
+		_draw_padlock(head, symbol)
 	else:
-		draw_circle(head, 3.4, sign, true, -1.0, true)
+		draw_circle(head, 3.4, symbol, true, -1.0, true)
 	if _ring >= 0.0:
 		draw_arc(head, HEAD + _ring * 46.0, 0.0, TAU, 48, Color(READY.lightened(0.3), 1.0 - _ring), 3.0, true)
 	_draw_name(tip.y + 10.0, colour, is_lit)

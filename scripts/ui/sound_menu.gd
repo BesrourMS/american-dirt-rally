@@ -37,7 +37,7 @@ func _ready() -> void:
 		slider.mouse_entered.connect(slider.grab_focus)
 	for i in samples.size():
 		if samples[i]:
-			_add_player(SoundSettings.BUSES.keys()[i], samples[i])
+			_add_player(SoundSettings.BUSES.keys()[i])
 
 
 func open(sound_settings: SoundSettings) -> void:
@@ -107,7 +107,7 @@ func _name_of(group: String) -> Label:
 	return _groups.get_node(group + "_name")
 
 
-func _add_player(group: String, sample: AudioStream) -> void:
+func _add_player(group: String) -> void:
 	var mixer := AudioStreamPolyphonic.new()
 	mixer.polyphony = 4
 	var player := AudioStreamPlayer.new()

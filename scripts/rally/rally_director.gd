@@ -2,7 +2,7 @@ class_name RallyDirector
 extends Node
 ## Leads the player through a stage: menu, countdown, the timed run, results, or free driving.
 ## A run can be the special challenge of a region: then it has to end before the truck's time
-## limit does.
+## limit does. Any other finished run on the same stage wins the challenge too, if it was as fast.
 ##
 ## Main owns the truck and moves it; this script decides what is allowed when, and tells the
 ## displays, flags and sounds what happens. The rules themselves are in StageRun.
@@ -24,6 +24,9 @@ var progress := RegionProgress.new()
 var run: StageRun
 ## The region whose challenge this run is, or null.
 var challenged: RallyRegion
+## The region whose challenge was still to be won on this stage when the run began, or null. The
+## run can win it, whether it is the challenge or not.
+var at_stake: RallyRegion
 ## The region that the last run opened, or null.
 var opened: RallyRegion
 
@@ -109,6 +112,9 @@ func begin(region: RallyRegion = null) -> void:
 	mode = Mode.COUNTDOWN
 	challenged = region
 	opened = null
+	at_stake = progress.challenge_on(_route.info)
+	if at_stake and progress.is_won(at_stake):
+		at_stake = null
 	_last_tick = LAST_SECONDS + 1
 	var limit := region.challenge.limit_for(truck.specs) if region else 0.0
 	_best = records.best(_route.info, truck.specs.display_name)
@@ -197,11 +203,14 @@ func _on_finished() -> void:
 	mode = Mode.FINISHED
 	_since_finish = 0.0
 	records.submit(_route.info, run.result)
-	if challenged:
-		opened = progress.win(challenged, run.result)
+	# The time decides, not the button that the run was started with.
+	var has_won := challenged != null
+	if at_stake and at_stake.challenge.is_won_by(run.result):
+		has_won = true
+		opened = progress.win(at_stake, run.result)
 	_marks.show_run(run.next_gate, run.progress)
-	_hud.show_finish(challenged != null)
-	_sounds.sound(_sounds.won if challenged else _sounds.finish)
+	_hud.show_finish(has_won)
+	_sounds.sound(_sounds.won if has_won else _sounds.finish)
 	_apply_mode()
 
 

@@ -60,8 +60,8 @@ func _draw() -> void:
 		if gate.is_finish:
 			for row in 4:
 				for column in 2:
-					var colour := UiColours.TEXT if (row + column) % 2 == 0 else UiColours.INK
-					draw_rect(Rect2(x - 2.0 + column * 4.0, middle - 8.0 + row * 4.0, 4.0, 4.0), colour)
+					var square := UiColours.TEXT if (row + column) % 2 == 0 else UiColours.INK
+					draw_rect(Rect2(x - 2.0 + column * 4.0, middle - 8.0 + row * 4.0, 4.0, 4.0), square)
 			continue
 		var colour := UiColours.TEXT
 		if _rally.run and i < _shown_gate:

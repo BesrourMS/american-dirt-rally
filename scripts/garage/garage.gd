@@ -207,9 +207,9 @@ func _show_stats(specs: VehicleSpecs, mine: VehicleSpecs) -> void:
 	%Legend.visible = specs != mine
 	%Legend.text = "White marks: %s, your truck" % mine.display_name
 	var bars := { "Power": _power_of, "Speed": _speed_of, "Sprint": _sprint_of, "Handling": _handling_of, "OffRoad": _off_road_of }
-	for name: String in bars:
-		var share: Callable = bars[name]
-		(get_node("%%%sBar" % name) as StatBar).show_value(share.call(specs), share.call(mine) if specs != mine else -1.0)
+	for stat: String in bars:
+		var share: Callable = bars[stat]
+		(get_node("%%%sBar" % stat) as StatBar).show_value(share.call(specs), share.call(mine) if specs != mine else -1.0)
 
 
 func _power_of(specs: VehicleSpecs) -> float: return specs.engine_power / STRONGEST
@@ -222,11 +222,11 @@ func _off_road_of(specs: VehicleSpecs) -> float: return specs.off_road()
 ## Three lamps, like the ones on the dashboard: 4x4 and the two differential locks.
 func _show_drive(specs: VehicleSpecs) -> void:
 	var has := { "FourWheel": specs.has_four_wheel_drive, "RearLock": specs.has_rear_lock, "FrontLock": specs.has_front_lock }
-	for name: String in has:
-		var lamp := get_node("%" + name) as Control
-		lamp.modulate = Color.WHITE if has[name] else Color(1.0, 1.0, 1.0, 0.30)
-		(lamp.get_node("Line/State") as Label).text = "YES" if has[name] else "NO"
-		(lamp.get_node("Line/State") as Label).add_theme_color_override("font_color", LIT if has[name] else UiColours.MUTED)
+	for part: String in has:
+		var lamp := get_node("%" + part) as Control
+		lamp.modulate = Color.WHITE if has[part] else Color(1.0, 1.0, 1.0, 0.30)
+		(lamp.get_node("Line/State") as Label).text = "YES" if has[part] else "NO"
+		(lamp.get_node("Line/State") as Label).add_theme_color_override("font_color", LIT if has[part] else UiColours.MUTED)
 
 
 ## What this truck has to do, and has done, on the stage that comes next.
@@ -253,4 +253,5 @@ func _take() -> void:
 
 
 static func _thousands(number: int) -> String:
+	@warning_ignore("integer_division")  # What stands before the comma.
 	return "%d,%03d" % [number / 1000, number % 1000] if number >= 1000 else str(number)

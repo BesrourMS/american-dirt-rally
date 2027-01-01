@@ -47,6 +47,7 @@ func build(terrain: StageTerrain, material: Material, rest: Callable) -> void:
 		await rest.call()
 	var blocks := {}
 	for cell: int in _tiles:
+		@warning_ignore("integer_division")  # Whole columns, rows and blocks.
 		var block := Vector2i(cell % terrain.columns, cell / terrain.columns) / StageTerrain.CHUNK
 		if not blocks.has(block):
 			blocks[block] = []
@@ -125,6 +126,7 @@ func soup_at(x: float, z: float) -> float:
 
 ## First point of a terrain cell in the fine grid.
 func _corner(cell: int) -> Vector2i:
+	@warning_ignore("integer_division")  # The whole row that the cell is in.
 	return (Vector2i(cell % _terrain.columns, cell / _terrain.columns) - _first) * PER_CELL
 
 
@@ -193,6 +195,7 @@ func press(point: Vector3, depth: float) -> void:
 	_packed[i] = depth
 	if depth < _sunk[i] + 0.01:
 		return  # Not enough to see.
+	@warning_ignore("integer_division")  # The whole row that the point is in.
 	var middle := Vector2i(i % _width, i / _width)
 	var has_moved := false
 	for r in range(middle.y - 3, middle.y + 4):
@@ -222,6 +225,7 @@ func level_tracks() -> void:
 	for i: int in _marked:
 		_sunk[i] = 0.0
 	for i: int in _marked:
+		@warning_ignore("integer_division")  # Again the row.
 		_redraw(i % _width, i / _width)
 	_marked.clear()
 
@@ -249,7 +253,9 @@ func _redraw(c: int, r: int) -> void:
 	var packed := _normal(c, r).octahedron_encode()
 	slope.encode_u16(0, clampi(roundi(packed.x * 65535.0), 0, 65535))
 	slope.encode_u16(2, clampi(roundi(packed.y * 65535.0), 0, 65535))
+	@warning_ignore("integer_division")  # Whole terrain cells, here and below.
 	for cell_r in range((r - 1) / PER_CELL if r > 0 else 0, r / PER_CELL + 1):
+		@warning_ignore("integer_division")
 		for cell_c in range((c - 1) / PER_CELL if c > 0 else 0, c / PER_CELL + 1):
 			var tile: Tile = _tiles.get((_first.y + cell_r) * _terrain.columns + _first.x + cell_c)
 			if tile:

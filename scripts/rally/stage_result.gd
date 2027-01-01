@@ -32,6 +32,7 @@ func time_left() -> float:
 ## "3:07.45".
 static func clock(seconds: float) -> String:
 	var shown := _hundredths(seconds)
+	@warning_ignore("integer_division")  # Full minutes, and the full seconds that are left.
 	return "%d:%02d.%02d" % [shown / 6000, shown / 100 % 60, shown % 100]
 
 
@@ -42,7 +43,9 @@ static func difference(time: float, other: float) -> String:
 	var sign_ := "-" if between < 0 else "+"
 	between = absi(between)
 	if between >= 6000:
+		@warning_ignore("integer_division")  # As in `clock`.
 		return "%s%d:%02d.%02d" % [sign_, between / 6000, between / 100 % 60, between % 100]
+	@warning_ignore("integer_division")
 	return "%s%d.%02d" % [sign_, between / 100, between % 100]
 
 
