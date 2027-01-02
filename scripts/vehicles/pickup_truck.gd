@@ -103,33 +103,45 @@ func _physics_process(delta: float) -> void:
 
 ## Dust, flying dirt, spray, tyre marks and lamps.
 func _show_effort() -> void:
-	var speed := linear_velocity.length()
 	for wheel in _wheels:
-		var dust := 0.0
-		var clods := 0.0
-		var splash := 0.0
-		var mark := 0.0
-		if wheel.on_ground:
-			var is_wet := wheel.water > 0.03
-			# The rear tyres trail dust at speed; any tyre that slips throws up more.
-			var rolling := 0.0 if wheel.is_front else clampf((speed - 4.0) / 22.0, 0.0, 1.0) * 0.8
-			dust = clampf(rolling + (wheel.scrub - 1.5) / 8.0, rolling, 1.0) * wheel.ground.dust
-			# When slow, the cloud would pile up and hide the truck from the player.
-			dust *= lerpf(0.25, 1.0, clampf((speed - 3.0) / 15.0, 0.0, 1.0)) * (0.5 if wheel.is_front else 1.0)
-			clods = clampf((wheel.scrub - 2.5) / 7.0, 0.0, 1.0)
-			clods = maxf(clods, wheel.ground.splatter * clampf((speed - 2.0) / 9.0, 0.0, 0.8))
-			mark = clampf((wheel.scrub - 2.0) / 6.0, 0.0, 1.0)
-			mark = maxf(mark, clampf(wheel.sink * 5.0, 0.0, 0.6))
-			if is_wet:
-				var churning := maxf(absf(wheel.ground_speed), absf(wheel.tread_speed))
-				splash = clampf(churning / 9.0, 0.0, 1.0) * clampf(wheel.water / 0.2, 0.2, 1.0)
-				dust = 0.0
-				clods = 0.0
-				mark = 0.0
-		wheel.dust.show_effort(wheel.contact, wheel.ground, dust, clods, splash, wheel.water)
-		_skid_marks.mark(wheel, wheel.contact - wheel.normal * wheel.sink, wheel.normal, mark)
+		var effort := tyre_effort(wheel)
+		wheel.dust.show_effort(wheel.contact, wheel.ground, effort.x, effort.y, effort.z, wheel.water)
+		_skid_marks.mark(wheel, wheel.contact - wheel.normal * wheel.sink, wheel.normal, effort.w)
+	_show_lamps()
+
+
+func _show_lamps() -> void:
 	brake_lamp.emission_energy_multiplier = 3.0 if brake > 0.0 or handbrake else 0.2
 	reverse_lamp.emission_energy_multiplier = 1.8 if gear < 0 else 0.0
+
+
+## What a tyre does to the ground, from 0 to 1 each: x = dust, y = flying lumps, z = spray, w = the
+## mark it leaves.
+func tyre_effort(wheel: TruckWheel) -> Vector4:
+	if not wheel.on_ground:
+		return Vector4.ZERO
+	if wheel.water > 0.03:
+		var churning := maxf(absf(wheel.ground_speed), absf(wheel.tread_speed))
+		return Vector4(0.0, 0.0, clampf(churning / 9.0, 0.0, 1.0) * clampf(wheel.water / 0.2, 0.2, 1.0), 0.0)
+	var speed := linear_velocity.length()
+	# The rear tyres trail dust at speed; any tyre that slips throws up more.
+	var rolling := 0.0 if wheel.is_front else clampf((speed - 4.0) / 22.0, 0.0, 1.0) * 0.8
+	var dust := clampf(rolling + (wheel.scrub - 1.5) / 8.0, rolling, 1.0) * wheel.ground.dust
+	# When slow, the cloud would pile up and hide the truck from the player.
+	dust *= lerpf(0.25, 1.0, clampf((speed - 3.0) / 15.0, 0.0, 1.0)) * (0.5 if wheel.is_front else 1.0)
+	var clods := clampf((wheel.scrub - 2.5) / 7.0, 0.0, 1.0)
+	clods = maxf(clods, wheel.ground.splatter * clampf((speed - 2.0) / 9.0, 0.0, 0.8))
+	var mark := clampf((wheel.scrub - 2.0) / 6.0, 0.0, 1.0)
+	return Vector4(dust, clods, 0.0, maxf(mark, clampf(wheel.sink * 5.0, 0.0, 0.6)))
+
+
+## For a truck that only plays back a TruckTake: shows its wheels, its axle and its lamps as its
+## values say now.
+func show_state() -> void:
+	for wheel in _wheels:
+		_update_wheel_mesh(wheel, 0.0)
+	_pose_rear_axle()
+	_show_lamps()
 
 
 ## Speed along the truck's nose in m/s. Negative when reversing.

@@ -9,7 +9,12 @@ extends Node3D
 const FENCE_BAY := 3.0
 const FENCE_GAP := 3.8  ## Metres between the road's edge and the fence.
 const DETAIL_SQUARE := 38.0  ## Size of the squares in which full plants stand, close to the camera.
+const DETAIL_SQUARE_ON_PHONE := 22.0  ## More groups, but fewer plants that are drawn for nothing.
 const TAKEN_CELL := 2.0  ## Size of the squares used to keep props from overlapping.
+
+## Less than 1 draws the full plants only closer by, and their pictures from there on. Set by
+## PictureQuality for phones, before a stage is loaded.
+static var detail_share := 1.0
 
 @export var plants: Array[PlantKind] = []
 @export var prop_material: Material
@@ -112,6 +117,7 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 	var square := 76.0 if kind.view_distance == 0.0 else clampf(kind.view_distance * 0.6, 40.0, 76.0)
 	var squares := {}
 	var details := {}  # The same plants in smaller squares: the full ones, only drawn up close.
+	var detail_square := DETAIL_SQUARE if detail_share >= 1.0 else DETAIL_SQUARE_ON_PHONE
 	var trunks: Array[Transform3D] = []
 	var first := Vector2i.ZERO
 	var last := Vector2i(Vector2(_stage.size) / kind.spacing)
@@ -153,7 +159,7 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 			squares[key][0].append(place)
 			squares[key][1].append(kind.tint_a.lerp(kind.tint_b, rng.randf()))
 			if kind.far_mesh:
-				var detail_key := Vector2i(floori(x / DETAIL_SQUARE), floori(z / DETAIL_SQUARE))
+				var detail_key := Vector2i(floori(x / detail_square), floori(z / detail_square))
 				if not details.has(detail_key):
 					details[detail_key] = [[], []]
 				details[detail_key][0].append(place)
@@ -162,19 +168,22 @@ func _scatter_plants(kind: PlantKind, seed_value: int, rest: Callable) -> void:
 				trunks.append(Transform3D(Basis.IDENTITY, spot + Vector3.UP * 2.0))
 				trees.append(spot)
 
+	var detail_distance := kind.detail_distance * detail_share
 	var shadows := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind.casts_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for key: Vector2i in squares:
 		var group := _add_instances(kind.far_mesh if kind.far_mesh else kind.mesh, squares[key][0], kind.material, squares[key][1])
 		group.cast_shadow = shadows
 		group.visibility_range_end = kind.view_distance
 		if kind.far_mesh and not kind.keeps_far_mesh:
-			group.set_instance_shader_parameter(&"far_from", kind.detail_distance)
+			group.set_instance_shader_parameter(&"far_from", detail_distance)
 	for key: Vector2i in details:
 		var detail := _add_instances(kind.mesh, details[key][0], kind.material, details[key][1])
-		detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if kind.keeps_far_mesh else shadows
+		# With the Mobile renderer the picture casts the shadow, near or far: a full tree is a thousand times the work.
+		var has_shadow := not kind.keeps_far_mesh and RenderingServer.get_current_rendering_method() != "mobile"
+		detail.cast_shadow = shadows if has_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# The shader swaps plant by plant, at `detail_distance`. A square is left out once it is all beyond that.
-		detail.visibility_range_end = kind.detail_distance + DETAIL_SQUARE * 0.75 + 10.0
-		detail.set_instance_shader_parameter(&"near_until", kind.detail_distance)
+		detail.visibility_range_end = detail_distance + detail_square * 0.75 + 10.0
+		detail.set_instance_shader_parameter(&"near_until", detail_distance)
 	if not trunks.is_empty():
 		var trunk := CylinderShape3D.new()
 		trunk.radius = kind.trunk_radius

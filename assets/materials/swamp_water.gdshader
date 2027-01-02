@@ -20,7 +20,13 @@ uniform float sky_energy = 3.0;
 uniform vec3 sun_way = vec3(0.5, 0.5, 0.5);
 uniform vec3 sun_colour : source_color = vec3(1.0, 0.85, 0.65);
 
+#if CURRENT_RENDERER == RENDERER_MOBILE
+const int STEPS = 9; // Longer ones, for phones.
+const float STRIDE = 1.95;
+#else
 const int STEPS = 16;
+const float STRIDE = 1.48;
+#endif
 const float LONGEST = 160.0; // Metres a ray is followed.
 const float SKY = 4000.0; // What is farther away than this is the sky.
 
@@ -103,7 +109,7 @@ void fragment() {
 			hidden = uv; // Something nearer stands in the way of what would be mirrored here.
 		}
 		before = reach;
-		reach *= 1.48;
+		reach *= STRIDE;
 	}
 	if (found.x < 0.0) {
 		found = hidden;

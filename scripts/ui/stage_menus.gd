@@ -55,7 +55,25 @@ func _ready() -> void:
 	for button: Button in [%PauseMenuButton, %ResultsMenuButton]:
 		button.pressed.connect(menu_picked.emit)
 	%PauseQuit.pressed.connect(quit_picked.emit)
+	if TouchScreen.is_used:
+		_arrange_for_fingers()
 	close()
+
+
+## Larger buttons, two in a row. The best times move over to the truck, where there is room.
+func _arrange_for_fingers() -> void:
+	(_start.get_theme_stylebox("panel") as StyleBox).content_margin_left += TouchScreen.side_margin(get_window())
+	TouchScreen.move_in_from_right(_truck_card)
+	for panel: Control in [_start, _pause, _results, _truck_card]:
+		TouchScreen.grow_buttons(panel)
+	TouchScreen.put_side_by_side([%StartButton, %FreeButton] as Array[Button])
+	TouchScreen.put_side_by_side([%GarageButton, %StageMapButton] as Array[Button])
+	TouchScreen.put_side_by_side([%ResultsMenuButton, %AgainButton, _map_button] as Array[Button])
+	TouchScreen.hide_quit(%PauseQuit)
+	var card: Control = _truck_card.get_node("Rows")
+	for part: Control in [%StartRecords, _start.get_node("Rows/RecordsTitle")]:
+		part.reparent(card, false)
+		card.move_child(part, 0)
 
 
 func close() -> void:
@@ -80,7 +98,7 @@ func open_start(info: StageInfo, records: StageRecords, truck: VehicleSpecs, tru
 		lines.append("%s   %s" % [StageResult.clock(best.total()) if best else "-:--.--", truck_name])
 	%StartRecords.text = "\n".join(lines)
 	var was_open := _start.visible
-	%GarageButton.text = "GARAGE:  %s" % truck.display_name.to_upper()
+	%GarageButton.text = "GARAGE" if TouchScreen.is_used else "GARAGE:  %s" % truck.display_name.to_upper()
 	var is_open_task := _show_challenge(truck, region, progress)
 	_show_truck(truck)
 	if was_open:

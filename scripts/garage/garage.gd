@@ -28,6 +28,7 @@ var _stage: StageInfo
 var _region: RallyRegion
 var _records: StageRecords
 var _cards: Array[Button] = []
+var _shown_in_frame := -1  ## When that truck came.
 var _was_shown := false  ## Whether a card was on the turntable already when it was pressed.
 var _is_leaving := false
 var _press := Vector2.INF
@@ -66,7 +67,9 @@ func _ready() -> void:
 	for i in _trucks.size():
 		_add_card(i)
 	_join_focus()
-	%Hint.text = "Drag, or %s %s %s %s: turn     Wheel, or %s %s: nearer     Left Right: next truck" % [KeyNames.printed(KEY_A), KeyNames.printed(KEY_D), KeyNames.printed(KEY_W), KeyNames.printed(KEY_S), KeyNames.printed(KEY_Q), KeyNames.printed(KEY_E)]
+	%Hint.text = "Drag: turn     Two fingers: nearer" if TouchScreen.is_used else "Drag, or %s %s %s %s: turn     Wheel, or %s %s: nearer     Left Right: next truck" % [KeyNames.printed(KEY_A), KeyNames.printed(KEY_D), KeyNames.printed(KEY_W), KeyNames.printed(KEY_S), KeyNames.printed(KEY_Q), KeyNames.printed(KEY_E)]
+	if TouchScreen.is_used:
+		_arrange_for_fingers()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_fit()
 	if _trucks.is_empty():
@@ -75,6 +78,18 @@ func _ready() -> void:
 	_workshop.look_from(&"front")
 	_cards[_current].grab_focus()
 	PanelMotion.enter(_panel, Vector2(1.0, 0.5))
+
+
+## Larger buttons, and only what helps to choose.
+func _arrange_for_fingers() -> void:
+	TouchScreen.move_in_from_right(_panel)
+	for part: Control in [_strip, _views, $Root/Title, %Hint]:
+		TouchScreen.keep_clear(part, true, part == _strip)
+	TouchScreen.grow_buttons(_panel)
+	TouchScreen.grow_buttons(_views, 42.0)
+	_views.position.y -= 12.0
+	%Description.hide()
+	(_panel.get_node("Rows/Facts") as Control).hide()
 
 
 func _exit_tree() -> void:
@@ -162,8 +177,9 @@ func _join_focus() -> void:
 
 ## The first click on a card puts the truck on the turntable, the next one takes it.
 func _on_card_input(event: InputEvent, index: int) -> void:
+	# The same click has already given the card the focus, and with it shown the truck.
 	if event.is_pressed() and not event.is_echo():
-		_was_shown = index == _shown
+		_was_shown = index == _shown and _shown_in_frame != Engine.get_process_frames()
 
 
 func _on_card_pressed(index: int) -> void:
@@ -177,6 +193,7 @@ func _show_truck(index: int) -> void:
 	if index == _shown or _is_leaving:
 		return
 	_shown = index
+	_shown_in_frame = Engine.get_process_frames()
 	_workshop.show_truck(_scenes[index])
 	_workshop.look_from(&"front")
 	var specs := _trucks[index]

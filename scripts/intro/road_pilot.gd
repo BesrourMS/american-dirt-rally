@@ -1,19 +1,24 @@
 class_name RoadPilot
 extends TruckDriver
-## Follows a road by itself and keeps a speed. The trucks of the intro are driven by it.
+## Follows a road by itself and keeps a speed. It drives the trucks when tools/make_film_sets.gd
+## records the takes of the intro.
 
 const LOOK_AHEAD := 5.0  ## Metres, and as many again per m/s below.
 const LOOK_AHEAD_TIME := 0.42
 const SLACK := 1.5  ## m/s above the wanted speed before it brakes.
-const SLIDE_ANGLE := 0.75  ## Between the truck and the road when it has slid to a stop, radians.
 
 var speed := 0.0  ## Wanted speed, m/s. 0 stops the truck.
 ## Metres to the right of the middle of the road.
 var side := 0.0
 ## Where on the road the truck is, metres. Reads true from the first step on.
 var offset := 0.0
-## Stops the truck across the road instead of along it.
-var is_sliding := false
+## How far the truck should slide, as the angle between its nose and the road in radians: more than
+## 0 when the nose points left. 0 = it drives straight.
+var slide := 0.0
+## The least that it presses the pedal, from 0 to 1, whatever the speed.
+var least_throttle := 0.0
+## Pulls the handbrake.
+var is_locking := false
 
 var _road: TrackPath
 
@@ -33,12 +38,13 @@ func drive(truck: PickupTruck) -> void:
 	var turn := atan2(-way.x, -way.z) + (truck.slide_angle() * 0.5 if pace > 5.0 else 0.0)
 	wheel = clampf(turn * 3.0, -1.0, 1.0)
 	accelerator = clampf((speed - pace) * 0.6 + 0.25, 0.0, 1.0) if speed > 0.0 else 0.0
-	brake = clampf((pace - speed) * 0.25, 0.0, 1.0) if pace > speed + SLACK else 0.0
-	handbrake = is_sliding
-	if is_sliding:
+	accelerator = maxf(accelerator, least_throttle)
+	brake = clampf((pace - speed) * 0.25, 0.0, 1.0) if pace > speed + SLACK and least_throttle == 0.0 else 0.0
+	handbrake = is_locking
+	if slide != 0.0:
 		var along := truck.global_basis.inverse() * (_road.point(offset + 1.0) - _road.point(offset - 1.0))
 		var turned := atan2(along.x, -along.z)  # Positive when the nose points left of the road.
-		wheel = clampf((SLIDE_ANGLE - turned) * 2.5 - truck.angular_velocity.y * 0.9, -1.0, 1.0)
-		brake = 0.6
-	elif speed == 0.0:
+		wheel = clampf((slide - turned) * 2.5 - truck.angular_velocity.y * 0.9, -1.0, 1.0)
+		brake = 0.6 if speed == 0.0 else 0.0
+	elif speed == 0.0 and least_throttle == 0.0:
 		brake = 0.9 if pace > 0.3 else 0.0

@@ -21,10 +21,24 @@ var _is_driving := false
 
 
 func _ready() -> void:
+	if TouchScreen.is_used:
+		_make_room_for_thumbs()
 	var file := ConfigFile.new()
 	if file.load(FILE) == OK:
 		mode = clampi(file.get_value("map", "mode", Mode.FOLLOW), Mode.FOLLOW, Mode.OFF) as Mode
 	_apply()
+
+
+func plate() -> Control:
+	return _plate
+
+
+## On a phone it stands below the clock, and is smaller. The left thumb needs its corner.
+func _make_room_for_thumbs() -> void:
+	TouchScreen.keep_clear(_plate.get_parent())
+	_plate.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_plate.position = Vector2(30.0, 214.0)
+	_plate.scale = Vector2.ONE * 0.74
 
 
 func setup(stage: RallyStage, rally: RallyDirector) -> void:

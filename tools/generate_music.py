@@ -3,9 +3,10 @@
 
     python3 tools/generate_music.py
 
-Two pieces, both in E minor. "Dirt Road Riff" opens the game: a distorted guitar alone, then the band, a slide guitar, and one
-last chord that lands with the title. "Tailgate" runs behind the map and the menus: a picked acoustic guitar, bass, brushes and
-now and then the slide. It is built on a circle, so it repeats without a seam.
+Two pieces, both in E minor. "First Light" is the music of the film that opens the game: strings and a slide guitar over a
+valley, a pulse in the dark, the band, a second of silence, and one last chord that lands with the title. "Tailgate" runs behind
+the map and the menus: a picked acoustic guitar, bass, brushes and now and then the slide. It is built on a circle, so it
+repeats without a seam.
 """
 import math
 import subprocess
@@ -183,56 +184,192 @@ def press(name, y, loudness, is_loop):
 
 
 # ------------------------------------------------------------------ pieces
-def dirt_road_riff():
-    """120 beats a minute. Eight bars of two seconds; the title lands on the seventh."""
-    rng, beat, tape = np.random.default_rng(301), 0.5, Tape(17.2)
-    #      eighths of two bars: (chord, muted?) or None to let it ring
+def pad(rng, notes, length, bright=(0.2, 1.0), swell=2.0, leave=1.0):
+    """Many bowed strings that hold a chord. `bright` = how open they sound at first and at last."""
+    t = seconds(length)
+    y = np.zeros((len(t), 2))
+    for note in notes:
+        for side in (0, 1):
+            for _ in range(3):
+                f = hz(note) * 2 ** (rng.normal(0, 7) / 1200)
+                wobble = 0.004 * np.sin(2 * np.pi * rng.uniform(4.2, 5.6) * t + rng.uniform(0, 6)) * np.minimum(t / 2, 1)
+                turn = np.cumsum(f * (1 + wobble)) / RATE + rng.random()
+                for h in range(1, 15):
+                    if f * h > 9000:
+                        break
+                    open_ = np.interp(t, (0, length), bright)
+                    y[:, side] += np.sin(2 * np.pi * h * turn) / h * np.exp(-h * f / (300 + 2600 * open_)) / math.sqrt(len(notes))
+    env = np.minimum(t / swell, 1) ** 1.5 * np.clip((length - t) / leave, 0, 1)
+    return y * env[:, None] * 0.2
+
+
+def deep(length, pitch=32, drop=10, decay=0.9):
+    """A blow that is felt more than heard."""
+    t = seconds(length)
+    return np.sin(2 * np.pi * (pitch * t + drop * (1 - np.exp(-t / 0.11)))) * np.exp(-t / decay) * np.minimum(t / 0.004, 1)
+
+
+def war_drum(rng, hard=1.0):
+    t = seconds(1.3)
+    skin = np.sin(2 * np.pi * (58 * t + 2.6 * (1 - np.exp(-t / 0.035)))) * np.exp(-t / 0.30) + 0.35 * np.sin(2 * np.pi * 91 * t) * np.exp(-t / 0.16)
+    return skin + 0.30 * hard * noise(rng, 1.3, 120, 1400, 0.05)[: len(t)] + 0.10 * hard * noise(rng, 1.3, 1500, 5200, 0.012)[: len(t)]
+
+
+def rise(rng, length, top=7000):
+    """Air that is drawn in, faster and faster, until it stops."""
+    t = seconds(length)
+    share = t / length
+    x = rng.normal(0, 1, len(t))
+    y = np.zeros(len(t))
+    edges = np.linspace(0, len(t), 25).astype(int)
+    state = np.zeros(4)
+    for a, b in zip(edges, edges[1:]):  # A filter that opens in steps too small to hear.
+        c = 180 * (top / 180) ** ((a + b) / 2 / len(t))
+        part, state = sg.lfilter(*sg.butter(2, (c * 0.6, min(c * 1.5, 16000)), "band", fs=RATE), x[a:b], zi=state)
+        y[a:b] = part
+    return y * share ** 2.4
+
+
+def backwards(y):
+    return y[::-1]
+
+
+def first_light():
+    """The film of the intro: 120 beats a minute, a beat every half second, like its cuts. Strings and a slide guitar over the
+    valley, a pulse in the dark barn, the band when the truck breaks loose, wide chords for the states, one second of silence, and
+    the title. When a shot in Intro.tscn gets another length, the seconds below have to follow."""
+    rng, beat, tape = np.random.default_rng(401), 0.5, Tape(47.5)
+    wide = lambda y, at, gain: tape.y.__setitem__(slice(int(at * RATE), int(at * RATE) + len(y)), tape.y[int(at * RATE):int(at * RATE) + len(y)] + y[: len(tape.y) - int(at * RATE)] * gain)
+
+    def chord(note, at, length, gain=0.34, hand=0.0):
+        for side in (-0.78, 0.78):
+            tape.put(power_chord(rng, note, length, hand), at + rng.uniform(0, 0.005), gain, side)
+
+    def crash(at, gain=0.30, ring=1.1):
+        tape.put(cymbal(rng, 3.2, ring), at, gain, rng.choice((-0.45, 0.45)))
+
+    # 0 to 8: the valley. E, and far above it a fifth, then the sun comes over the ridge in G and A.
+    wide(pad(rng, (-12, 0, 7), 8.4, (0.05, 0.9), 2.6, 0.5), 0.0, 0.50)
+    wide(pad(rng, (12, 19), 6.2, (0.3, 1.3), 2.4, 0.5), 2.0, 0.48)
+    wide(pad(rng, (15, 22, 27), 2.6, (0.5, 1.8), 0.8, 0.35), 4.0, 0.52)
+    wide(pad(rng, (17, 24, 29, 36), 2.2, (0.8, 2.6), 0.7, 0.30), 6.0, 0.66)
+    tape.put(slide(rng, [(0.0, 24, 0.0), (0.1, 24, 0.7), (0.9, 27, 0.8), (1.5, 31, 1.0), (2.6, 29, 0.8), (3.0, 31, 0.9), (3.5, 34, 1.0), (4.0, 36, 1.0), (5.0, 36, 0.5), (5.9, 36, 0.0)], 1.5), 2.0, 0.24, 0.1)
+    for at, note in ((1.0, 12), (1.5, 19), (2.0, 24), (3.0, 12), (3.5, 19), (4.0, 27), (4.75, 15), (5.25, 22), (6.0, 29), (6.5, 24), (7.0, 29), (7.25, 36)):
+        tape.put(acoustic(rng, note, 2.6, 0.75), at, 0.42, rng.uniform(-0.4, 0.4))
+    for at, hard in ((4.0, .5), (5.0, .5), (6.0, .7), (6.5, .7), (7.0, .9), (7.25, .9), (7.5, 1), (7.75, 1)):
+        tape.put(war_drum(rng, hard), at, 0.30 + 0.25 * hard, 0.0)
+    tape.put(rise(rng, 2.5, 5200), 5.5, 0.55)
+    tape.put(deep(3.0, 30, 12), 8.0, 0.95)
+    tape.put(war_drum(rng, 1.3), 8.0, 0.9)
+
+    # 8 to 18: the barn. Only a pulse, which grows once the engine runs (13.0).
+    wide(pad(rng, (-12, -5), 10.2, (0.02, 0.6), 1.2, 0.3), 8.0, 0.55)
+    for k in range(40):
+        at = 8.0 + k * beat / 2
+        grown = np.interp(at, (8, 13, 13.1, 18), (0.10, 0.16, 0.26, 0.44))
+        if at >= 9.0 and at < 17.5:
+            tape.put(bass(rng, 0 if k % 16 < 12 else 3, beat / 2), at, grown * 1.25)
+            tape.put(rim(rng), at, grown * (0.35 if k % 2 else 0.18), 0.4 if k % 4 else -0.4)
+        if at >= 13.0 and at < 17.5:
+            chord((0, 0, 0, 0, 0, 0, 3, 5)[k % 8], at, beat / 2 + 0.03, 0.10 + grown * 0.30, 1.0)
+    for at in (10.0, 11.5, 14.0, 15.5):  # Every cut in the dark.
+        tape.put(war_drum(rng, 0.8), at, 0.62)
+        tape.put(deep(1.6, 36, 6, 0.4), at, 0.42)
+    for at, hard in ((13.0, 1.0), (14.75, .6), (15.0, .7), (16.0, .7), (16.25, .7), (16.5, .9), (17.0, 1), (17.25, 1)):
+        tape.put(war_drum(rng, hard), at, 0.45 + 0.2 * hard)
+    tape.put(slide(rng, [(0.0, 12, 0.0), (1.2, 12, 0.5), (2.0, 15, 0.7), (3.0, 24, 1.0), (3.5, 24, 1.0), (3.55, 24, 0.0)], 5.0), 14.0, 0.15, -0.2)
+    tape.put(rise(rng, 3.4, 8200), 14.1, 0.85)
+    for k in range(6):
+        tape.put(snare(rng), 17.0 + k * beat / 6, 0.14 + 0.05 * k)
+
+    # 18 to 28: the band.
     riff = [(0, 0), None, (0, 1), (0, 1), (3, 0), None, (5, 0), None, (0, 0), None, (0, 1), (0, 1), (10, 0), None, (5, 0), (3, 0)]
-    for side in (-0.75, 0.75):  # Two guitars, one in each ear, never quite the same.
-        for bar in range(0, 6, 2):
-            for i, stroke in enumerate(riff):
-                if stroke is None:
+
+    def play(from_, until, gain=0.34):
+        for bar in range(int((until - from_) / 2) + 1):
+            for i in range(8):
+                at = from_ + bar * 2 + i * beat / 2
+                stroke = riff[(bar % 2) * 8 + i]
+                if stroke is None or at >= until - 0.01:
                     continue
                 rings = 1
-                while i + rings < len(riff) and riff[i + rings] is None:
+                while i + rings < 8 and riff[(bar % 2) * 8 + i + rings] is None:
                     rings += 1
-                note, hand = stroke
-                at = bar * 4 * beat + i * beat / 2 + rng.uniform(-0.004, 0.004)
-                tape.put(power_chord(rng, note, rings * beat / 2 + 0.03, float(hand)), max(at, 0), 0.34, side)
-        tape.put(power_chord(rng, 0, 4.6), 12.0, 0.46, side)
-    for bar in range(2, 6):
-        for i, note in enumerate((0, 0, 0, 0, 3, 3, 5, 5) if bar % 2 == 0 else (0, 0, 0, 0, 10, 10, 5, 3)):
-            tape.put(bass(rng, note, beat / 2 + 0.02), (bar * 4 + i * 0.5) * beat, 0.52)
-    tape.put(bass(rng, 0, 4.2), 12.0, 0.8)
-    for bar in range(6):
-        at = bar * 4 * beat
-        if bar < 2:
-            for k in (0, 2) if bar else (0,):
-                tape.put(kick(rng), at + k * beat, 0.85)
-            if bar == 1:  # a fill that calls the band in
-                for k, (note, pan) in enumerate(((150, -.4), (150, -.4), (120, 0), (120, 0), (92, .4), (78, .5))):
-                    tape.put(tom(rng, note), at + 2.5 * beat + k * beat / 4, 0.55 + 0.06 * k, pan)
-            continue
-        for k in (0, 1.5, 2, 3.5) if bar % 2 else (0, 1.5, 2.5):
-            tape.put(kick(rng), at + k * beat, 0.95)
-        for k in (1, 3):
-            tape.put(snare(rng), at + k * beat, 0.55)
-        for k in range(8):
-            tape.put(hat(rng, k == 7), at + k * beat / 2, 0.20 if k % 2 else 0.28, 0.35)
-        if bar in (2, 4):
-            tape.put(cymbal(rng, 2.4, 0.7), at, 0.22, -0.4)
-    for k in range(8):  # drum roll into the last chord
-        tape.put(snare(rng), 11.0 + k * beat / 4, 0.22 + 0.05 * k)
-    lead = slide(rng, [(0.0, 24, 0.0), (0.05, 24, 0.9), (0.75, 27, 0.9), (1.0, 29, 1.0), (1.75, 31, 1.0), (2.5, 29, 0.8), (2.75, 27, 0.8), (3.0, 34, 1.0), (3.5, 36, 1.0), (4.0, 36, 1.0), (6.4, 36, 0.35), (7.4, 36, 0.0)])
-    tape.put(lead, 8.0, 0.30, 0.1)
-    # The title: everything at once, and a blow that is felt more than heard.
-    tape.put(cymbal(rng, 4.6, 1.5), 12.0, 0.42, -0.3)
-    tape.put(cymbal(rng, 4.6, 1.2), 12.0, 0.34, 0.4)
+                chord(stroke[0], at, min(rings * beat / 2 + 0.03, until - at), gain, float(stroke[1]))
+
+    def drive(from_, until, notes, loud=1.0):
+        """Bass and drums, in eighths. `notes` = one for every beat."""
+        for k in range(int(round((until - from_) / (beat / 2)))):
+            at, step = from_ + k * beat / 2, k % 8
+            tape.put(bass(rng, notes[(k // 2) % len(notes)], beat / 2 + 0.02), at, 0.54 * loud)
+            if step in (0, 3, 4, 7):
+                tape.put(kick(rng), at, 0.95 * loud)
+            if step in (2, 6):
+                tape.put(snare(rng), at, 0.56 * loud)
+            tape.put(hat(rng, step == 7), at, (0.28 if k % 2 == 0 else 0.20) * loud, 0.35)
+
+    def fill(at, hits=6):
+        for k, (note, pan) in enumerate(((150, -.4), (150, -.4), (120, 0), (120, 0), (92, .4), (78, .5))[:hits]):
+            tape.put(tom(rng, note), at + k * beat / 4, 0.55 + 0.06 * k, pan)
+
+    play(18.0, 28.0)
+    drive(18.0, 27.25, (0, 0, 3, 5, 0, 0, 10, 5))
+    for at in (18.0, 20.0, 22.0, 23.5, 26.0):  # The cuts.
+        crash(at, 0.34 if at in (18.0, 26.0) else 0.20)
+    tape.put(deep(2.4, 32, 11), 18.0, 0.8)
+    fill(27.25)
+    tape.put(slide(rng, [(0.0, 24, 0.0), (0.05, 24, 0.9), (0.75, 27, 0.9), (1.0, 29, 1.0), (1.75, 31, 1.0), (2.5, 29, 0.8), (2.75, 27, 0.8), (3.0, 34, 1.0), (3.9, 36, 1.0), (4.0, 36, 0.0)]), 24.0, 0.26, 0.1)
+
+    # 28 to 38: the states, each on a chord of its own, and the slide above them.
+    states = ((28.0, 30.5, 8, (20, 27)), (30.5, 32.5, 3, (15, 22, 27)), (32.5, 35.0, 10, (22, 29)), (35.0, 38.0, 0, (24, 31, 36)))
+    for from_, until, note, high_ in states:
+        k = from_
+        while k < until - 0.01:  # A long chord, pushed again every beat and a half.
+            chord(note, k, min(0.78, until - k) + 0.02, 0.30)
+            k += 0.75
+        wide(pad(rng, high_, until - from_ + 0.3, (0.6, 1.6), 0.25, 0.3), from_, 0.85)
+        drive(from_, until, (note if note < 8 else note - 12 if note > 9 else note,), 0.95)
+        crash(from_, 0.36)
+        tape.put(deep(1.8, 34, 9, 0.5), from_, 0.6)
+    for at in (30.0, 32.0, 34.5):
+        fill(at, 4)
+    tape.put(slide(rng, [(0.0, 31, 0.0), (0.05, 32, 0.9), (1.25, 36, 1.0), (2.0, 34, 0.9), (2.5, 31, 1.0), (3.5, 34, 1.0), (4.5, 34, 0.9), (5.0, 38, 1.0), (5.75, 34, 0.9), (6.5, 33, 0.8),
+                         (7.0, 31, 1.0), (7.75, 34, 1.0), (8.5, 36, 1.0), (9.25, 39, 1.0), (10.0, 41, 1.0), (10.02, 41, 0.0)]), 28.0, 0.27, 0.1)
+
+    # 38 to 41: nothing but drums and one chord that wants to go on. Then silence.
+    chord(5, 38.0, 1.5, 0.30)
+    chord(10, 39.5, 1.5, 0.34)
+    wide(pad(rng, (5, 17, 24), 1.6, (0.7, 1.4), 0.05, 0.1), 38.0, 0.9)
+    wide(pad(rng, (10, 22, 29, 34), 1.5, (0.9, 2.4), 0.05, 0.02), 39.5, 1.0)
+    crash(38.0, 0.34)
+    for k in range(24):
+        at = 38.0 + k * beat / 4
+        tape.put(snare(rng), at, 0.10 + 0.018 * k)
+        if k % 2 == 0:
+            tape.put(war_drum(rng, 0.6 + 0.02 * k), at, 0.36 + 0.02 * k)
+    tape.put(rise(rng, 3.0, 9000), 38.0, 1.0)
+    cut = int(41.0 * RATE)  # The hand on the strings.
+    tape.y[cut - 200:cut] *= np.linspace(1, 0, 200)[:, None]
+    tape.y[cut:] = 0
+    tape.put(backwards(cymbal(rng, 0.95, 0.30)), 41.05, 0.34)
+
+    # 42: the title.
+    for side in (-0.78, 0.78):
+        tape.put(power_chord(rng, 0, 5.2), 42.0, 0.50, side)
+        tape.put(power_chord(rng, 12, 5.2), 42.0, 0.22, -side)
+    wide(pad(rng, (-12, 0, 7, 12, 19, 24), 5.2, (1.6, 0.3), 0.02, 2.6), 42.0, 1.1)
+    tape.put(bass(rng, 0, 4.6), 42.0, 0.9)
+    tape.put(cymbal(rng, 5.2, 1.7), 42.0, 0.44, -0.3)
+    tape.put(cymbal(rng, 5.2, 1.3), 42.0, 0.36, 0.4)
     for _ in range(2):
-        tape.put(kick(rng), 12.0, 1.1)
-    t = seconds(2.6)
-    tape.put(np.sin(2 * np.pi * (34 * t + 9 * (1 - np.exp(-t / 0.12)))) * np.exp(-t / 0.7) * np.minimum(t / 0.004, 1), 12.0, 1.0)
-    press("dirt_road_riff", room(rng, tape.y, 1.1, 0.16, False), 0.20, False)
+        tape.put(kick(rng), 42.0, 1.1)
+    tape.put(war_drum(rng, 1.5), 42.0, 1.3)
+    tape.put(deep(4.0, 29, 14, 1.3), 42.0, 1.3)
+    tape.put(slide(rng, [(0.0, 31, 0.0), (0.05, 36, 0.8), (1.5, 36, 0.8), (2.2, 34, 0.6), (2.8, 31, 0.6), (4.2, 31, 0.0)], 2.0), 42.5, 0.16, 0.1)
+    y = room(rng, tape.y, 1.5, 0.17, False)
+    y[: int(0.02 * RATE)] *= np.linspace(0, 1, int(0.02 * RATE))[:, None]
+    # The quiet parts stay quiet: a film needs somewhere to go.
+    press("first_light", y, 0.205, False)
 
 
 def tailgate():
@@ -274,5 +411,5 @@ def tailgate():
 
 
 if __name__ == "__main__":
-    dirt_road_riff()
+    first_light()
     tailgate()

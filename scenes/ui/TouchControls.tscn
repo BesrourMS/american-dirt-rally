@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="controls"]
+[ext_resource type="Script" path="res://scripts/ui/touch_pad.gd" id="pad"]
+[ext_resource type="Script" path="res://scripts/ui/steering_pad.gd" id="steering"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/barlow-condensed-600-normal.woff2" id="letters"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/accelerator.svg" id="accelerator"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/brake.svg" id="brake"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/handbrake.svg" id="handbrake"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/four_wheel.svg" id="four_wheel"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/diff_lock.svg" id="diff_lock"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/restart.svg" id="restart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/pause.svg" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/steer_left.svg" id="steer_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/steer_right.svg" id="steer_right"]
+
+[node name="TouchControls" type="CanvasLayer"]
+visible = false
+script = ExtResource("controls")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Steering" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -160.0
+offset_right = 286.0
+offset_bottom = -22.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("steering")
+left_icon = ExtResource("steer_left")
+right_icon = ExtResource("steer_right")
+
+[node name="Accelerator" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -172.0
+offset_right = -26.0
+offset_bottom = -22.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"accelerate"
+kind = 0
+icon = ExtResource("accelerator")
+caption = "GAS"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 62.0
+
+[node name="Brake" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -160.0
+offset_right = -156.0
+offset_bottom = -22.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"brake"
+kind = 0
+icon = ExtResource("brake")
+caption = "BRAKE"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 54.0
+
+[node name="Handbrake" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -374.0
+offset_top = -112.0
+offset_right = -286.0
+offset_bottom = -22.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"handbrake"
+kind = 0
+icon = ExtResource("handbrake")
+caption = "HANDBRAKE"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 40.0
+
+[node name="FourWheel" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -238.0
+offset_right = -214.0
+offset_bottom = -172.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"toggle_four_wheel"
+kind = 1
+icon = ExtResource("four_wheel")
+caption = "4WD"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 30.0
+
+[node name="DiffLock" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -348.0
+offset_top = -238.0
+offset_right = -286.0
+offset_bottom = -172.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"toggle_diff_lock"
+kind = 1
+icon = ExtResource("diff_lock")
+caption = "LOCK"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 30.0
+
+[node name="Reset" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -446.0
+offset_top = -88.0
+offset_right = -384.0
+offset_bottom = -22.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"reset_vehicle"
+kind = 1
+icon = ExtResource("restart")
+caption = "RESET"
+letters = ExtResource("letters")
+is_round = false
+icon_size = 30.0
+
+[node name="Pause" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 26.0
+offset_right = -26.0
+offset_bottom = 82.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("pad")
+action = &"pause"
+kind = 1
+icon = ExtResource("pause")
+caption = ""
+letters = ExtResource("letters")
+is_round = true
+icon_size = 30.0

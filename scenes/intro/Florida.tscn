@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/intro/film_set.gd" id="set"]
+[ext_resource type="PackedScene" path="res://assets/intro/sets/florida_land.scn" id="land"]
+[ext_resource type="Shader" path="res://assets/materials/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/sky/florida_air.hdr" id="sky_air"]
+[ext_resource type="Texture2D" path="res://assets/sky/florida_clouds.webp" id="sky_clouds"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+shader_parameter/air = ExtResource("sky_air")
+shader_parameter/clouds = ExtResource("sky_clouds")
+shader_parameter/energy = 3.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+process_mode = 1
+radiance_size = 3
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.35
+tonemap_agx_contrast = 1.32
+ssr_enabled = true
+ssr_max_steps = 48
+ssr_fade_in = 0.1
+ssr_fade_out = 2.0
+ssr_depth_tolerance = 0.3
+ssao_radius = 1.6
+ssao_intensity = 2.4
+ssao_power = 1.4
+ssao_detail = 0.6
+ssao_light_affect = 0.12
+ssao_ao_channel_affect = 0.4
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.8
+glow_enabled = true
+glow_levels/2 = 0.6
+glow_levels/3 = 0.8
+glow_levels/4 = 0.6
+glow_levels/5 = 0.4
+glow_intensity = 0.32
+glow_strength = 0.95
+glow_bloom = 0.02
+glow_blend_mode = 1
+glow_hdr_threshold = 1.35
+glow_hdr_scale = 1.4
+fog_enabled = true
+fog_light_color = Color(0.973, 0.998, 1.000, 1)
+fog_light_energy = 0.679
+fog_sun_scatter = 0.10
+fog_density = 0.00055
+fog_aerial_perspective = 0.45
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0006
+volumetric_fog_albedo = Color(0.973, 0.998, 1.000, 1)
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 130.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_ambient_inject = 0.35
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.02
+adjustment_saturation = 1.05
+
+[node name="Florida" type="Node3D"]
+script = ExtResource("set")
+
+[node name="Air" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.351123, 0.486794, -0.79984, -0, 0.85423, 0.519896, 0.936329, -0.182548, 0.29994, 0, 60, 0)
+light_color = Color(1.000, 0.935, 0.838, 1)
+light_energy = 3.9
+light_angular_distance = 0.5
+light_volumetric_fog_energy = 1.4
+light_specular = 1.0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 0.9
+shadow_contact_shadows_allow = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 260.0
+directional_shadow_fade_start = 0.85
+
+[node name="Land" parent="." instance=ExtResource("land")]

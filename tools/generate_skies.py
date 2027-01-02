@@ -34,6 +34,10 @@ SKIES = {
     "texas": dict(sun=(-.71, .40, .58), haze=1.8, cover=.46, size=8200, base=1500, thick=3900, dense=.055, veil=.16, seed=31),
     "california": dict(sun=(.877, .329, .349), haze=2.6, cover=0.0, size=5000, base=2900, thick=420, dense=.018, veil=.74, seed=47),
     "florida": dict(sun=(-.80, .52, .30), haze=3.4, cover=.55, size=7200, base=900, thick=4300, dense=.050, veil=.38, seed=53),
+    # For the intro: the sun has just come up over Colorado, and goes down in California. `grade` = what a film
+    # would do to the colours: first near the horizon and of the clouds, then overhead.
+    "dawn": dict(sun=(.88, .17, -.44), haze=1.5, cover=.34, size=5200, base=2300, thick=900, dense=.030, veil=.55, seed=61, grade=((1.18, .94, .78), (.92, .98, 1.10))),
+    "sunset": dict(sun=(.88, .085, .47), haze=2.2, cover=.08, size=6500, base=3000, thick=600, dense=.020, veil=1.0, seed=79, grade=((1.55, .92, .62), (.80, .72, 1.05))),
 }
 
 
@@ -364,7 +368,10 @@ def make(name, o, w=W, h=H):
     ground = np.array([.20, .165, .13]) * (sunlight(table, 0, sun[1]) * sun[1] + air[~low].mean((0, 1)))
     k = np.clip(-up[low] / .30, 0, 1)[:, None, None]
     air[low] = air[63:64] * (1 - k) + ground * k
-    cv2.imwrite(str(OUT / f"{name}_air.hdr"), air[..., ::-1].astype(np.float32))
+    grade = np.array(o.get("grade", ((1.0, 1.0, 1.0),) * 2))
+    low_down = np.exp(-np.maximum(up, 0) / .30)[:, None, None]
+    graded = air * (grade[0] * low_down + grade[1] * (1 - low_down))
+    cv2.imwrite(str(OUT / f"{name}_air.hdr"), graded[..., ::-1].astype(np.float32))
     rng = np.random.default_rng(o["seed"])
     field = smooth_noise(rng, (640, 640), 2.7, 6)  # Clouds some kilometres apart, over a stretch of six times their size.
     cut = np.quantile(field, 1 - max(o["cover"], .01))
@@ -379,6 +386,7 @@ def make(name, o, w=W, h=H):
     sunny = sunlight(table, o["base"], sun[1])
     below = ground * 1.0 + horizon * .15
     clouds = cloud_picture(sun, table, many, o["haze"], spread, shape, detail, ice, float(o["base"]), float(o["thick"]), float(o["size"]) * 6, o["dense"], o["veil"], below, above, sunny, w, h, rng.random((64, 64)))
+    clouds[..., :3] *= grade[0]
     left = sunlight(table, 0, sun[1])
     print(f"{name}: sun {np.round(left / left.max(), 3)} x {left.max():.3f}, sky {np.round(air[~low].mean((0, 1)), 3)}, horizon {np.round(horizon, 3)}, clouds cover {clouds[..., 3].mean():.2f}, brightest {np.percentile(clouds[..., :3], 99.9):.2f}", flush=True)
     return air, clouds

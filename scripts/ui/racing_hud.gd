@@ -55,6 +55,19 @@ func _ready() -> void:
 	for i in KEY_ROWS.size():
 		var label: Label = _keys.get_child(i * 2)
 		label.text = KeyNames.of_all(KEY_ROWS[i])
+	if TouchScreen.is_used:
+		_make_room_for_thumbs()
+
+
+## On a phone the dial is smaller and stands above the pedals, and the switches there are also the
+## lamps that show what is on.
+func _make_room_for_thumbs() -> void:
+	TouchScreen.keep_clear($Root)
+	$Root/DrivePlate.hide()
+	var dial: Control = $Root/Dial
+	dial.pivot_offset = dial.size
+	dial.scale = Vector2.ONE * 0.62
+	dial.position += Vector2(0.0, -164.0)
 
 
 func _process(_delta: float) -> void:
@@ -86,6 +99,8 @@ func _on_drivetrain_changed() -> void:
 
 ## The next thing to try with a stuck truck.
 func _way_out() -> String:
+	if TouchScreen.is_used:
+		return _way_out_by_touch()
 	var reset := "%s: reset%s" % [KeyNames.of("reset_vehicle"), reset_cost]
 	if truck.global_basis.y.y < 0.5:
 		return reset
@@ -96,16 +111,30 @@ func _way_out() -> String:
 	return "Rock it: back a little, then full throttle.  %s" % reset
 
 
+## The same in words that fit the names on the screen.
+func _way_out_by_touch() -> String:
+	var reset := "touch RESET%s" % reset_cost
+	if truck.global_basis.y.y < 0.5:
+		return "On its side: %s" % reset
+	if not truck.drivetrain.four_wheel and truck.specs.has_four_wheel_drive:
+		return "Stuck? Touch 4WD"
+	if not truck.drivetrain.is_locked and truck.specs.has_rear_lock:
+		return "Stuck? Touch LOCK"
+	return "Rock it: back a little, then full gas. Or %s" % reset
+
+
 ## Shows or hides the key list for good. It takes the corner where the small map is otherwise.
 func set_paused(is_paused: bool) -> void:
 	_stop_fade()
-	_controls.visible = is_paused
+	_controls.visible = is_paused and not TouchScreen.is_used
 	_controls.position.x = CORNER
 
 
 ## Shows the key list, beside the small map if that is there, then fades it out after a few seconds.
 func show_controls(is_beside_map := false) -> void:
 	_stop_fade()
+	if TouchScreen.is_used:
+		return  # There are no keys.
 	_controls.show()
 	_controls.position.x = BESIDE_MAP if is_beside_map else CORNER
 	_fade = create_tween()

@@ -7,13 +7,6 @@ extends RefCounted
 
 const FILE := "user://settings.cfg"
 const SECTION := "volume"
-const DEFAULTS := {
-	"master": 0.35,
-	"environment": 0.55,
-	"music": 0.7,
-	"vehicle": 0.5,
-	"engine": 1.0
-}
 ## The groups in the order in which the menu lists them, and the bus of each.
 const BUSES := {
 	"master": &"Master", "engine": &"Engine", "vehicle": &"Vehicle", "environment": &"Nature", "music": &"Music" }
@@ -27,23 +20,13 @@ var _is_changed := false
 
 func _init(path := FILE) -> void:
 	_path = path
-
 	if FileAccess.file_exists(_path) and _file.load(_path) != OK:
-		push_warning("The settings in %s cannot be read, restoring defaults." % _path)
+		push_warning("The settings in %s cannot be read, so all volumes start at 100 %%." % _path)
 		_file.clear()
-
 	for group: String in BUSES:
-		if not _file.has_section_key(SECTION, group):
-			_file.set_value(SECTION, group, DEFAULTS[group])
-			_is_changed = true
-
 		if not _mix.has(group):
 			_mix[group] = AudioServer.get_bus_volume_db(_bus_of(group))
-
 		_apply(group)
-
-	if _is_changed:
-		save()
 
 
 ## From 0, silent, to 1.

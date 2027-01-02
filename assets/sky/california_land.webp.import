@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3506uq7f85we"
 path.bptc="res://.godot/imported/california_land.webp-923dced862a64dfbf4e55160248e99d9.bptc.ctex"
+path.astc="res://.godot/imported/california_land.webp-923dced862a64dfbf4e55160248e99d9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sky/california_land.webp"
-dest_files=["res://.godot/imported/california_land.webp-923dced862a64dfbf4e55160248e99d9.bptc.ctex"]
+dest_files=["res://.godot/imported/california_land.webp-923dced862a64dfbf4e55160248e99d9.bptc.ctex", "res://.godot/imported/california_land.webp-923dced862a64dfbf4e55160248e99d9.astc.ctex"]
 
 [params]
 

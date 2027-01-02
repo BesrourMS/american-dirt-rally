@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" path="res://assets/ui/fonts/barlow-condensed-600-normal.woff2" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/tyre_track.gd" id="5"]
 [ext_resource type="Material" path="res://assets/materials/muddy_letters.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/clean_letters.tres" id="7"]
 
 [sub_resource type="StyleBoxFlat" id="rail"]
 bg_color = Color(0.961, 0.486, 0.122, 1)
@@ -52,6 +53,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="RailLeft" type="Panel" parent="Title"]
+material = ExtResource("7")
 layout_mode = 0
 offset_left = 86.0
 offset_top = 45.0
@@ -61,6 +63,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("rail")
 
 [node name="RailRight" type="Panel" parent="Title"]
+material = ExtResource("7")
 layout_mode = 0
 offset_left = 644.0
 offset_top = 45.0
@@ -70,6 +73,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("rail")
 
 [node name="American" type="Label" parent="Title"]
+material = ExtResource("7")
 layout_mode = 0
 offset_left = 150.0
 offset_top = 14.0

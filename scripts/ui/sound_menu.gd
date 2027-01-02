@@ -35,6 +35,10 @@ func _ready() -> void:
 		slider.focus_entered.connect(_name_of(group).add_theme_color_override.bind("font_color", LIT))
 		slider.focus_exited.connect(_name_of(group).remove_theme_color_override.bind("font_color"))
 		slider.mouse_entered.connect(slider.grab_focus)
+		if TouchScreen.is_used:
+			slider.custom_minimum_size.y = 46.0
+	if TouchScreen.is_used:
+		TouchScreen.grow_buttons(%Panel)
 	for i in samples.size():
 		if samples[i]:
 			_add_player(SoundSettings.BUSES.keys()[i])

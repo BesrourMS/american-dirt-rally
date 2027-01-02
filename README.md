@@ -1,7 +1,7 @@
 # American Dirt Rally
 
 Arcade rally game for Godot 4: old-school pickup trucks on the dirt roads of the American West and beyond.
-**Current state: five regions on the US map, opened one after the other by timed special challenges, five trucks in a garage, a map of every stage, an intro, music and volume settings. Version 0.12 adds the garage, three trucks and the stage map; the first two trucks drive exactly as before.**
+**Current state: five regions on the US map, opened one after the other by timed special challenges, five trucks in a garage, a map of every stage, an opening film, music and volume settings. Version 0.14 adds Android phones and tablets: driving with the fingers, larger menus, and lighter graphics there. Stages, physics, times and the picture on a PC are the same as in 0.13.1.**
 
 ## Launch
 
@@ -9,7 +9,8 @@ Arcade rally game for Godot 4: old-school pickup trucks on the dirt roads of the
 2. In the Project Manager choose **Import** and pick `project.godot`.
 3. Press **F5**.
 
-The intro takes about twenty seconds. Any key, click, touch or gamepad button skips it.
+The opening film lasts 47 seconds. **Skip intro** in the corner, or any key, click, touch or gamepad button, goes straight to the map. It is shown
+once each time the game is started.
 
 The first open imports the assets, which takes a minute or two; later it is quick. `Import > Use Multiple Threads` is off on purpose: with it on, the
 Godot 4.8 editor sometimes crashed during that first import.
@@ -37,6 +38,49 @@ On the large map and in the garage, W A S D and Q E move, turn and zoom, like dr
 
 Keys are bound by position, so on AZERTY the letters are Z, S, Q and D to drive, and A for the differential lock.
 Change any of them in Project Settings > Input Map.
+
+## Play it in a browser
+
+*Project > Export > Web* is set up. It needs the export templates of Godot 4.8 (*Editor > Manage Export Templates*). Put the exported files on a web
+server; opening `index.html` from the disk does not work. It is exported without threads, so any ordinary web host will do.
+
+- The film waits for **Click or touch to start**, because browsers allow no sound before that.
+- The browser plays music and the film by itself. The sounds while driving change all the time, so the game mixes them, between two pictures: when a picture takes longer than
+  about 50 ms, they may crackle. If that happens on your players' computers, raise `Audio > Driver > Output Latency.web` in the project settings.
+  Leave `Audio > General > Default Playback Type.web` at *Stream*: with *Sample* the engine no longer follows the throttle.
+- Browsers use the simpler Compatibility renderer: no reflections on the water from the picture itself, no volumetric haze and no depth of field.
+  The film has its own light for it.
+- The download is about 400 MB, 275 MB if the server compresses it. Nearly all of it is the textures and the land of the stages; the film is 45 MB.
+- For phones, tick *VRAM Texture Compression > For Mobile* in the export. Without it a phone has to unpack every texture, which takes several times
+  the memory. The download grows by about half.
+
+## Play it on an Android phone
+
+Copy the APK to the phone, open it there, and allow the installation from this source. It needs a 64-bit phone with Android 7 or newer; 4 GB of memory and
+Vulkan 1.1 are recommended, which most phones since 2019 have. The first start takes longest: the phone prepares all materials once.
+
+| Finger | Does |
+|---|---|
+| Arrows, left | Steer. The farther from the middle, the sharper; slide from one side to the other without letting go |
+| GAS, BRAKE | Drive, brake and reverse; the thumb may slide from one to the other |
+| HANDBRAKE | As long as it is held |
+| 4WD, LOCK | Four-wheel drive and differential lock; orange when on. Trucks without them have no such switch |
+| RESET | Back onto the course, for 5 seconds |
+| The small map | Opens the large one |
+| Two fingers on the map or in the garage | Zoom |
+| The phone's back button | One step back; while driving, the pause |
+
+The race pauses by itself when somebody calls. If the picture stutters, the game lowers its graphics after a few seconds; **Graphics** in the menu sets them by hand.
+
+**To build the APK:** install the export templates (*Editor > Manage Export Templates*) and the Android SDK, as Godot's manual says under *Exporting for Android*, then
+*Project > Export > Android*. Two things are worth knowing:
+
+- An update installs over the old version only if it is signed with the same key. The one of the APK that came with this project is `tools/android/debug.keystore`
+  (user `androiddebugkey`, password `android`): enter it in *Editor Settings > Export > Android*. It is for trying out only. For a shop make a key of your own, keep it
+  safe, and decide on the *Unique Name* in the export first, now `com.americandirtrally.game`: it can never be changed once the game is published.
+- *Shader Baker* prepares the materials on the PC, so that the phone need not. It takes up to 10 GB of memory; switch it off if the export is broken off.
+
+To see the phone's menus and controls on a PC, start the game with `-- --touch`. The mouse is the finger then.
 
 ## The map
 
@@ -168,7 +212,7 @@ Driving tips:
 
 **Sound** on the map and in the pause menu opens the volume sliders: master, engine, vehicle (tyres, gears, handbrake, knocks),
 environment (wind, animals, water, thunder) and music. They work at once, play a sample of what they change, and are saved in
-`settings.cfg` in the user folder. Music plays in the intro and the menus, not while driving, so that the engine can be heard.
+`settings.cfg` in the user folder. Music plays in the opening film and the menus, not while driving, so that the engine can be heard.
 
 ## Graphics
 
@@ -280,14 +324,24 @@ whoever misses it lands in the canal, and only a reset helps.
 | `scripts/rally/stage_records.gd` | Best times on disk |
 | `assets/challenges/*.tres` | The special challenge of each region, with the time limit of each truck |
 | `scripts/rally/region_progress.gd` | Which challenges are won, which regions are open; on disk |
-| `scenes/intro/Intro.tscn`, `scripts/intro/` | The intro: its shots, cameras and words; `IntroValley.tscn` is its canyon |
+| `export_presets.cfg` | How the game is exported for browsers |
+| `scenes/intro/Intro.tscn` | The opening film: its list of shots, with trucks, cameras, words and sounds |
+| `scenes/intro/Colorado.tscn`, `Barn.tscn`, `Wyoming.tscn` ... | The places where it is filmed, and their light. The land in them comes from `assets/intro/sets` |
+| `scripts/intro/intro.gd`, `intro_shot.gd`, `intro_cue.gd` | Plays the shots; what a shot can be told; a sound or an event at a moment |
+| `scripts/intro/film_camera.gd`, `film_cut.gd`, `film_titles.gd` | The camera, the cuts through black, light and dust, the words and the black bars |
+| `scripts/intro/truck_take.gd`, `stunt_truck.gd`, `take_dust.gd` | A recorded drive, the truck that plays it back, and its dust |
+| `scripts/intro/film_barn.gd` | The lamps, the strip of light and the engine in the barn |
 | `scenes/ui/GameLogo.tscn` | The title |
 | `scenes/ui/SoundMenu.tscn`, `scripts/audio/sound_settings.gd` | Volume sliders; the settings on disk |
-| `scripts/ui/picture_quality.gd` | The graphics levels, and what each leaves out |
+| `scripts/ui/picture_quality.gd` | The graphics levels, and what each leaves out, on a PC and on a phone |
+| `scenes/ui/TouchControls.tscn`, `scripts/ui/touch_controls.gd`, `touch_pad.gd`, `steering_pad.gd` | Driving with the fingers |
+| `scripts/ui/touch_screen.gd` | Whether fingers are used; what makes the menus larger for them, and keeps them clear of the camera hole |
+| `assets/android/` | The pictures of the app's icon |
 | `assets/ui/menu_theme.tres`, `scripts/ui/ui_colours.gd` | Letters, colours, buttons and panels |
 | `assets/pictures/`, `assets/ui/stage_pictures.tres` | The pictures on the loading screen and the map |
 | `scripts/audio/music.gd` | Plays the two pieces of music |
-| `scripts/vehicles/truck_driver.gd` | Who drives a truck: the player, or in the intro `scripts/intro/road_pilot.gd` |
+| `scripts/audio/recorded_sound.gd` | Plays music and the sound of the film; in a browser the browser itself plays them, so that they never falter |
+| `scripts/vehicles/truck_driver.gd` | Who drives a truck: the player, or `scripts/intro/road_pilot.gd` while a drive is recorded for the film |
 | `scenes/rally/` | Flags, arch and barriers |
 | `scenes/ui/StageHUD.tscn`, `StageMenus.tscn` | Clock and splits; start, pause and results menus |
 | `scenes/tracks/RallyStage01.tscn` | Pine Hollow; its `Scenery` node holds plants, farms, fences and signs |
@@ -316,7 +370,12 @@ whoever misses it lands in the canal, and only a reset helps.
 | `scenes/vehicles/VehicleAudio.tscn` | All sounds of a truck: engine, tyres, chassis |
 | `assets/audio/*_truck.tres` | The engines, a V6, a straight six and two V8s: which loop plays at which revs |
 | `default_bus_layout.tres` | The mix: volume of engine, tyres, chassis, nature, music and interface |
-| `tools/generate_sounds.py`, `generate_music.py` | Source of every sound and of the music; not needed to play |
+| `tools/generate_sounds.py`, `generate_music.py` | Source of every sound while driving, and of the music; not needed to play |
+| `tools/film_sound/`, `tools/film_log.gd` | Source of the sound of the film: the recordings, and the program that fits them to the picture; not needed to play |
+| `assets/audio/film/` | The sound of the film, one file for the engine and one for the ground of every shot |
+| `CREDITS.md` | Who made the recordings in the film, and their licence |
+| `tools/make_film_sets.gd`, `film_drives.gd` | Records the drives of the film and cuts its places out of the stages. Run it after changing either, see below |
+| `tools/generate_engine.py` | Source of the V6 in the film; not needed to play |
 | `tools/generate_ground_textures.py`, `generate_skies.py`, `generate_plants.py`, `generate_rocks.py`, `generate_prop_textures.py`, `refine_props.py`, `generate_horizons.py`, `generate_trucks.py`, `generate_effect_textures.py` | Source of the look since version 0.11; not needed to play |
 | `tools/generate_placeholder_assets.py`, `generate_colorado_assets.py`, `generate_wyoming_assets.py`, `generate_texas_assets.py`, `generate_california_assets.py`, `generate_florida_assets.py` | Source of the simple shapes that the look was built on, and of the collision shapes; do not run them, they would overwrite the finer models |
 | `tools/build_us_map.py` | Source of the US map; not needed to play |
@@ -332,12 +391,41 @@ whoever misses it lands in the canal, and only a reset helps.
 That is the game's own mix: the player's 100 % is what these faders say. Every truck
 has its own `Engine Tone`, idle and redline in its file in `assets/vehicles`. To use real recordings, replace the WAV files in
 `assets/audio/engine` with seamless loops recorded at the revs in their names, or make a new `EngineVoice` resource and give it
-to the truck as its `Engine Voice`. All sounds are synthesised by `tools/generate_sounds.py`, so there is nothing to license. Add new
+to the truck as its `Engine Voice`. All sounds while driving are synthesised by `tools/generate_sounds.py`, so there is nothing to license; those of the film are recordings, see `CREDITS.md`. Add new
 sounds through a `SoundSource` (`scripts/audio/sound_source.gd`) instead of a player of their own; the file explains why.
 
-**Change the intro:** open `scenes/intro/Intro.tscn`; every entry in `Shots` on the root has its length, words, camera and truck speed. The lengths
-add up to the music: the title lands 12 seconds after the first picture. To start without the intro, switch off `With Intro` on the
-root of `Main.tscn`.
+**Change the opening film:** open `scenes/intro/Intro.tscn` and select the root. Everything is in the list `Shots`; hover a property for its description.
+
+- **Length.** `Seconds` of a shot. All later shots move along, with their words and sounds. Only the music does not: it has a beat every half
+  second, a cut at every place listed in `first_light()` in `tools/generate_music.py`, a second of silence from 41 s, and the last chord at 42 s, where the logo lands.
+  Lengths in steps of 0.5 that keep the sum the same always fit. Otherwise change the times there and run it (needs Python with numpy and scipy, and ffmpeg).
+- **Camera.** `Path` is the line the camera moves along and `Look` what it looks at, both in metres to the right, up and back; more points make
+  a curve. `Stand` says from where they count: the set, the roadside at the moment `Stand At`, or the truck itself. `Lens` is the angle of view at
+  the start and at the end, `Lean` tilts it, `Softness` makes it start and stop gently, `Shake` is the hand that holds it, `Blur` the depth of field.
+- **Trucks.** `Takes` are recorded drives, `Take From` the moment at which the shot enters them, and `Pace` slow motion.
+- **Cuts and words.** `Entrance` is a cut, black, a flash or a wall of dust. `Words`, `Place` and `Place Note` are what can be read.
+- **Sound.** Every entry of `Cues` plays a sound or calls a function of the set or of the intro, `At` seconds after the cut; less than 0 is before it. `Group` says which of the
+  player's volume settings it follows, `Loudness Db` how loud it is, and `Music Db` of a shot how far the music steps back for it. The trucks themselves are silent: their sound
+  is made beforehand, see below. The music is `Opening` on the `Music` node of `Main.tscn`.
+- **Light.** In the scenes of the sets, on the nodes `Air` and `Sun`.
+
+The sets hold only what the cameras see. After moving a camera to where it sees something new, and after changing a stage, cut them out again:
+
+    godot --path . --fixed-fps 60 -s tools/make_film_sets.gd -- --keep-takes
+
+Without `--keep-takes` it also drives and records every take again, as `tools/film_drives.gd` says; a name such as `Texas` in front limits it to one
+set. It warns when a camera is under the ground. To start without the film, switch off `With Intro` on the root of `Main.tscn`.
+
+**Change the sound of the film:** each shot has one file for the engine and one for the road or the water in `assets/audio/film`, a little longer than the picture, so that
+they overlap at the cuts. They are put together from the recordings in `tools/film_sound/recordings`, following the revs, the pedal, every wheel and the distance to the camera,
+120 times a second. After changing a shot, a camera or a drive (needs Python with numpy and scipy, and ffmpeg):
+
+    godot --headless --path . --fixed-fps 60 -s tools/film_log.gd
+    python3 tools/film_sound/make_film_sound.py
+
+The second line takes the beginnings of names, such as `launch florida`, to make only these, and `--mix film.wav` to write the whole film into one file and print how loud
+everything is. `LEVELS` at the top of that file is the mixing desk. For better recordings, replace the files of the same name in `recordings`; engines also need the revs at
+which they run, in `engines()` of `engine.py`. To use a finished recording as it is, put it on a cue and leave the program alone.
 
 **Add a truck:** right-click `PickupTruck.tscn` and choose *New Inherited Scene*. Change the `Body` mesh, the four wheels, the two
 collision boxes, `Mass`, `Center of Mass`, `Inertia` and `Specs`, then add the scene to the `Trucks` list on the root of `Main.tscn`,
@@ -395,8 +483,8 @@ starts in Compatibility, but the light was not adjusted for it.
 
 ## How the look is made
 
-Every picture and model was made for this game by the scripts in `tools`; nothing was bought or copied. Only two things come from
-elsewhere: the letters (Barlow, SIL Open Font License, see `assets/ui/fonts/OFL.txt`) and the state borders on the map.
+Every picture and model was made for this game by the scripts in `tools`; nothing was bought or copied. Only three things come from
+elsewhere: the letters (Barlow, SIL Open Font License, see `assets/ui/fonts/OFL.txt`), the state borders on the map, and the recordings in the film (`CREDITS.md`).
 
 - **Ground:** `terrain.gdshaderinc` and `ground.gdshaderinc` blend sixteen ground pictures with height, normal and roughness. Steep faces
   are painted from three sides, every picture is laid twice in different sizes and turned at random, and stones stand out where two kinds meet.

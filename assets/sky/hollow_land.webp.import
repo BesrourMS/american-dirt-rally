@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t8oj2woe5oan"
 path.bptc="res://.godot/imported/hollow_land.webp-a83800db2df7ecf3d904a6e2532d5ebb.bptc.ctex"
+path.astc="res://.godot/imported/hollow_land.webp-a83800db2df7ecf3d904a6e2532d5ebb.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sky/hollow_land.webp"
-dest_files=["res://.godot/imported/hollow_land.webp-a83800db2df7ecf3d904a6e2532d5ebb.bptc.ctex"]
+dest_files=["res://.godot/imported/hollow_land.webp-a83800db2df7ecf3d904a6e2532d5ebb.bptc.ctex", "res://.godot/imported/hollow_land.webp-a83800db2df7ecf3d904a6e2532d5ebb.astc.ctex"]
 
 [params]
 

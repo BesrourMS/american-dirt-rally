@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://v61p0wai8sol"
 path.bptc="res://.godot/imported/wyoming_land.webp-0fabcb6f62988cec762a54222505075e.bptc.ctex"
+path.astc="res://.godot/imported/wyoming_land.webp-0fabcb6f62988cec762a54222505075e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sky/wyoming_land.webp"
-dest_files=["res://.godot/imported/wyoming_land.webp-0fabcb6f62988cec762a54222505075e.bptc.ctex"]
+dest_files=["res://.godot/imported/wyoming_land.webp-0fabcb6f62988cec762a54222505075e.bptc.ctex", "res://.godot/imported/wyoming_land.webp-0fabcb6f62988cec762a54222505075e.astc.ctex"]
 
 [params]
 

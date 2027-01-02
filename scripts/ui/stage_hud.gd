@@ -9,6 +9,7 @@ const AMBER := UiColours.WARN
 const CALM := UiColours.TEXT
 const HURRY_FROM := 30.0  ## Seconds left from where the time turns amber,
 const ALARM_FROM := 10.0  ## and red, with a beat every second.
+const BESIDE_PAUSE := 66.0  ## Pixels that the pause button of a phone takes.
 
 var _run: StageRun
 var _gate_count := 0
@@ -36,6 +37,10 @@ var _limit_colour := CALM
 
 func _ready() -> void:
 	hide_run()
+	if TouchScreen.is_used:
+		TouchScreen.keep_clear($Root)
+		for plate: Control in [_limit_plate, _split_plate]:  # The pause button has the corner.
+			plate.position.x -= BESIDE_PAUSE
 
 
 func show_run(route: StageRoute, run: StageRun, best: StageResult) -> void:

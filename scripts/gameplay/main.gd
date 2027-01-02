@@ -7,7 +7,7 @@ extends Node3D
 @export var trucks: Array[PackedScene]
 @export var garage: PackedScene
 @export var intro: PackedScene
-## Without it, the game opens on the map.
+## Without it, the game opens on the map. It is played once, when the game is started.
 @export var with_intro := true
 @export var regions: Array[RallyRegion]
 ## A stage that is in none of the regions. It is always open.
@@ -26,6 +26,7 @@ var _stage: RallyStage  ## Null while the map is open.
 var _truck: PickupTruck  ## There only while a stage is.
 var _choice: TruckChoice
 var _garage: Garage  ## Null while it is closed.
+var _intro: Intro  ## Gone once it has given way to the map.
 var _last_stage: StageInfo
 var _is_loading := false
 var _volumes: SoundSettings
@@ -39,13 +40,20 @@ var _volumes: SoundSettings
 @onready var _map: MapMenu = $MapMenu
 @onready var _loading: LoadingScreen = $LoadingScreen
 @onready var _mini_map: MiniMap = $MiniMap
+@onready var _touch: TouchControls = $TouchControls
 @onready var _map_screen: MapScreen = $MapScreen
 @onready var _sound_menu: SoundMenu = $SoundMenu
 @onready var _music: Music = $Music
 
 
+## Before the menus are ready: they arrange themselves for a phone if it is one.
+func _enter_tree() -> void:
+	TouchScreen.fit(get_window())
+
+
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	_touch.small_map = _mini_map.plate()
 	_volumes = SoundSettings.new()
 	_rally.progress.regions = regions
 	_rally.progress.is_all_open = all_regions_open and OS.is_debug_build()
@@ -74,7 +82,7 @@ func _ready() -> void:
 	_map.setup(regions, practice, _truck_specs())
 	_map.truck = _truck_specs()[_choice.index]
 	_sound_menu.closed.connect(_on_sound_menu_closed)
-	if with_intro and intro:
+	if with_intro and intro and not Intro.has_played:
 		_play_intro()
 	else:
 		_open_map()
@@ -84,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _stage or _is_loading or _garage:
 		return
 	if event.is_action_pressed("pause"):
-		if _rally.mode in [RallyDirector.Mode.COUNTDOWN, RallyDirector.Mode.RUNNING, RallyDirector.Mode.FREE]:
+		if _is_somebody_driving():
 			_set_paused(not get_tree().paused)
 	elif event.is_action_pressed("stage_map"):
 		if _rally.mode != RallyDirector.Mode.FINISHED:
@@ -123,7 +131,39 @@ func _notification(what: int) -> void:
 		for player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", true, false):
 			player.stop()
 		await get_tree().create_timer(0.1).timeout
+		if is_instance_valid(_intro):
+			await _intro.stop_loading()
 		get_tree().quit()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_go_back()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:  # Somebody calls, or the phone is put away.
+		_volumes.save()
+		if _is_somebody_driving() and not get_tree().paused:
+			_set_paused(true)
+
+
+## The back button of a phone: one step back, wherever the player is, and out of the game from the map.
+func _go_back() -> void:
+	var is_covered := _garage != null or _sound_menu.visible or _map_screen.visible
+	if is_instance_valid(_intro):
+		_intro.skip()
+	elif _is_loading:
+		return
+	elif not _stage and not is_covered:
+		_quit()
+	elif _stage and not is_covered and _rally.mode == RallyDirector.Mode.MENU:
+		_ask(_open_map)
+	elif _stage and not is_covered and _rally.mode == RallyDirector.Mode.FINISHED:
+		_ask(_open_menu)
+	else:
+		var press := InputEventAction.new()
+		press.action = &"pause"
+		press.pressed = true
+		Input.parse_input_event(press)
+
+
+func _is_somebody_driving() -> bool:
+	return _stage != null and not _is_loading and _rally.mode in [RallyDirector.Mode.COUNTDOWN, RallyDirector.Mode.RUNNING, RallyDirector.Mode.FREE]
 
 
 func _physics_process(_delta: float) -> void:
@@ -147,6 +187,7 @@ func _set_paused(is_paused: bool) -> void:
 	get_tree().paused = is_paused
 	_hud.set_paused(is_paused)
 	_mini_map.set_driving(not is_paused)
+	_touch.set_driving(not is_paused)
 	if is_paused:
 		_menus.open_pause(_rally.mode != RallyDirector.Mode.FREE, _rally.challenged != null)
 	else:
@@ -204,6 +245,7 @@ func _on_truck_chosen(index: int) -> void:
 ## The large map of the stage. The race waits while it is open.
 func _open_stage_map() -> void:
 	get_tree().paused = true
+	_touch.set_driving(false)
 	_map_screen.open()
 
 
@@ -213,6 +255,7 @@ func _on_stage_map_closed() -> void:
 		_menus.refocus_stage_map()
 	else:
 		get_tree().paused = false
+		_touch.set_driving(true)
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
@@ -220,6 +263,7 @@ func _on_stage_map_closed() -> void:
 func _show_displays(is_driving: bool) -> void:
 	_hud.visible = is_driving
 	_mini_map.set_driving(is_driving)
+	_touch.set_driving(is_driving)
 	if is_driving:
 		_hud.show_controls(_mini_map.mode != MiniMap.Mode.OFF)
 
@@ -229,10 +273,11 @@ func _show_displays(is_driving: bool) -> void:
 ## The intro removes itself, once it has given way to the map.
 func _play_intro() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	var opening: Intro = intro.instantiate()
-	opening.music = _music
-	opening.covered.connect(_on_intro_covered)
-	add_child(opening)
+	_intro = intro.instantiate()
+	_intro.music = _music
+	_intro.quality = $PictureQuality
+	_intro.covered.connect(_on_intro_covered)
+	add_child(_intro)
 
 
 func _on_intro_covered() -> void:
@@ -390,6 +435,7 @@ func _add_truck() -> void:
 	_truck.overturned.connect(_ask.bind(_reset_truck))
 	_camera.target = _truck
 	_hud.truck = _truck
+	_touch.truck = _truck
 	_guide.truck = _truck
 	_rally.truck = _truck
 	_truck.engine.start()
@@ -398,6 +444,7 @@ func _add_truck() -> void:
 func _remove_truck() -> void:
 	_camera.target = null
 	_hud.truck = null
+	_touch.truck = null
 	_guide.truck = null
 	_rally.truck = null
 	remove_child(_truck)

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2174it7ii5k1"
 path.bptc="res://.godot/imported/colorado_land.webp-7469ee90817907cf009c33341842a107.bptc.ctex"
+path.astc="res://.godot/imported/colorado_land.webp-7469ee90817907cf009c33341842a107.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sky/colorado_land.webp"
-dest_files=["res://.godot/imported/colorado_land.webp-7469ee90817907cf009c33341842a107.bptc.ctex"]
+dest_files=["res://.godot/imported/colorado_land.webp-7469ee90817907cf009c33341842a107.bptc.ctex", "res://.godot/imported/colorado_land.webp-7469ee90817907cf009c33341842a107.astc.ctex"]
 
 [params]
 

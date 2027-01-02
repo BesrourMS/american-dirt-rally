@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the land beyond the borders of the stages: mountains, foothills, mesas and a desert sea.
 
-    python3 tools/generate_horizons.py [hollow|colorado|wyoming|california ...]      (needs numpy, scipy, numba, pillow)
+    python3 tools/generate_horizons.py [hollow|colorado|wyoming|california|florida|dawn|sunset ...]      (needs numpy, scipy, numba, pillow)
 
 Each is a real height field of 6.4 x 6.4 km around the stage. It starts at the heights the stage has along its border
 (tools/borders, written by the game), rises into the shapes this kind of country has, and is then worn down by rain: half a
@@ -239,6 +239,12 @@ WORK = {  # stage, seed, towards the sun, trees: (material, [(model, height, sha
 }
 
 
+RELIT = {  # For the intro: the same land in the light of another sun. Name of the picture: the land, and towards the sun as in generate_skies.py.
+    "dawn": ("colorado", (.88, .17, -.44)),
+    "sunset": ("california", (.88, .085, .47)),
+}
+
+
 def sun_of(scene):
     text = (ROOT / "scenes" / "tracks" / f"{scene}.tscn").read_text()
     row = text[text.index('[node name="Sun"'):].split("Transform3D(")[1].split(")")[0]
@@ -247,7 +253,12 @@ def sun_of(scene):
 
 
 def make(name):
+    """Makes one of the lands, or for the names in RELIT only its picture."""
+    picture, sun = name, None
+    if name in RELIT:
+        name, sun = RELIT[name]
     shape, border, seed, scene, trees = WORK[name]
+    sun = sun_of(scene) if sun is None else np.array(sun) / np.linalg.norm(sun)
     s = Land(border, seed)
     h, drops, forest_at = shape(s)
     keep = step(20, 140, s.d)
@@ -268,9 +279,11 @@ def make(name):
     gz, gx = np.gradient(look, L / FINE)
     n = np.stack((-gx, np.ones_like(gx), -gz), -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    lit = np.clip(sunlight(fine, L / FINE, *sun_of(scene)), 0, 1)
+    lit = np.clip(sunlight(fine, L / FINE, *sun), 0, 1)
     byte = lambda y: (np.clip(y, 0, 1) * 255 + .5).astype(np.uint8)
-    Image.fromarray(np.dstack((byte(n[..., 0] * .5 + .5), byte(n[..., 2] * .5 + .5), byte(lit), byte(canopy))), "RGBA").save(SKY / f"{name}_land.webp", quality=93, alpha_quality=85, method=6, exact=True)
+    Image.fromarray(np.dstack((byte(n[..., 0] * .5 + .5), byte(n[..., 2] * .5 + .5), byte(lit), byte(canopy))), "RGBA").save(SKY / f"{picture}_land.webp", quality=93, alpha_quality=85, method=6, exact=True)
+    if picture != name:
+        return
     write_land(name, s, fine)
     if trees:
         write_trees(name, s, fine, forest, trees, seed)
@@ -395,5 +408,5 @@ def write_cards(name, v, t, c, f):
     print(f"  {name}: {len(f)} triangles")
 
 
-for name in sys.argv[1:] or [*WORK, "florida"]:
+for name in sys.argv[1:] or [*WORK, "florida", *RELIT]:
     florida() if name == "florida" else make(name)

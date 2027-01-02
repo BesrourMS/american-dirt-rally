@@ -38,15 +38,28 @@ struct Surface {
 };
 
 // One surface, tinted. The picture is laid down twice, at places that change slowly with `shuffle`, and whichever stands higher
-// covers the other: that way it never repeats.
+// covers the other: that way it never repeats. Phones mostly read only one, and both where they meet.
 void read_surface(int layer, vec2 spot, vec2 dx, vec2 dy, float shuffle, out vec4 colour, out vec2 tilt) {
 	float k = shuffle * 9.0;
 	float first = floor(k);
 	vec2 here = spot + sin(vec2(3.0, 7.0) * first);
 	vec2 there = spot + sin(vec2(3.0, 7.0) * (first + 1.0));
+#if CURRENT_RENDERER == RENDERER_MOBILE
+	float turn = smoothstep(0.38, 0.62, k - first);
+	if (turn <= 0.0 || turn >= 1.0) {
+		vec2 only = turn <= 0.0 ? here : there;
+		colour = textureGrad(ground_colour, vec3(only, float(layer)), dx, dy);
+		tilt = textureGrad(ground_normal, vec3(only, float(layer)), dx, dy).ag * 2.0 - 1.0;
+		return;
+	}
+#endif
 	vec4 a = textureGrad(ground_colour, vec3(here, float(layer)), dx, dy);
 	vec4 b = textureGrad(ground_colour, vec3(there, float(layer)), dx, dy);
+#if CURRENT_RENDERER == RENDERER_MOBILE
+	float t = turn;
+#else
 	float t = smoothstep(0.25, 0.75, k - first + (b.a - a.a) * 0.45);
+#endif
 	colour = mix(a, b, t);
 	tilt = mix(textureGrad(ground_normal, vec3(here, float(layer)), dx, dy).ag, textureGrad(ground_normal, vec3(there, float(layer)), dx, dy).ag, t) * 2.0 - 1.0;
 }

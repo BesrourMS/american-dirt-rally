@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://by4j81cniy7yr"
 path.s3tc="res://.godot/imported/juniper.webp-7d32f592df1fc7c1bc251a4277b5822b.s3tc.ctex"
+path.etc2="res://.godot/imported/juniper.webp-7d32f592df1fc7c1bc251a4277b5822b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/plants/juniper.webp"
-dest_files=["res://.godot/imported/juniper.webp-7d32f592df1fc7c1bc251a4277b5822b.s3tc.ctex"]
+dest_files=["res://.godot/imported/juniper.webp-7d32f592df1fc7c1bc251a4277b5822b.s3tc.ctex", "res://.godot/imported/juniper.webp-7d32f592df1fc7c1bc251a4277b5822b.etc2.ctex"]
 
 [params]
 

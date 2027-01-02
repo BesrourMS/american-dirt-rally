@@ -38,7 +38,14 @@ Surface plain_at(int layer, vec3 tint, float coarse, float shuffle, vec2 dx, vec
 	if (coarse > 0.0) {
 		far = lay_flat(layer, spot.xz / BIG, dx / BIG, dy / BIG, shuffle, tint);
 	}
-	return coarse <= 0.0 ? near : coarse >= 1.0 ? far : blend(near, far, coarse, 0.4);
+	// Browsers cannot choose between two Surfaces with "?".
+	if (coarse <= 0.0) {
+		return near;
+	}
+	if (coarse >= 1.0) {
+		return far;
+	}
+	return blend(near, far, coarse, 0.4);
 }
 
 void fragment() {

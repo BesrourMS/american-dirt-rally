@@ -29,6 +29,11 @@ const LEFT_OUT := {
 const SHARPNESS := {Level.HIGH: 1.0, Level.MEDIUM: 0.85, Level.LOW: 0.67}  ## Of the 3D picture.
 const SHADOW_SIZE := {Level.HIGH: 1.0, Level.MEDIUM: 1.0, Level.LOW: 0.5}
 const SHADOW_REACH := {Level.HIGH: 1.0, Level.MEDIUM: 0.8, Level.LOW: 0.5}
+## The same levels on a phone or tablet, whose chip has a tenth of the power: fewer points, which
+## its small screen hides, and shadows only near the truck.
+const SHARPNESS_ON_PHONE := {Level.HIGH: 0.9, Level.MEDIUM: 0.72, Level.LOW: 0.55}
+const SHADOW_REACH_ON_PHONE := {Level.HIGH: 0.45, Level.MEDIUM: 0.32, Level.LOW: 0.2}
+const DETAIL_ON_PHONE := 0.55  ## How close full plants are drawn, as a share of what a PC draws.
 
 ## A level, or AUTO.
 var choice := AUTO:
@@ -50,6 +55,9 @@ var _slow_frames := 0
 
 
 func _ready() -> void:
+	if TouchScreen.is_used:
+		level = _best()
+		StageScenery.detail_share = DETAIL_ON_PHONE
 	_smoothing = get_viewport().msaa_3d
 	_shadow_size = ProjectSettings.get_setting_with_override("rendering/lights_and_shadows/directional_shadow/size")
 	var file := ConfigFile.new()
@@ -78,9 +86,7 @@ func _process(_delta: float) -> void:
 		_slow_frames += 1
 	if _watched >= WATCH:
 		if _slow_frames > _frames * TOO_MANY:
-			level = (level - 1) as Level
-			_apply()
-			_save()
+			lower()
 			_since_start = 0.0
 		_start_watch()
 
@@ -98,13 +104,34 @@ func _start_watch() -> void:
 	_slow_frames = 0
 
 
+## For the intro, which changes its light from shot to shot: call it after every change.
+func light(air: WorldEnvironment, sun: DirectionalLight3D) -> void:
+	_air = air
+	_sun = sun
+	_sun_reach = sun.directional_shadow_max_distance
+	_light_stage(_air.environment)
+
+
+## Leaves something out, if the player lets the game choose.
+func lower() -> void:
+	if choice == AUTO and level > Level.LOW:
+		level = (level - 1) as Level
+		_apply()
+		_save()
+
+
 func _on_button_pressed() -> void:
 	# Auto, high, medium, low, and round again.
 	choice = Level.HIGH if choice == AUTO else (choice - 1 if choice > Level.LOW else AUTO)
 	if choice == AUTO:
-		level = Level.HIGH
+		level = _best()
 	_apply()
 	_save()
+
+
+## Where "auto" begins. A phone does not try the highest level by itself.
+func _best() -> Level:
+	return Level.MEDIUM if TouchScreen.is_used else Level.HIGH
 
 
 ## The light of a stage that enters the game. Its own script sets things up first.
@@ -126,12 +153,12 @@ func _apply() -> void:
 		button.text = "GRAPHICS:  %s" % (NAMES[choice] if choice != AUTO else "AUTO" if level == Level.HIGH else "AUTO, %s" % NAMES[level])
 	for view: Viewport in [get_viewport()] + get_tree().get_nodes_in_group(VIEWS):
 		view.msaa_3d = [Viewport.MSAA_DISABLED, mini(_smoothing, Viewport.MSAA_2X), _smoothing][level]
-		view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if level == Level.HIGH else Viewport.SCALING_3D_MODE_FSR
-		view.scaling_3d_scale = SHARPNESS[level]
+		view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if level == Level.HIGH or TouchScreen.is_used else Viewport.SCALING_3D_MODE_FSR
+		view.scaling_3d_scale = (SHARPNESS_ON_PHONE if TouchScreen.is_used else SHARPNESS)[level]
 		view.fsr_sharpness = 0.7  # Leaves would sparkle with more.
 		view.mesh_lod_threshold = [4.0, 2.0, 1.0][level]
 	RenderingServer.directional_shadow_atlas_set_size(roundi(_shadow_size * SHADOW_SIZE[level]), true)
-	if is_instance_valid(_air) and is_instance_valid(_sun):
+	if is_instance_valid(_air) and is_instance_valid(_sun) and _air.environment:
 		_light_stage(_air.environment)
 
 
@@ -144,7 +171,11 @@ func _light_stage(air: Environment) -> void:
 	var full: Dictionary = air.get_meta(FULL)
 	for part: String in full:
 		air.set(part, full[part] and not part in LEFT_OUT[level])
-	_sun.directional_shadow_max_distance = _sun_reach * SHADOW_REACH[level]
+	_sun.directional_shadow_max_distance = _sun_reach * (SHADOW_REACH_ON_PHONE if TouchScreen.is_used else SHADOW_REACH)[level]
+	if TouchScreen.is_used:
+		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		_sun.directional_shadow_split_1 = 0.25
+		_sun.directional_shadow_blend_splits = false
 
 
 func _save() -> void:

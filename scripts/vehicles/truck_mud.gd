@@ -36,6 +36,12 @@ func _physics_process(delta: float) -> void:
 		_show()
 
 
+## Starts it out with that much mud.
+func cover(share: float) -> void:
+	amount = share
+	_show()
+
+
 ## Makes the truck clean again.
 func wash() -> void:
 	amount = 0.0

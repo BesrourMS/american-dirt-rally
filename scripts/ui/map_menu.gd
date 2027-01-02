@@ -21,7 +21,7 @@ const UNLOCK_AFTER := 0.7  ## Seconds before a newly opened region unlocks, so t
 var truck: VehicleSpecs:
 	set(new_truck):
 		truck = new_truck
-		%GarageButton.text = "GARAGE:  %s" % truck.display_name.to_upper()
+		%GarageButton.text = "GARAGE" if TouchScreen.is_used else "GARAGE:  %s" % truck.display_name.to_upper()
 		if visible:
 			_show_challenge(_map.chosen)
 
@@ -52,6 +52,23 @@ func _ready() -> void:
 	(%GarageButton as Button).pressed.connect(garage_picked.emit)
 	(%QuitButton as Button).pressed.connect(quit_picked.emit)
 	_map.resized.connect(_place_markers)
+	if TouchScreen.is_used:
+		_arrange_for_fingers()
+
+
+## Larger buttons, two in a row, and less to read.
+func _arrange_for_fingers() -> void:
+	var panel: Control = %Panel
+	panel.offset_left -= 34.0
+	TouchScreen.move_in_from_right(panel)
+	_map.offset_right = panel.offset_left - 16.0
+	_map.offset_bottom += 14.0
+	(panel.get_node("All/Head") as Control).custom_minimum_size.y = 88.0
+	%Landscape.hide()
+	TouchScreen.grow_buttons(panel)
+	TouchScreen.put_side_by_side([_practice_button, %GarageButton] as Array[Button])
+	TouchScreen.put_side_by_side([%PictureButton, %SoundButton] as Array[Button])
+	TouchScreen.hide_quit(%QuitButton)
 
 
 ## Call it once, before `open`.
@@ -60,7 +77,7 @@ func setup(regions: Array[RallyRegion], practice: StageInfo, trucks: Array[Vehic
 	_practice = practice
 	_trucks = trucks
 	_map.regions = regions
-	_practice_button.text = "PRACTICE:  %s" % practice.title
+	_practice_button.text = "PRACTICE" if TouchScreen.is_used else "PRACTICE:  %s" % practice.title
 	for region in regions:
 		var marker := RegionMarker.new()
 		marker.region = region

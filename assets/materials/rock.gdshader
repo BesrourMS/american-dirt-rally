@@ -38,7 +38,11 @@ void fragment() {
 	}
 	if (level > 0.01) {
 		Surface over = lay_flat(rock_layer, spot.xz / picture_size, dx.xz / picture_size, dy.xz / picture_size, cloud.b, rock_tint);
-		rock = level > 0.99 ? over : blend(rock, over, level, 0.25);
+		if (level > 0.99) { // Browsers cannot choose between two Surfaces with "?".
+			rock = over;
+		} else {
+			rock = blend(rock, over, level, 0.25);
+		}
 	}
 	rock.colour *= mix(vec3(1.0), stain_tint * 1.6, stain_share * smoothstep(0.34, 0.46, texture(macro, spot.xz * 0.23 + spot.y * 0.17).r));
 	float dusty = top_share * smoothstep(0.45, 0.95, n.y + (cloud.g - 0.4) * 0.6);

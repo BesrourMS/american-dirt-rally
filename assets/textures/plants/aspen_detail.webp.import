@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpcb3vjx0y71p"
 path.s3tc="res://.godot/imported/aspen_detail.webp-efbdb31b1d114346ea010fedf85fe7bc.s3tc.ctex"
+path.etc2="res://.godot/imported/aspen_detail.webp-efbdb31b1d114346ea010fedf85fe7bc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/plants/aspen_detail.webp"
-dest_files=["res://.godot/imported/aspen_detail.webp-efbdb31b1d114346ea010fedf85fe7bc.s3tc.ctex"]
+dest_files=["res://.godot/imported/aspen_detail.webp-efbdb31b1d114346ea010fedf85fe7bc.s3tc.ctex", "res://.godot/imported/aspen_detail.webp-efbdb31b1d114346ea010fedf85fe7bc.etc2.ctex"]
 
 [params]
 

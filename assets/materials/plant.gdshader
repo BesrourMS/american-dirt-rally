@@ -26,6 +26,7 @@ varying vec3 along;
 varying vec3 upward;
 varying float away;
 varying float luck;
+varying flat float for_sun; // 1 = drawn by the sun, as a shadow.
 
 const float FADE = 5.0; // Metres over which one takes the place of the other.
 
@@ -36,9 +37,15 @@ void vertex() {
 	luck = fract(sin(dot(root.xz, vec2(12.9898, 78.233))) * 43758.5453);
 	float phase = TIME * 1.3 + root.x * 0.11 + root.z * 0.07;
 	float gust = 0.6 + 0.4 * sin(TIME * 0.37 + root.x * 0.021 + root.z * 0.017);
+	for_sun = step(0.01, distance(INV_VIEW_MATRIX[3].xyz, eye));
+#if CURRENT_RENDERER == RENDERER_MOBILE
+	bool is_shadow = for_sun > 0.5; // On a phone the pictures cast the shadows of the full plants as well, see StageScenery.
+#else
+	bool is_shadow = false;
+#endif
 	if (far_from > 0.0) {
 		// A picture of the plant, turned towards whoever looks: the camera, or the sun when it casts its shadow.
-		if (away < far_from - FADE) {
+		if (away < far_from - FADE && !is_shadow) {
 			VERTEX = vec3(0.0);
 		} else {
 			float size = length(MODEL_MATRIX[1].xyz);
@@ -47,7 +54,7 @@ void vertex() {
 			vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), back));
 			float mirrored = luck > 0.5 ? -1.0 : 1.0;
 			vec3 place = root + (right * VERTEX.x * mirrored + vec3(0.0, VERTEX.y, 0.0)) * size;
-			if (distance(INV_VIEW_MATRIX[3].xyz, eye) > 0.01) {
+			if (for_sun > 0.5) {
 				// Seen by the sun. Moved along its light, or the card would cast its shadow on one half of itself.
 				place -= INV_VIEW_MATRIX[2].xyz * abs(VERTEX.x) * size;
 			}
@@ -85,7 +92,12 @@ void fragment() {
 	float blur = max(0.0, 0.5 * log2(max(dot(dFdx(texels), dFdx(texels)), dot(dFdy(texels), dFdy(texels)))));
 	ALPHA = clamp(picture.a * (1.0 + blur * 0.28), 0.0, 1.0);
 	float threshold = 0.42;
-	if (near_until < 99999.0 || far_from > 0.0) {
+#if CURRENT_RENDERER == RENDERER_MOBILE
+	bool is_shadow = for_sun > 0.5;
+#else
+	bool is_shadow = false;
+#endif
+	if (!is_shadow && (near_until < 99999.0 || far_from > 0.0)) {
 		float speck = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 		float border = near_until < 99999.0 ? near_until : far_from;
 		float gone = clamp((away - border) / FADE + 0.5, 0.0, 1.0);

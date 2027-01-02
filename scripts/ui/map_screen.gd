@@ -34,6 +34,9 @@ func _ready() -> void:
 	%CloserButton.pressed.connect(func() -> void: _map.zoom_by(1.45))
 	%FartherButton.pressed.connect(func() -> void: _map.zoom_by(1.0 / 1.45))
 	_map.place_picked.connect(_on_place_picked)
+	if TouchScreen.is_used:
+		TouchScreen.keep_clear(%Panel)
+		TouchScreen.grow_buttons(%Panel)
 
 
 func setup(stage: RallyStage, rally: RallyDirector) -> void:
@@ -59,7 +62,7 @@ func open() -> void:
 	set_process(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	PanelMotion.enter(%Panel)
-	%Hint.text = "%s %s %s %s: move    %s %s: zoom    %s: close" % [KeyNames.printed(KEY_W), KeyNames.printed(KEY_A), KeyNames.printed(KEY_S), KeyNames.printed(KEY_D), KeyNames.printed(KEY_Q), KeyNames.printed(KEY_E), KeyNames.of("stage_map")]
+	%Hint.text = "Drag: move    Two fingers: zoom" if TouchScreen.is_used else "%s %s %s %s: move    %s %s: zoom    %s: close" % [KeyNames.printed(KEY_W), KeyNames.printed(KEY_A), KeyNames.printed(KEY_S), KeyNames.printed(KEY_D), KeyNames.printed(KEY_Q), KeyNames.printed(KEY_E), KeyNames.of("stage_map")]
 	var run := _rally.run
 	var length := _stage.route().length()
 	%Progress.text = "%d m driven, %d m to go" % [roundi(run.progress), maxi(roundi(length - run.progress), 0)] if run else _stage.route().info.summary()
@@ -128,7 +131,7 @@ func _fill_list() -> void:
 		entry.text = row[2]
 		entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		entry.expand_icon = true
-		entry.custom_minimum_size.y = 30.0
+		entry.custom_minimum_size.y = 42.0 if TouchScreen.is_used else 30.0
 		var metres := Label.new()
 		metres.name = "Metres"
 		metres.theme_type_variation = &"Caption"
